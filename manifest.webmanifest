@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Aqua Map – Gratis Trinkwasser in Luxemburg",
   "short_name": "Aqua Map",
-  "description": "Alle kostenlosen Trinkbrunnen, Wasserspender und Refill-Stationen in Luxemburg auf einer Karte.",
+  "description": "Alle kostenlosen Trinkbrunnen, Wasserspender und Refill-Stationen in Luxemburg auf einer Karte. Mit Routen, Trinkziel, Rätseln und Gewinnspiel. Ohne Konto, ohne Werbung.",
   "lang": "de",
   "dir": "ltr",
   "start_url": "./?source=app",
@@ -11,12 +11,18 @@
   "orientation": "any",
   "background_color": "#F1F4FA",
   "theme_color": "#13304D",
-  "categories": ["navigation", "travel", "lifestyle"],
+  "categories": ["navigation", "travel", "health", "lifestyle"],
+  "prefer_related_applications": false,
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "icons/screen-today.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Trinkziel und Schrittzähler" },
+    { "src": "icons/screen-games.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Rätsel, Quiz und Buchstabensalat" },
+    { "src": "icons/screen-ranking.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Rangliste und Gewinnspiel" }
   ],
   "shortcuts": [
     {
@@ -24,6 +30,9 @@
       "short_name": "In der Nähe",
       "url": "./?near=1",
       "icons": [{ "src": "icons/shortcut-near-96.png", "sizes": "96x96", "type": "image/png" }]
-    }
+    },
+    { "name": "Heute: Trinken und Schritte", "short_name": "Heute", "url": "./#heute" },
+    { "name": "Rätsel spielen", "short_name": "Spiel", "url": "./#spiel" },
+    { "name": "Rangliste und Gewinnspiel", "short_name": "Rangliste", "url": "./#rangliste" }
   ]
 }

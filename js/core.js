@@ -7,8 +7,7 @@
 const LU_BOUNDS = L.latLngBounds([49.445, 5.73], [50.185, 6.535]);
 const OVERPASS = [
   "https://overpass-api.de/api/interpreter",
-  "https://overpass.private.coffee/api/interpreter",
-  "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+  "https://overpass.private.coffee/api/interpreter"
 ];
 const QUERY = `[out:json][timeout:90];
 area["ISO3166-1"="LU"][admin_level=2]->.lu;
@@ -182,10 +181,26 @@ function vectorBase(lightStyle, darkStyle) {
 const BASES = {
   karte: vectorBase("liberty", "dark"),
   hell: vectorBase("positron", "positron"),
-  satellit: { make: () => L.layerGroup([
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, crossOrigin: "anonymous", attribution: t("Bilder") + " © Esri, Maxar, Earthstar Geographics" }),
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, pane: "tilelabels", crossOrigin: "anonymous" })
-    ]), layer: null }
+  // Luftbilder des Luxemburger Katasteramts (ACT, geoportail.lu), frei nutzbar unter CC0,
+  // darüber nur die Beschriftungen aus der OpenFreeMap-Karte
+  satellit: { make: () => {
+    const labels = L.maplibreGL({ style: "https://tiles.openfreemap.org/styles/liberty", pane: "tilelabels", attributionControl: { customAttribution: OFM_ATTR }, interactive: false });
+    labels.on("add", () => {
+      const gl = labels.getMaplibreMap(); if (!gl) return;
+      const onlyLabels = () => {
+        try { for (const l of gl.getStyle().layers) if (l.type !== "symbol") gl.removeLayer(l.id); } catch (e) { /* Stil noch nicht bereit */ }
+        localizeLabels(gl);
+      };
+      gl.once("style.load", onlyLabels); gl.once("load", onlyLabels);
+    });
+    return L.layerGroup([
+      L.tileLayer("https://wmts1.geoportail.lu/opendata/wmts/ortho_latest/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg", {
+        maxZoom: 20, maxNativeZoom: 20, bounds: LU_BOUNDS.pad(0.08), crossOrigin: "anonymous",
+        attribution: t("Bilder") + ' © <a href="https://www.geoportail.lu" target="_blank" rel="noopener">ACT Luxembourg</a> (CC0)'
+      }),
+      labels
+    ]);
+  }, layer: null }
 };
 const BASE_NAMES = { karte: t("Karte"), hell: t("Hell"), satellit: t("Satellit") };
 let base = store.get("aqua-base-v3", "karte");
@@ -294,6 +309,23 @@ function pinIcon(it, sel) {
 }
 
 /* ---------------- Daten laden ---------------- */
+// Eine GitHub Action legt jeden Tag data/water.json an. Das ist schneller, schont die Overpass-Server
+// und schickt keine IP-Adressen an Dritte. Nur wenn die Datei fehlt oder alt ist, wird Overpass gefragt.
+const SNAPSHOT_URL = "data/water.json", SNAPSHOT_MAX_AGE = 4 * 86400000;
+async function fetchSnapshot() {
+  const res = await fetch(SNAPSHOT_URL, { cache: "no-cache" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const json = await res.json();
+  if (!json || !Array.isArray(json.elements) || json.elements.length < 50) throw new Error("bad snapshot");
+  const ts = Date.parse(json.generated || (json.osm3s && json.osm3s.timestamp_osm_base) || 0);
+  if (!ts || Date.now() - ts > SNAPSHOT_MAX_AGE) throw new Error("old snapshot");
+  return json;
+}
+async function fetchData(force) {
+  if (!force) { try { return await fetchSnapshot(); } catch (e) { /* weiter mit Overpass */ } }
+  try { return await fetchOverpass(); }
+  catch (e) { if (force) return fetchSnapshot(); throw e; }
+}
 async function fetchOverpass() {
   let lastErr;
   for (const url of OVERPASS) {
@@ -377,7 +409,7 @@ async function load(force) {
   setBusy(true); $("#err").hidden = true; $("#err").classList.add("error");
   if (!state.items.length) { $("#count").textContent = t("Wasserstellen werden geladen …"); $("#stamp").textContent = t("Daten kommen live aus OpenStreetMap. Das dauert ein paar Sekunden."); }
   try {
-    const json = await fetchOverpass();
+    const json = await fetchData(force);
     // Nur die nötigen Felder zwischenspeichern
     const slim = { osm3s: json.osm3s, elements: json.elements.map((e) => ({ type: e.type, id: e.id, lat: e.lat, lon: e.lon, center: e.center, tags: e.tags })) };
     store.set(CACHE_KEY, { t: Date.now(), json: slim });
@@ -600,14 +632,17 @@ function hoursText(h) {
   if (h === "24/7") return t("Rund um die Uhr");
   return h.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|off)\b/g, (m) => DAYS[LANG][m] || m);
 }
+// Nur Fotos von Wikimedia Commons: dort stehen Urheber und Lizenz, die wir verlinken müssen.
+// Andere Bild-Links aus OpenStreetMap zeigen wir nicht (Lizenz unbekannt, fremde Server).
 function photoURL(tg) {
+  let file = null;
   const wc = tg.wikimedia_commons;
-  if (wc && /^File:/i.test(wc)) return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(wc.replace(/^File:/i, ""))}?width=640`;
-  const img = tg.image || "";
-  if (/^https?:\/\/.+\.(jpe?g|png|webp)(\?.*)?$/i.test(img)) return img;
-  const m = /commons\.wikimedia\.org\/wiki\/(File:[^?#]+)/i.exec(img);
-  if (m) return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(decodeURIComponent(m[1]).replace(/^File:/i, ""))}?width=640`;
-  return null;
+  if (wc && /^File:/i.test(wc)) file = wc.replace(/^File:/i, "");
+  const m = /commons\.wikimedia\.org\/wiki\/(File:[^?#]+)/i.exec(tg.image || "");
+  if (!file && m) { try { file = decodeURIComponent(m[1]).replace(/^File:/i, ""); } catch (e) { file = null; } }
+  if (!file) return null;
+  const f = encodeURIComponent(file.replace(/ /g, "_"));
+  return { src: `https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=640`, page: `https://commons.wikimedia.org/wiki/File:${f}` };
 }
 const ICON_ROUTE = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
@@ -668,7 +703,7 @@ function renderDetail(it) {
       <button class="act" type="button" id="sharebtn" style="grid-column:1 / -1">${esc(t("Link kopieren"))}</button>
     </div>
     ${hint}
-    ${photo ? `<img class="photo" src="${esc(photo)}" alt="${esc(t("Foto der Wasserstelle"))}" loading="lazy" onerror="this.remove()">` : ""}
+    ${photo ? `<figure class="photo-fig"><img class="photo" src="${esc(photo.src)}" alt="${esc(t("Foto der Wasserstelle"))}" loading="lazy" onerror="this.parentNode.remove()"><figcaption><a href="${esc(photo.page)}" target="_blank" rel="noopener">${esc(t("Foto: Wikimedia Commons (Urheber und Lizenz)"))}</a></figcaption></figure>` : ""}
     <dl class="facts">${facts.join("")}</dl>
     <div class="d-links">
       <a href="${g}" target="_blank" rel="noopener">${esc(t("In Google Maps öffnen"))}</a>

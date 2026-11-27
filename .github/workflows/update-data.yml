@@ -1,0 +1,41 @@
+name: Wasserstellen aktualisieren
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # jeden Tag um 03:17 UTC
+  workflow_dispatch:        # auch per Knopfdruck unter „Actions“
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Daten von OpenStreetMap holen
+        run: node tools/update-data.mjs
+      - name: Speichern, wenn sich etwas geändert hat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/water.json
+          if git diff --cached --quiet; then
+            echo "Keine Änderung."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Wasserstellen aktualisiert"
+          git push
+          # Seite neu bauen lassen (Pushes mit dem Action-Token lösen das nicht immer aus)
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

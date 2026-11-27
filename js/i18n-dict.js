@@ -2065,12 +2065,6 @@ const TR = {
 "Iwwer Aqua Map",
 "Sobre a Aqua Map"
 ],
-"Wasserstellen und Ortsnamen: OpenStreetMap-Mitwirkende (ODbL). Karte: OpenFreeMap, OpenMapTiles. Satellit: Esri. Ortssuche: Photon. Routen: Valhalla (FOSSGIS). Angaben ohne Gewähr.": [
-"Points d'eau et noms de lieux : contributeurs OpenStreetMap (ODbL). Carte : OpenFreeMap, OpenMapTiles. Satellite : Esri. Recherche de lieux : Photon. Itinéraires : Valhalla (FOSSGIS). Informations sans garantie.",
-"Water points and place names: OpenStreetMap contributors (ODbL). Map: OpenFreeMap, OpenMapTiles. Satellite: Esri. Place search: Photon. Routes: Valhalla (FOSSGIS). No guarantee of accuracy.",
-"Waasserstellen an Uertsnimm: OpenStreetMap-Mataarbechter (ODbL). Kaart: OpenFreeMap, OpenMapTiles. Satellit: Esri. Plazesich: Photon. Weeër: Valhalla (FOSSGIS). Ouni Garantie.",
-"Pontos de água e nomes de locais: colaboradores do OpenStreetMap (ODbL). Mapa: OpenFreeMap, OpenMapTiles. Satélite: Esri. Pesquisa de locais: Photon. Caminhos: Valhalla (FOSSGIS). Informação sem garantia."
-],
 "Alle Daten auf diesem Gerät löschen": [
 "Supprimer toutes les données de cet appareil",
 "Delete all data on this device",
@@ -3114,5 +3108,245 @@ const TR = {
 "The leaderboard shows contest points. Your total points are in your profile.",
 "An der Ranglëscht stinn d'Punkte vum Concours. Deng Gesamtpunkte gesäis de am Profil.",
 "A classificação mostra os pontos do passatempo. O teu total está no perfil."
+],
+"Foto: Wikimedia Commons (Urheber und Lizenz)": [
+"Photo : Wikimedia Commons (auteur et licence)",
+"Photo: Wikimedia Commons (author and licence)",
+"Foto: Wikimedia Commons (Auteur a Lizenz)",
+"Foto: Wikimedia Commons (autor e licença)"
+],
+"Alle Regeln stehen in den [Teilnahmebedingungen].": [
+"Toutes les règles figurent dans les [conditions de participation].",
+"All the rules are in the [contest rules].",
+"All d'Reegele stinn an de [Participatiounsbedingungen].",
+"Todas as regras estão no [regulamento do passatempo]."
+],
+"Ich bin mindestens 16 Jahre alt oder meine Eltern sind einverstanden.": [
+"J'ai au moins 16 ans ou mes parents sont d'accord.",
+"I am at least 16 years old or my parents agree.",
+"Ech sinn op d'mannst 16 Joer al oder meng Elteren sinn averstanen.",
+"Tenho pelo menos 16 anos ou os meus pais concordam."
+],
+"Ich habe die [Datenschutzerklärung] und die [Teilnahmebedingungen] gelesen.": [
+"J'ai lu la [politique de confidentialité] et les [conditions de participation].",
+"I have read the [privacy policy] and the [contest rules].",
+"Ech hunn d'[Dateschutzerklärung] an d'[Participatiounsbedingungen] gelies.",
+"Li a [política de privacidade] e o [regulamento do passatempo]."
+],
+"Ich habe die [Datenschutzerklärung] und die [Nutzungsbedingungen] gelesen.": [
+"J'ai lu la [politique de confidentialité] et les [conditions d'utilisation].",
+"I have read the [privacy policy] and the [terms of use].",
+"Ech hunn d'[Dateschutzerklärung] an d'[Notzungsbedingungen] gelies.",
+"Li a [política de privacidade] e os [termos de utilização]."
+],
+"Rechtliches": [
+"Informations légales",
+"Legal",
+"Juristesches",
+"Informação legal"
+],
+"Datenschutz": [
+"Confidentialité",
+"Privacy",
+"Dateschutz",
+"Privacidade"
+],
+"Nutzungsbedingungen": [
+"Conditions d'utilisation",
+"Terms of use",
+"Notzungsbedingungen",
+"Termos de utilização"
+],
+"Impressum": [
+"Mentions légales",
+"Legal notice",
+"Impressum",
+"Ficha técnica"
+],
+"Lizenzen": [
+"Licences",
+"Licences",
+"Lizenzen",
+"Licenças"
+],
+"Melden": [
+"Signaler",
+"Report",
+"Mellen",
+"Denunciar"
+],
+"Name ist beleidigend oder unpassend": [
+"Le pseudo est insultant ou inapproprié",
+"The name is offensive or inappropriate",
+"Den Numm ass beleidegend oder onpassend",
+"O nome é ofensivo ou impróprio"
+],
+"Bild ist unpassend": [
+"L'image est inappropriée",
+"The picture is inappropriate",
+"D'Bild ass onpassend",
+"A imagem é imprópria"
+],
+"Punkte wirken geschummelt": [
+"Les points semblent truqués",
+"The points look like cheating",
+"D'Punkte gesi gefuddelt aus",
+"Os pontos parecem batota"
+],
+"Was stimmt nicht?": [
+"Quel est le problème ?",
+"What's wrong?",
+"Wat stëmmt net?",
+"O que se passa?"
+],
+"schon gemeldet": [
+"déjà signalé",
+"already reported",
+"scho gemellt",
+"já denunciado"
+],
+"Deine Meldung ist anonym. Das Aqua-Map-Team prüft sie. Nach drei Meldungen wird ein Name oder Bild sofort ausgeblendet.": [
+"Ton signalement est anonyme. L'équipe Aqua Map le vérifie. Après trois signalements, un pseudo ou une image est masqué tout de suite.",
+"Your report is anonymous. The Aqua Map team will check it. After three reports, a name or picture is hidden straight away.",
+"Deng Meldung ass anonym. D'Aqua-Map-Team kontrolléiert se. No dräi Meldunge gëtt en Numm oder e Bild direkt ausgeblent.",
+"A tua denúncia é anónima. A equipa da Aqua Map vai verificá-la. Após três denúncias, um nome ou imagem fica logo oculto."
+],
+"Wähle einen Grund aus.": [
+"Choisis un motif.",
+"Choose a reason.",
+"Wiel e Grond aus.",
+"Escolhe um motivo."
+],
+"Danke! Das Team schaut sich das an.": [
+"Merci ! L'équipe va regarder.",
+"Thanks! The team will take a look.",
+"Merci! D'Team kuckt sech dat un.",
+"Obrigado! A equipa vai ver."
+],
+"Wir haben die Regeln für die Rangliste überarbeitet. Bitte bestätige sie einmal, damit du weiter mitmachen kannst.": [
+"Nous avons mis à jour les règles du classement. Confirme-les une fois pour continuer à participer.",
+"We've updated the leaderboard rules. Please confirm them once to keep taking part.",
+"Mir hunn d'Reegele vun der Ranglëscht iwwerschafft. Bestäteg se w.e.g. eemol, fir weider matzemaachen.",
+"Atualizámos as regras da classificação. Confirma-as uma vez para continuares a participar."
+],
+"Deine Daten": [
+"Tes données",
+"Your data",
+"Deng Donnéeën",
+"Os teus dados"
+],
+"Fast alles bleibt auf diesem Gerät. Nur wenn du bei der Rangliste mitmachst, speichern wir Spitzname, Bild und Punkte online.": [
+"Presque tout reste sur cet appareil. Nous ne stockons en ligne ton pseudo, ton image et tes points que si tu participes au classement.",
+"Almost everything stays on this device. Only if you join the leaderboard do we store your nickname, picture and points online.",
+"Bal alles bleift op dësem Apparat. Just wann s de bei der Ranglëscht matmaachs, späichere mir Spëtznumm, Bild a Punkten online.",
+"Quase tudo fica neste dispositivo. Só guardamos online a alcunha, a imagem e os pontos se participares na classificação."
+],
+"Meine Daten herunterladen": [
+"Télécharger mes données",
+"Download my data",
+"Meng Donnéeën eroflueden",
+"Descarregar os meus dados"
+],
+"App teilen": [
+"Partager l'appli",
+"Share the app",
+"App deelen",
+"Partilhar a app"
+],
+"Einführung ansehen": [
+"Voir l'introduction",
+"View the intro",
+"Aféierung ukucken",
+"Ver a introdução"
+],
+"Wasserstellen und Ortsnamen: OpenStreetMap-Mitwirkende (ODbL). Karte: OpenFreeMap, OpenMapTiles. Luftbilder: ACT Luxemburg (CC0). Ortssuche: Photon. Routen: Valhalla (FOSSGIS). Angaben ohne Gewähr.": [
+"Points d'eau et noms de lieux : contributeurs d'OpenStreetMap (ODbL). Carte : OpenFreeMap, OpenMapTiles. Photos aériennes : ACT Luxembourg (CC0). Recherche : Photon. Itinéraires : Valhalla (FOSSGIS). Informations sans garantie.",
+"Water points and place names: OpenStreetMap contributors (ODbL). Map: OpenFreeMap, OpenMapTiles. Aerial photos: ACT Luxembourg (CC0). Search: Photon. Routes: Valhalla (FOSSGIS). No guarantee of accuracy.",
+"Waasserplazen an Uertsnimm: OpenStreetMap-Mataarbechter (ODbL). Kaart: OpenFreeMap, OpenMapTiles. Loftbiller: ACT Lëtzebuerg (CC0). Sich: Photon. Weeër: Valhalla (FOSSGIS). Ouni Gewähr.",
+"Pontos de água e nomes de locais: contribuidores do OpenStreetMap (ODbL). Mapa: OpenFreeMap, OpenMapTiles. Fotos aéreas: ACT Luxemburgo (CC0). Pesquisa: Photon. Percursos: Valhalla (FOSSGIS). Informação sem garantia."
+],
+"Ob das Wasser gerade fließt und trinkbar ist, kann sich ändern. Achte auf Schilder vor Ort.": [
+"Que l'eau coule et soit potable peut changer. Respecte les panneaux sur place.",
+"Whether the water is running and drinkable can change. Follow the signs on site.",
+"Ob d'Waasser leeft an drénkbar ass, kann änneren. Pass op d'Schëlder op der Plaz op.",
+"Se a água está a correr e é potável pode mudar. Respeita os avisos no local."
+],
+"Betrieben von {name}": [
+"Exploitée par {name}",
+"Run by {name}",
+"Bedriwwe vum {name}",
+"Gerida por {name}"
+],
+"Version {v}": [
+"Version {v}",
+"Version {v}",
+"Versioun {v}",
+"Versão {v}"
+],
+"Datei mit deinen Daten wird heruntergeladen": [
+"Le fichier avec tes données est en cours de téléchargement",
+"Downloading a file with your data",
+"De Fichier mat dengen Donnéeë gëtt erofgelueden",
+"A descarregar o ficheiro com os teus dados"
+],
+"Alle kostenlosen Trinkwasserstellen in Luxemburg auf einer Karte.": [
+"Tous les points d'eau potable gratuits du Luxembourg sur une carte.",
+"All free drinking water points in Luxembourg on one map.",
+"All gratis Drénkwaasserplazen zu Lëtzebuerg op enger Kaart.",
+"Todos os pontos de água potável gratuitos do Luxemburgo num mapa."
+],
+"Gratis Wasser finden": [
+"Trouver de l'eau gratuite",
+"Find free water",
+"Gratis Waasser fannen",
+"Encontrar água grátis"
+],
+"Die Karte zeigt alle Trinkbrunnen, Wasserspender und Refill-Stationen in Luxemburg. Tippe auf einen Punkt für Details und den Weg dorthin.": [
+"La carte montre toutes les fontaines, distributeurs d'eau et stations Refill du Luxembourg. Touche un point pour voir les détails et le chemin.",
+"The map shows every drinking fountain, water dispenser and refill station in Luxembourg. Tap a point for details and directions.",
+"D'Kaart weist all Drénkbrënnen, Waasserspender a Refill-Statiounen zu Lëtzebuerg. Tipp op e Punkt fir Detailer an de Wee dohinner.",
+"O mapa mostra todos os bebedouros, dispensadores de água e estações Refill do Luxemburgo. Toca num ponto para ver detalhes e o caminho."
+],
+"Punkte sammeln": [
+"Gagner des points",
+"Collect points",
+"Punkte sammelen",
+"Ganhar pontos"
+],
+"Löse Rätsel, besuche Wasserstellen und erreiche dein Trinkziel. Wer am Ende des Gewinnspiels vorne liegt, gewinnt eine Trinkflasche.": [
+"Résous des énigmes, visite des points d'eau et atteins ton objectif. La personne en tête à la fin du concours gagne une gourde.",
+"Solve riddles, visit water points and reach your drink goal. Whoever is in front when the contest ends wins a water bottle.",
+"Léis Rätselen, besich Waasserplazen an erreech däin Drénkzil. Wien um Enn vum Concours vir läit, gewënnt eng Drénkfläsch.",
+"Resolve enigmas, visita pontos de água e atinge o teu objetivo. Quem estiver à frente no fim do passatempo ganha uma garrafa de água."
+],
+"Deine Daten bleiben bei dir": [
+"Tes données restent chez toi",
+"Your data stays with you",
+"Deng Donnéeë bleiwen bei dir",
+"Os teus dados ficam contigo"
+],
+"Profil, Schritte und Trinkmengen werden nur auf deinem Gerät gespeichert. Online erscheinst du nur, wenn du bei der Rangliste mitmachst.": [
+"Ton profil, tes pas et ce que tu bois sont enregistrés uniquement sur ton appareil. Tu n'apparais en ligne que si tu participes au classement.",
+"Your profile, steps and drinks are stored only on your device. You only appear online if you join the leaderboard.",
+"Profil, Schrëtt an Drénkmengen ginn nëmmen op dengem Apparat gespäichert. Online erschéngs du just, wann s de bei der Ranglëscht matmaachs.",
+"O perfil, os passos e o que bebes ficam guardados só no teu dispositivo. Só apareces online se participares na classificação."
+],
+"Mehr dazu in der [Datenschutzerklärung].": [
+"Plus d'infos dans la [politique de confidentialité].",
+"More in the [privacy policy].",
+"Méi doriwwer an der [Dateschutzerklärung].",
+"Mais informações na [política de privacidade]."
+],
+"Zurück": [
+"Retour",
+"Back",
+"Zréck",
+"Voltar"
+],
+"Los geht's": [
+"C'est parti",
+"Let's go",
+"Lass geet et",
+"Vamos lá"
 ]
 };

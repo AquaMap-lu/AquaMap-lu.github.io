@@ -1,30 +1,49 @@
 Aqua Map – Gratis Trinkwasser in Luxemburg
 ===========================================
 
-Schnell ansehen am PC
-  Ordner entpacken und index.html doppelklicken (am besten in Chrome oder Edge).
+Adresse: https://yanisfabeck-cpu.github.io/aqua-app/
 
 Funktionen
   Karte      Alle kostenlosen Wasserstellen aus OpenStreetMap, mit Ortsnamen,
-             Filtern, Suche, „In meiner Nähe“ und Routenplanung.
-  Rätsel     Wasser-Rätsel, Wasser-Quiz und Buchstabensalat. Gibt Punkte.
+             Filtern, Suche, „In meiner Nähe“, Luftbildern und Routen.
+  Spiel      Wasser-Rätsel, Wasser-Quiz und Buchstabensalat. Gibt Punkte.
+  Heute      Schrittzähler, Trinkziel, Trink-Erinnerungen, Kalender-Export.
   Scannen    QR-Codes mit der Kamera oder von einem Foto lesen. Jede
-             Wasserstelle hat einen eigenen QR-Code (Details > QR-Code), den
-             man als Aufkleber ausdrucken kann. Scannen gibt Besuchspunkte.
-  Eintragen  Fehlende Wasserstelle auf der Karte markieren und melden. Die
-             Meldung geht ohne Namen als öffentlicher Hinweis an
-             OpenStreetMap. Freiwillige prüfen ihn und tragen die Stelle ein.
-  Profil     Spitzname, Bild, Punkte, Level, Abzeichen und eigene Meldungen.
-             Das Profil wird nur auf dem jeweiligen Gerät gespeichert.
+             Wasserstelle hat einen eigenen QR-Code (Details > QR-Code).
+  Rangliste  Gemeinsame Rangliste und Gewinnspiel (bis 31.12.2026, 23:59).
+  Profil     Spitzname, Bild, Punkte, Abzeichen, Einstellungen, eigene Daten.
 
-Online stellen und als App installieren
-  Den ganzen Ordner unverändert bei einem Webhoster mit HTTPS hochladen,
-  zum Beispiel GitHub Pages, Netlify oder Cloudflare Pages (alle kostenlos).
-  Android (Chrome): Adresse öffnen, auf „App installieren“ tippen.
-  iPhone (Safari): Teilen > „Zum Home-Bildschirm“ > „Hinzufügen“.
-  Computer (Chrome/Edge): Installieren-Symbol in der Adressleiste.
-  Die Kamera für den QR-Scanner funktioniert nur über HTTPS (oder lokal).
+VOR DER VERÖFFENTLICHUNG ERLEDIGEN
+  1. js/operator.js ausfüllen: Name, Anschrift und E-Mail des Betreibers und
+     wer die Flasche stellt. Ist der Betreiber unter 18, sollte ein Elternteil
+     oder eine andere erwachsene Person als Betreiber eingetragen werden.
+     Danach erscheinen die Angaben automatisch in der App und auf den Seiten
+     Datenschutz, Bedingungen und Impressum.
+  2. Bei Supabase den Vertrag zur Auftragsverarbeitung (DPA) abschließen:
+     Dashboard > Organization > Legal Documents > Data Processing Addendum,
+     unterschreiben und an privacy@supabase.com schicken.
+  3. Die Rechtstexte von einer erwachsenen Person lesen lassen. Sie sind
+     sorgfältig vorbereitet, aber keine Rechtsberatung.
+
+Rechtsseiten
+  datenschutz.html   Datenschutzerklärung (DE, FR, EN, PT)
+  bedingungen.html   Nutzungsbedingungen und Teilnahmebedingungen (#gewinnspiel)
+  impressum.html     Anbieterkennzeichnung
+  lizenzen.html      Daten- und Software-Lizenzen
+  third-party-licenses.txt  vollständige Lizenztexte
+
+Moderation
+  …/aqua-app/#admin   Fotos prüfen, Meldungen bearbeiten, Wörter sperren,
+                      Spieler ausschließen, Gewinner und Kontakt sehen.
 
 Daten
+  Die Liste der Wasserstellen (data/water.json) wird jede Nacht von einer
+  GitHub Action (.github/workflows/update-data.yml) neu erstellt.
   Wasserstellen und Ortsnamen: OpenStreetMap-Mitwirkende (ODbL).
-  Kartenbilder: CARTO, Esri. Ortssuche: Photon (Komoot).
+  Karte: OpenFreeMap, OpenMapTiles. Luftbilder: ACT Luxemburg (CC0).
+  Ortssuche: Photon (komoot). Routen: Valhalla (FOSSGIS e. V.).
+
+Hinweis zur Datenbank
+  Supabase pausiert kostenlose Projekte nach 7 Tagen ohne Aufrufe. Dann im
+  Supabase-Dashboard auf „Restore“ klicken. Solange die App genutzt wird,
+  passiert das nicht.

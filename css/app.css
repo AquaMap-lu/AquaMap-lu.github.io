@@ -1,3 +1,7 @@
+/* Schrift liegt auf dem eigenen Server (keine Verbindung zu Google) – SIL Open Font License, siehe fonts/OFL.txt */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-display:swap;font-weight:400;src:url(../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-display:swap;font-weight:600;src:url(../fonts/atkinson-hyperlegible-next-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-display:swap;font-weight:800;src:url(../fonts/atkinson-hyperlegible-next-latin-800-normal.woff2) format("woff2")}
 :root{
   --sky:#00A3E0;        /* Bleu ciel der Landesflagge */
   --sky-text:#006E9E;   /* kontraststarke Variante für Text */
@@ -678,3 +682,38 @@ body:not([data-view="map"]) .add-fab{display:none}
 #nav button[aria-current="page"] .nav-avatar{box-shadow:0 0 0 2px var(--c);border-radius:50%}
 #nav button[aria-current="page"] .nav-avatar.emoji{box-shadow:0 0 0 2px var(--c)}
 #nav .nav-avatar{margin:2px 0}
+
+/* ============ Einwilligung, Rechtliches, Melden, Einführung ============ */
+.consent{display:flex;gap:10px;align-items:flex-start;margin:12px 0 14px;font-size:14.5px;line-height:1.45;cursor:pointer}
+.consent input{flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;accent-color:var(--sky-text);cursor:pointer}
+.consent a{font-weight:700;color:var(--sky-text)}
+.act:disabled{opacity:.5;cursor:not-allowed}
+.legal-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13.5px}
+.legal-links a{font-weight:700;color:var(--sky-text);text-decoration:underline;text-underline-offset:2px}
+.sheet-foot .legal-links{margin-top:6px}
+#ranking-body [data-uid]{cursor:pointer;border-radius:14px}
+#ranking-body li[data-uid]:hover{background:var(--mist)}
+#ranking-body [data-uid]:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.player-dlg{text-align:center}
+.player-dlg .lb-av.big{width:84px;height:84px;font-size:46px;margin:0 auto 8px}
+.player-dlg h2{margin:0 0 2px;overflow-wrap:anywhere}
+.player-dlg > p{margin:0 0 16px;color:var(--ink-soft);font-weight:600}
+.player-dlg .form{text-align:left}
+.reasons{border:0;padding:0;margin:0 0 10px}
+.reasons legend{font-weight:800;margin-bottom:8px}
+.reasons label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer;font-weight:600}
+.reasons label:has(input:checked){border-color:var(--sky);background:var(--sky-wash)}
+.reasons input{width:20px;height:20px;margin:0;accent-color:var(--sky-text)}
+.reasons input:disabled + span{color:var(--ink-soft)}
+.adm-btns{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.intro{text-align:center;padding-top:4px}
+.intro-ic{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 12px;border-radius:24px;background:var(--sky-wash);color:var(--sky-text)}
+.intro h2{margin:0 0 8px}
+.intro > p{margin:0 auto 14px;max-width:34ch;line-height:1.5}
+.intro-dots{display:flex;justify-content:center;gap:6px;margin:4px 0 16px}
+.intro-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.intro-dots i.on{background:var(--sky);width:22px;border-radius:999px}
+.photo-fig{margin:0 0 14px}
+.photo-fig .photo{margin:0}
+.photo-fig figcaption{font-size:12px;margin-top:4px;color:var(--ink-soft)}
+.photo-fig figcaption a{color:inherit}

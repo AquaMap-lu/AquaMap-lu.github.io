@@ -1,9 +1,8 @@
 /* Aqua Map – Service Worker
    Hält die App offline verfügbar und speichert angesehene Kartenkacheln. */
-const VERSION = "aqua-map-v10";
+const VERSION = "aqua-map-v11";
 const SHELL_CACHE = `${VERSION}-shell`;
 const TILE_CACHE = "aqua-map-tiles-v2";
-const FONT_CACHE = "aqua-map-fonts-v1";
 const MAX_TILES = 3000;
 const SHELL = [
   "./",
@@ -21,9 +20,19 @@ const SHELL = [
   "./js/lu-border.js",
   "./js/core.js",
   "./js/route.js",
+  "./js/operator.js",
   "./js/namefilter-words.js",
   "./js/features.js",
   "./manifest.webmanifest",
+  "./fonts/atkinson-hyperlegible-next-latin-400-normal.woff2",
+  "./fonts/atkinson-hyperlegible-next-latin-600-normal.woff2",
+  "./fonts/atkinson-hyperlegible-next-latin-800-normal.woff2",
+  "./datenschutz.html",
+  "./bedingungen.html",
+  "./impressum.html",
+  "./lizenzen.html",
+  "./css/legal.css",
+  "./js/legal.js",
   "./icons/favicon-32.png",
   "./icons/favicon-48.png",
   "./icons/icon-maskable-192.png",
@@ -32,9 +41,9 @@ const SHELL = [
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png"
 ];
-const TILE_HOSTS = /^server\.arcgisonline\.com$/;
+// Luftbilder vom Geoportail (ACT Luxemburg, CC0)
+const TILE_HOSTS = /^wmts\d*\.geoportail\.lu$/;
 const OFM_HOST = "tiles.openfreemap.org";
-const FONT_HOSTS = /^fonts\.(googleapis|gstatic)\.com$/;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -42,7 +51,7 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
-    const keep = new Set([SHELL_CACHE, TILE_CACHE, FONT_CACHE]);
+    const keep = new Set([SHELL_CACHE, TILE_CACHE]);
     for (const key of await caches.keys()) if (!keep.has(key)) await caches.delete(key);
     await self.clients.claim();
   })());
@@ -88,12 +97,14 @@ self.addEventListener("fetch", (event) => {
   // App-Seite: zuerst Netz (für Updates), offline aus dem Speicher
   if (req.mode === "navigate") {
     event.respondWith((async () => {
+      // Rechtsseiten unter ihrem eigenen Namen speichern, alles andere ist die App selbst
+      const page = /\/(datenschutz|bedingungen|impressum|lizenzen)\.html$/.test(url.pathname) ? "./" + url.pathname.split("/").pop() : "./index.html";
       try {
         const res = await fetch(req);
-        if (res.ok) (await caches.open(SHELL_CACHE)).put("./index.html", res.clone());
+        if (res.ok) (await caches.open(SHELL_CACHE)).put(page, res.clone());
         return res;
       } catch (e) {
-        return (await caches.match("./index.html")) || Response.error();
+        return (await caches.match(page)) || (await caches.match("./index.html")) || Response.error();
       }
     })());
     return;
@@ -122,9 +133,6 @@ self.addEventListener("fetch", (event) => {
   if (TILE_HOSTS.test(url.hostname)) {
     event.respondWith(cacheFirst(req, TILE_CACHE, true).catch(() => Response.error()));
     return;
-  }
-  if (FONT_HOSTS.test(url.hostname)) {
-    event.respondWith(cacheFirst(req, FONT_CACHE, false).catch(() => Response.error()));
   }
   // Alles andere (Ortssuche, Meldungen, Fotos) normal übers Netz
 });

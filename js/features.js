@@ -44,7 +44,7 @@ const PROFILE_KEY = "aqua-profile-v1";
 const AVATARS = ["💧", "🐟", "🐳", "🦆", "🐸", "🌊", "🐬", "🦦"];
 const LEVELS = [[0, "Tropfen"], [50, "Pfütze"], [150, "Bach"], [300, "Fluss"], [600, "See"], [1000, "Ozean"]];
 function blankProfile() {
-  return { name: "", avatar: "💧", created: null, points: 0, riddles: {}, quiz: {}, quizBest: 0, anagrams: {}, visits: {}, scans: 0, reports: [], badges: {}, lbOptIn: null, stepAwards: {}, waterAwards: {}, photo: null, photoVer: 0, contactHint: "", contactRound: null };
+  return { name: "", avatar: "💧", created: null, points: 0, riddles: {}, quiz: {}, quizBest: 0, anagrams: {}, visits: {}, scans: 0, reports: [], badges: {}, lbOptIn: null, stepAwards: {}, waterAwards: {}, photo: null, photoVer: 0, contactHint: "", contactRound: null, consent: null, consentAt: null };
 }
 let profile = Object.assign(blankProfile(), store.get(PROFILE_KEY, {}));
 
@@ -1053,11 +1053,15 @@ async function lbCall(path, opts = {}) {
 const rpc = (fn, body) => lbCall("rpc/" + fn, { method: "POST", body: JSON.stringify(body || {}) });
 const winCode = (id) => { const h = String(id).replace(/-/g, "").toUpperCase(); return `AQ-${h.slice(0, 4)}-${h.slice(-4)}`; };
 const LB_PHOTO_KEY = "aqua-lb-photo";
+// Version der Einwilligung. Ändern sich Datenschutzerklärung oder Teilnahmebedingungen wesentlich,
+// wird die Version erhöht und alle müssen neu zustimmen.
+const CONSENT_VERSION = "2026-11";
+const hasConsent = () => profile.consent === CONSENT_VERSION;
 let lbTimer = null;
 function lbQueueSync() { if (!lbReady()) return; clearTimeout(lbTimer); lbTimer = setTimeout(lbSync, 2500); }
 async function lbSync() {
-  if (!lbReady() || !profile.name || profile.lbOptIn !== true || !navigator.onLine) return;
-  const body = { p_id: lbIdent.id, p_secret: lbIdent.secret, p_name: profile.name, p_avatar: profile.avatar, p_points: profile.points };
+  if (!lbReady() || !profile.name || profile.lbOptIn !== true || !hasConsent() || !navigator.onLine) return;
+  const body = { p_id: lbIdent.id, p_secret: lbIdent.secret, p_name: profile.name, p_avatar: profile.avatar, p_points: profile.points, p_consent: CONSENT_VERSION };
   // Das Foto nur schicken, wenn es sich geändert hat
   const photoChanged = store.get(LB_PHOTO_KEY, -1) !== (profile.photoVer || 0);
   if (photoChanged) body.p_photo = isPhoto(profile.photo) ? profile.photo : "";
@@ -1073,7 +1077,7 @@ async function lbSync() {
 }
 async function lbRemove() {
   store.set(LB_PHOTO_KEY, -1);
-  profile.contactHint = ""; profile.contactRound = null;
+  profile.contactHint = ""; profile.contactRound = null; profile.consent = null; profile.consentAt = null;
   if (!lbReady()) return;
   try { await rpc("remove_score", { p_id: lbIdent.id, p_secret: lbIdent.secret }); } catch (e) { /* egal */ }
 }
@@ -1120,7 +1124,8 @@ function rulesHTML(c) {
     <li>${esc(t("Wer am {date} um 23:59 Uhr auf Platz 1 liegt, gewinnt eine Trinkflasche. Bei Gleichstand gewinnt, wer die Punktzahl zuerst erreicht hat.", { date: dayMonth(new Date(c.ends_at)) }))}</li>
     <li>${esc(t("Der Gewinner sieht die Nachricht in der App. Wer einen Kontakt angegeben hat, wird zusätzlich benachrichtigt."))}</li>
     <li>${esc(t("Kontaktangaben nutzen wir nur, um den Gewinner zu benachrichtigen. Nach dem Gewinnspiel löschen wir alle anderen."))}</li>
-    <li>${esc(t("Wer schummelt oder beleidigende Namen oder Fotos benutzt, wird ausgeschlossen."))}</li></ol></details>`;
+    <li>${esc(t("Wer schummelt oder beleidigende Namen oder Fotos benutzt, wird ausgeschlossen."))}</li></ol>
+    <p class="fine">${withLinks(t("Alle Regeln stehen in den [Teilnahmebedingungen]."), ["contest"])}</p></details>`;
 }
 function prizeHTML(c, me) {
   if (!c) return "";
@@ -1199,6 +1204,56 @@ async function checkWin() {
     <div class="row2"><button type="button" class="act" data-close>${esc(t("Schließen"))}</button><button type="button" class="act primary" data-contact data-close>${esc(contactValid(c) ? t("Kontakt ändern") : t("Kontakt angeben"))}</button></div></div>`);
 }
 
+/* ---------------- Rechtliches ---------------- */
+// Die Rechtstexte sind eigene Seiten (auch ohne App erreichbar, z. B. für App-Stores)
+const LEGAL_PAGES = { privacy: "datenschutz.html", terms: "bedingungen.html", contest: "bedingungen.html#gewinnspiel", imprint: "impressum.html", licenses: "lizenzen.html" };
+const legalHref = (k) => { const [f, h] = LEGAL_PAGES[k].split("#"); return `${f}?lang=${LANG}${h ? "#" + h : ""}`; };
+const legalA = (k, label) => `<a href="${legalHref(k)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+// Ersetzt [Text] in einer Übersetzung der Reihe nach durch Links
+function withLinks(str, keys) {
+  let i = 0;
+  return esc(str).replace(/\[([^\]]+)\]/g, (m, label) => { const k = keys[i++]; return k ? `<a href="${legalHref(k)}" target="_blank" rel="noopener">${label}</a>` : label; });
+}
+function consentHTML(withContest) {
+  return `<label class="consent"><input type="checkbox" id="lbconsent"><span>${esc(t("Ich bin mindestens 16 Jahre alt oder meine Eltern sind einverstanden."))} ${withContest
+    ? withLinks(t("Ich habe die [Datenschutzerklärung] und die [Teilnahmebedingungen] gelesen."), ["privacy", "contest"])
+    : withLinks(t("Ich habe die [Datenschutzerklärung] und die [Nutzungsbedingungen] gelesen."), ["privacy", "terms"])}</span></label>`;
+}
+function legalLinksHTML() {
+  return `<nav class="legal-links" aria-label="${esc(t("Rechtliches"))}">${legalA("privacy", t("Datenschutz"))}${legalA("terms", t("Nutzungsbedingungen"))}${legalA("imprint", t("Impressum"))}${legalA("licenses", t("Lizenzen"))}</nav>`;
+}
+
+/* ---------------- Spieler ansehen und melden ---------------- */
+let lbRows = [], lbKey = "points";
+const REPORTED_KEY = "aqua-reported";
+function openPlayer(id) {
+  const x = lbRows.find((r) => r.id === id); if (!x) return;
+  const rank = lbRows.indexOf(x) + 1, reported = store.get(REPORTED_KEY, {})[id] || [];
+  const close = openDialog(`<div class="player-dlg"><span class="lb-av big">${avatarHTML(x.photo, x.avatar)}</span>
+    <h2>${esc(x.name)}</h2><p>${esc(t("Platz {n}", { n: rank }))} · ${esc(t("{n} Punkte", { n: num(x[lbKey] || 0) }))}</p>
+    <div id="pbody"><div class="row2"><button type="button" class="act" id="prep">${esc(t("Melden"))}</button><button type="button" class="act primary" data-close>${esc(t("Schließen"))}</button></div></div></div>`);
+  $("#prep").onclick = () => {
+    const reasons = [["name", t("Name ist beleidigend oder unpassend")], ...(x.photo ? [["photo", t("Bild ist unpassend")]] : []), ["cheat", t("Punkte wirken geschummelt")]];
+    $("#pbody").innerHTML = `<form id="pform" class="form"><fieldset class="reasons"><legend>${esc(t("Was stimmt nicht?"))}</legend>
+      ${reasons.map(([k, l]) => `<label><input type="radio" name="preason" value="${k}" ${reported.includes(k) ? "disabled" : ""}><span>${esc(l)}${reported.includes(k) ? ` <small>(${esc(t("schon gemeldet"))})</small>` : ""}</span></label>`).join("")}</fieldset>
+      <p class="fine">${esc(t("Deine Meldung ist anonym. Das Aqua-Map-Team prüft sie. Nach drei Meldungen wird ein Name oder Bild sofort ausgeblendet."))}</p>
+      <div class="row2"><button type="button" class="act" data-close>${esc(t("Abbrechen"))}</button><button type="submit" class="act primary">${esc(t("Melden"))}</button></div></form>`;
+    $("#pform").onsubmit = async (e) => {
+      e.preventDefault();
+      const r = ($("#pform").querySelector('input[name="preason"]:checked') || {}).value;
+      if (!r) { toast(t("Wähle einen Grund aus.")); return; }
+      try {
+        const res = await rpc("report_entry", { p_reporter: lbIdent.id, p_secret: lbIdent.secret, p_target: id, p_reason: r });
+        if (!(await res.json())) throw new Error("nope");
+        const all = store.get(REPORTED_KEY, {}); all[id] = [...new Set([...(all[id] || []), r])]; store.set(REPORTED_KEY, all);
+        close(); toast(t("Danke! Das Team schaut sich das an."));
+      } catch (er) { toast(t("Das hat nicht geklappt. Prüfe deine Internetverbindung.")); }
+    };
+  };
+}
+document.addEventListener("click", (e) => { const el = e.target.closest("#ranking-body [data-uid]"); if (el) openPlayer(el.dataset.uid); });
+document.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const el = e.target.closest && e.target.closest("#ranking-body [data-uid]"); if (el) { e.preventDefault(); openPlayer(el.dataset.uid); } });
+
 function howPoints() {
   return `<h3 class="sec">${esc(t("So sammelst du Punkte"))}</h3><ul class="how">
     <li>${esc(t("Rätsel lösen: bis zu 30 Punkte"))}</li><li>${esc(t("Wasserstelle besuchen (QR-Code oder Route): 20 Punkte"))}</li>
@@ -1208,7 +1263,7 @@ const RANK_DOT = (n) => `<span class="pod-block">${n}</span>`;
 function podiumHTML(rows, key) {
   const top = rows.filter((x) => (x[key] || 0) > 0).slice(0, 3);
   if (!top.length) return "";
-  const slot = (x, place) => x ? `<div class="pod p${place}${x.id === lbIdent.id ? " me" : ""}"><span class="pod-av"><span class="lb-av">${avatarHTML(x.photo, x.avatar)}</span>${place === 1 && contest && !contest.decided ? `<span class="pod-prize" title="${esc(t("Gewinnt die Trinkflasche"))}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="3" rx="1" fill="currentColor"/><path d="M8 6h8l2 3v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z" fill="currentColor"/></svg></span>` : ""}</span>
+  const slot = (x, place) => x ? `<div class="pod p${place}${x.id === lbIdent.id ? " me" : ""}"${x.id === lbIdent.id ? "" : ` data-uid="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc(x.name)}"`}><span class="pod-av"><span class="lb-av">${avatarHTML(x.photo, x.avatar)}</span>${place === 1 && contest && !contest.decided ? `<span class="pod-prize" title="${esc(t("Gewinnt die Trinkflasche"))}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="3" rx="1" fill="currentColor"/><path d="M8 6h8l2 3v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z" fill="currentColor"/></svg></span>` : ""}</span>
       <span class="pod-name">${esc(x.name)}</span><span class="pod-pts">${num(x[key] || 0)}</span>${RANK_DOT(place)}</div>` : `<div class="pod p${place} empty">${RANK_DOT(place)}</div>`;
   return `<div class="podium" aria-label="${esc(t("Die ersten drei"))}">${slot(top[1], 2)}${slot(top[0], 1)}${slot(top[2], 3)}</div>`;
 }
@@ -1223,19 +1278,24 @@ async function renderRanking() {
     return;
   }
   if (!lbReady()) { b.innerHTML = `${meBox(0, profile.points)}<p class="hint">${esc(t("Die gemeinsame Rangliste wird gerade eingerichtet. Bis dahin siehst du hier deine eigenen Punkte."))}</p>${howPoints()}`; return; }
-  if (profile.lbOptIn == null || profile.lbOptIn === false) {
-    const first = profile.lbOptIn == null;
+  if (profile.lbOptIn !== true || !hasConsent()) {
+    const first = profile.lbOptIn !== false, again = profile.lbOptIn === true;
     b.innerHTML = `${prize}<section class="card join-card"><h3 class="card-t">${esc(contestOpen(c) ? t("Beim Gewinnspiel mitmachen?") : t("Bei der Rangliste mitmachen?"))}</h3>
+      ${again ? `<p class="hint">${esc(t("Wir haben die Regeln für die Rangliste überarbeitet. Bitte bestätige sie einmal, damit du weiter mitmachen kannst."))}</p>` : ""}
       <p>${esc(t("Dann sehen alle Aqua-Map-Nutzer deinen Spitznamen, dein Bild und deine Punkte. Mehr nicht. Du kannst das in den Einstellungen jederzeit wieder ausschalten."))}</p>
       ${contestOpen(c) ? contactFieldHTML() : ""}
-      <div class="row2">${first ? `<button type="button" class="act" id="lbno">${esc(t("Nein danke"))}</button>` : ""}<button type="button" class="act primary${first ? "" : " wide"}" id="lbyes">${esc(t("Mitmachen"))}</button></div></section>${howPoints()}`;
-    $("#lbyes").onclick = async () => {
+      ${consentHTML(contestOpen(c))}
+      <div class="row2">${first ? `<button type="button" class="act" id="lbno">${esc(t("Nein danke"))}</button>` : ""}<button type="button" class="act primary${first ? "" : " wide"}" id="lbyes" disabled>${esc(t("Mitmachen"))}</button></div></section>${howPoints()}`;
+    const cb = $("#lbconsent"), yes = $("#lbyes");
+    cb.onchange = () => { yes.disabled = !cb.checked; };
+    yes.onclick = async () => {
+      if (!cb.checked) return;
       const ct = $("#lbcontact") ? $("#lbcontact").value.trim() : "";
-      profile.lbOptIn = true; saveProfile(); await lbSync();
+      profile.lbOptIn = true; profile.consent = CONSENT_VERSION; profile.consentAt = new Date().toISOString(); saveProfile(); await lbSync();
       if (ct) await saveContact(ct);
       renderRanking();
     };
-    const no = $("#lbno"); if (no) no.onclick = () => { profile.lbOptIn = false; saveProfile(); renderRanking(); };
+    const no = $("#lbno"); if (no) no.onclick = async () => { const was = profile.lbOptIn === true; profile.lbOptIn = false; if (was) await lbRemove(); saveProfile(); renderRanking(); };
     return;
   }
   b.innerHTML = `${prize}${meBox(0, profile.points)}<p class="fine">${esc(t("Rangliste wird geladen …"))}</p>`;
@@ -1258,6 +1318,7 @@ async function renderRanking() {
       lbCall(`leaderboard_public?select=${key},photo_status&id=eq.${encodeURIComponent(lbIdent.id)}`)
     ]);
     const rows = await rowsRes.json(), meRow = (await meRes.json())[0] || {}, mine = meRow[key] || 0;
+    lbRows = rows; lbKey = key;
     // eigenes Foto immer aus dem Gerät zeigen, auch solange es geprüft wird
     rows.forEach((x) => { if (x.id === lbIdent.id) x.photo = isPhoto(profile.photo) ? profile.photo : x.photo; });
     const photoPending = isPhoto(profile.photo) && meRow.photo_status === "pending";
@@ -1282,7 +1343,7 @@ async function renderRanking() {
       ${c && contestOpen(c) ? `<div class="lb-contact"><span>${esc(contactValid(c) ? t("Kontakt für den Gewinnfall: {c}", { c: profile.contactHint }) : t("Noch kein Kontakt für den Gewinnfall hinterlegt."))}</span><button type="button" class="linkbtn" data-contact>${esc(contactValid(c) ? t("Ändern") : t("Hinzufügen"))}</button></div>` : ""}
       ${photoPending ? `<p class="hint">${esc(t("Dein Foto wird noch geprüft. Andere sehen es erst, wenn es freigegeben ist."))}</p>` : ""}
       ${podiumHTML(rows, key)}
-      ${rest.length ? `<ol class="lb-list" start="${rows.length - rest.length + 1}">${rest.map((x) => `<li class="${x.id === lbIdent.id ? "me" : ""}"><span class="lb-rank">${rows.indexOf(x) + 1}</span><span class="lb-av">${avatarHTML(x.photo, x.avatar)}</span><span class="lb-name">${esc(x.name)}</span><span class="lb-pts">${num(x[key] || 0)}</span></li>`).join("")}</ol>` : ""}
+      ${rest.length ? `<ol class="lb-list" start="${rows.length - rest.length + 1}">${rest.map((x) => `<li class="${x.id === lbIdent.id ? "me" : ""}"${x.id === lbIdent.id ? "" : ` data-uid="${esc(x.id)}" role="button" tabindex="0"`}><span class="lb-rank">${rows.indexOf(x) + 1}</span><span class="lb-av">${avatarHTML(x.photo, x.avatar)}</span><span class="lb-name">${esc(x.name)}</span><span class="lb-pts">${num(x[key] || 0)}</span></li>`).join("")}</ol>` : ""}
       ${rows.length ? "" : `<p class="lead">${esc(t("Noch niemand dabei. Sei die oder der Erste!"))}</p>`}
       ${c ? `<p class="fine">${esc(t("In der Rangliste stehen die Punkte aus dem Gewinnspiel. Deine Gesamtpunkte siehst du im Profil."))}</p>` : ""}
       <button type="button" class="act wide" id="lbreload">${esc(t("Aktualisieren"))}</button>${howPoints()}`;
@@ -1298,8 +1359,11 @@ async function renderRanking() {
 const ADMIN_PW_KEY = "aqua-admin-pw";
 const adminPw = { get: () => { try { return sessionStorage.getItem(ADMIN_PW_KEY) || ""; } catch (e) { return ""; } }, set: (v) => { try { if (v) sessionStorage.setItem(ADMIN_PW_KEY, v); else sessionStorage.removeItem(ADMIN_PW_KEY); } catch (e) { /* egal */ } } };
 async function adminAction(action, id, text) {
-  try { await rpc("admin_action", { p_pw: adminPw.get(), p_action: action, p_id: id || null, p_text: text || null }); return true; }
-  catch (e) { toast(e.message === "word_too_short" ? "Das Wort ist zu kurz." : "Das hat nicht geklappt: " + e.message); return false; }
+  try {
+    const r = await rpc("admin_action", { p_pw: adminPw.get(), p_action: action, p_id: id || null, p_text: text || null });
+    if ((await r.json()) === false) { adminPw.set(""); toast("Falsches Passwort oder zu viele Versuche. Bitte neu anmelden."); renderAdmin(); return false; }
+    return true;
+  } catch (e) { toast(e.message === "word_too_short" ? "Das Wort ist zu kurz." : "Das hat nicht geklappt: " + e.message); return false; }
 }
 async function renderAdmin() {
   const b = $("#admin-body");
@@ -1313,9 +1377,9 @@ async function renderAdmin() {
   }
   b.innerHTML = `<p class="fine">Wird geladen …</p>`;
   let d;
-  try { d = await (await rpc("admin_list", { p_pw: adminPw.get() })).json(); }
+  try { d = await (await rpc("admin_list", { p_pw: adminPw.get() })).json(); if (!d) throw new Error("not_allowed"); }
   catch (e) {
-    if (e.message === "not_allowed") { adminPw.set(""); toast("Falsches Passwort"); return renderAdmin(); }
+    if (e.message === "not_allowed") { adminPw.set(""); toast("Falsches Passwort. Nach 10 Fehlversuchen ist die Anmeldung 15 Minuten gesperrt."); return renderAdmin(); }
     b.innerHTML = `<p class="hint warn">Die Daten konnten nicht geladen werden. Prüfe die Internetverbindung.</p><button type="button" class="act wide" id="admretry">Erneut versuchen</button>`;
     $("#admretry").onclick = renderAdmin; return;
   }
@@ -1327,12 +1391,17 @@ async function renderAdmin() {
       ${d.pending.length ? `<ul class="adm-photos">${d.pending.map((x) => `<li><img src="${isPhoto(x.photo) ? x.photo : ""}" alt="Foto von ${esc(x.name)}"><div class="adm-pmain"><strong>${esc(x.name)}</strong><span class="fine">${esc(fmt(x.at))}</span>
         <div class="row2"><button type="button" class="act danger" data-adm="photo_reject" data-id="${x.id}">Ablehnen</button><button type="button" class="act primary" data-adm="photo_ok" data-id="${x.id}">Freigeben</button></div></div></li>`).join("")}</ul>` : `<p class="fine">Keine Fotos zu prüfen.</p>`}
     </section>
+    <section class="card adm-card"><h3 class="card-t">Meldungen (${(d.reports || []).length})</h3>
+      <p class="fine">Spieler melden hier unpassende Namen, Bilder oder Schummeln. Ab drei Meldungen wird ein Name automatisch ausgeblendet und ein Bild geht zurück in die Prüfung.</p>
+      ${(d.reports || []).length ? `<ul class="adm-players">${d.reports.map((x) => `<li><span class="lb-av">${avatarHTML(x.photo, x.avatar)}</span><span class="adm-pname">${esc(x.name)}${x.hidden ? ' <span class="adm-flag">ausgeblendet</span>' : ""}<small>${[x.name_n ? `Name ${x.name_n}×` : "", x.photo_n ? `Bild ${x.photo_n}×` : "", x.cheat_n ? `Schummeln ${x.cheat_n}×` : ""].filter(Boolean).join(", ")}</small></span>
+        <span class="adm-btns">${x.hidden ? `<button type="button" class="linkbtn" data-adm="unhide" data-id="${x.id}">Wieder zeigen</button>` : `<button type="button" class="linkbtn" data-adm="dismiss_reports" data-id="${x.id}">Ist in Ordnung</button>`}<button type="button" class="linkbtn danger" data-adm="ban" data-id="${x.id}" data-name="${esc(x.name)}">Ausschließen</button></span></li>`).join("")}</ul>` : `<p class="fine">Keine offenen Meldungen.</p>`}
+    </section>
     <section class="card adm-card"><h3 class="card-t">Gewinnspiel</h3>
       ${c ? `<p>Ende: <strong>${esc(fmt(c.ends_at))}</strong></p>
-        ${c.decided ? (c.winner_name ? `<p>Gewinner: <strong>${esc(c.winner_name)}</strong> mit ${num(c.winner_points || 0)} Punkten</p><p>Gewinncode: <strong class="adm-code">${esc(c.code)}</strong></p><p>Kontakt: <strong>${esc(c.contact || "keiner angegeben")}</strong></p>` : `<p>Niemand hat Punkte gesammelt.</p>`) : `<p class="fine">Läuft noch. Der Gewinner erscheint hier nach dem Ende.</p>`}` : `<p class="fine">Kein Gewinnspiel eingerichtet.</p>`}
+        ${c.decided ? (c.winner_name ? `<p>Gewinner: <strong>${esc(c.winner_name)}</strong> mit ${num(c.winner_points || 0)} Punkten</p><p>Gewinncode: <strong class="adm-code">${esc(c.code)}</strong></p><p>Kontakt: <strong>${esc(c.contact || "keiner angegeben")}</strong></p>${c.contact && c.winner_id ? `<p class="fine">Löscht den Kontakt, sobald die Flasche übergeben ist. Sonst passiert das automatisch 6 Monate nach dem Ende.</p><button type="button" class="act wide" data-adm="clear_contact" data-id="${c.winner_id}">Preis übergeben, Kontakt löschen</button>` : ""}` : `<p>Niemand hat Punkte gesammelt.</p>`) : `<p class="fine">Läuft noch. Der Gewinner erscheint hier nach dem Ende.</p>`}` : `<p class="fine">Kein Gewinnspiel eingerichtet.</p>`}
     </section>
     <section class="card adm-card"><h3 class="card-t">Spieler (${d.players.length})</h3>
-      <ul class="adm-players">${d.players.map((x) => `<li><span class="lb-av">${avatarHTML(x.photo, x.avatar)}</span><span class="adm-pname">${esc(x.name)}${x.name_ok ? "" : ' <span class="adm-flag">gesperrter Name</span>'}${x.has_contact ? ' <span class="adm-flag ok">Kontakt</span>' : ""}<small>${num(x.round_points)} im Gewinnspiel, ${num(x.points)} gesamt</small></span><button type="button" class="linkbtn danger" data-adm="ban" data-id="${x.id}" data-name="${esc(x.name)}">Ausschließen</button></li>`).join("") || `<li class="fine">Noch niemand dabei.</li>`}</ul>
+      <ul class="adm-players">${d.players.map((x) => `<li><span class="lb-av">${avatarHTML(x.photo, x.avatar)}</span><span class="adm-pname">${esc(x.name)}${x.name_ok ? "" : ' <span class="adm-flag">gesperrter Name</span>'}${x.hidden ? ' <span class="adm-flag">ausgeblendet</span>' : ""}${x.has_contact ? ' <span class="adm-flag ok">Kontakt</span>' : ""}<small>${num(x.round_points)} im Gewinnspiel, ${num(x.points)} gesamt</small></span><button type="button" class="linkbtn danger" data-adm="ban" data-id="${x.id}" data-name="${esc(x.name)}">Ausschließen</button></li>`).join("") || `<li class="fine">Noch niemand dabei.</li>`}</ul>
     </section>
     <section class="card adm-card"><h3 class="card-t">Wörter sperren</h3>
       <p class="fine">Spitznamen mit diesem Wort werden abgelehnt und aus der Rangliste ausgeblendet. Eine feste Liste mit Beleidigungen in fünf Sprachen ist schon eingebaut.</p>
@@ -1347,7 +1416,7 @@ async function renderAdmin() {
   b.querySelectorAll("[data-adm]").forEach((btn) => btn.onclick = async () => {
     const a = btn.dataset.adm;
     if (a === "ban" && !confirmInline(btn, `„${btn.dataset.name}“ ausschließen? Der Eintrag wird gelöscht und das Gerät kann nicht mehr mitmachen.`)) return;
-    if (await adminAction(a, btn.dataset.id, btn.dataset.text)) { toast({ photo_ok: "Foto freigegeben", photo_reject: "Foto abgelehnt", ban: "Ausgeschlossen", unban: "Wieder zugelassen", unblock_word: "Wort freigegeben" }[a] || "Erledigt"); renderAdmin(); }
+    if (await adminAction(a, btn.dataset.id, btn.dataset.text)) { toast({ photo_ok: "Foto freigegeben", photo_reject: "Foto abgelehnt", ban: "Ausgeschlossen", unban: "Wieder zugelassen", unblock_word: "Wort freigegeben", unhide: "Wird wieder gezeigt", dismiss_reports: "Meldungen erledigt", clear_contact: "Kontakt gelöscht" }[a] || "Erledigt"); renderAdmin(); }
   });
 }
 // Zweimal tippen statt Browser-Dialog: der erste Tipp fragt nach, der zweite führt aus
@@ -1414,16 +1483,24 @@ function renderSettings() {
       <div class="seg" role="radiogroup">${[["light", t("Hell")], ["dark", t("Dunkel")], ["system", t("Wie das Gerät")]].map(([k, l]) => `<label><input type="radio" name="stheme" value="${k}" ${k === th ? "checked" : ""}><span>${esc(l)}</span></label>`).join("")}</div>
     </section>
     <section class="card"><h3 class="card-t">${esc(t("Rangliste"))}</h3>
-      <label class="switch"><input type="checkbox" id="slb" ${profile.lbOptIn ? "checked" : ""} ${profile.name ? "" : "disabled"}><span>${esc(t("Mit Spitzname in der Rangliste erscheinen"))}</span></label>
+      <label class="switch"><input type="checkbox" id="slb" ${profile.lbOptIn && hasConsent() ? "checked" : ""} ${profile.name ? "" : "disabled"}><span>${esc(t("Mit Spitzname in der Rangliste erscheinen"))}</span></label>
       ${profile.name ? "" : `<p class="fine">${esc(t("Dafür brauchst du zuerst ein Profil."))}</p>`}
     </section>
     <section class="card water-info-card"><h3 class="card-t">${esc(t("Woher kommt das Wasser?"))}</h3>
       ${info.map(([h, p]) => (h ? `<h4>${esc(h)}</h4>` : "") + `<p>${esc(p)}</p>`).join("")}
       <p class="fine">${esc(t("Quellen: Ville de Luxembourg, Service des eaux; Regierung Luxemburg, Wasserwirtschaftsamt; SEBES."))}</p>
     </section>
-    <section class="card"><h3 class="card-t">${esc(t("Über Aqua Map"))}</h3>
-      <p class="fine">${esc(t("Wasserstellen und Ortsnamen: OpenStreetMap-Mitwirkende (ODbL). Karte: OpenFreeMap, OpenMapTiles. Satellit: Esri. Ortssuche: Photon. Routen: Valhalla (FOSSGIS). Angaben ohne Gewähr."))}</p>
+    <section class="card"><h3 class="card-t">${esc(t("Deine Daten"))}</h3>
+      <p class="fine">${esc(t("Fast alles bleibt auf diesem Gerät. Nur wenn du bei der Rangliste mitmachst, speichern wir Spitzname, Bild und Punkte online."))}</p>
+      <button type="button" class="act wide" id="sexport">${esc(t("Meine Daten herunterladen"))}</button>
       <button type="button" class="act danger wide" id="sreset">${esc(t("Alle Daten auf diesem Gerät löschen"))}</button>
+    </section>
+    <section class="card"><h3 class="card-t">${esc(t("Über Aqua Map"))}</h3>
+      <div class="row2"><button type="button" class="act" id="sshare">${esc(t("App teilen"))}</button><button type="button" class="act" id="sintro">${esc(t("Einführung ansehen"))}</button></div>
+      <p class="fine">${esc(t("Wasserstellen und Ortsnamen: OpenStreetMap-Mitwirkende (ODbL). Karte: OpenFreeMap, OpenMapTiles. Luftbilder: ACT Luxemburg (CC0). Ortssuche: Photon. Routen: Valhalla (FOSSGIS). Angaben ohne Gewähr."))}</p>
+      <p class="fine">${esc(t("Ob das Wasser gerade fließt und trinkbar ist, kann sich ändern. Achte auf Schilder vor Ort."))}</p>
+      <p class="fine">${esc(t("Betrieben von {name}", { name: OPERATOR.name }))} · ${/^\[/.test(OPERATOR.email) ? esc(OPERATOR.email) : `<a href="mailto:${esc(OPERATOR.email)}">${esc(OPERATOR.email)}</a>`} · ${esc(t("Version {v}", { v: APP_VERSION }))}</p>
+      ${legalLinksHTML()}
     </section>`;
   $("#sback").onclick = () => go("profile");
   b.querySelectorAll('input[name="slang"]').forEach((rb) => rb.onchange = () => setLang(rb.value));
@@ -1431,7 +1508,13 @@ function renderSettings() {
     try { localStorage.setItem(THEME_KEY, JSON.stringify(rb.value)); } catch (e) { /* egal */ }
     applyThemeAttr(); themeMap(true);
   });
-  $("#slb").onchange = async (e) => { profile.lbOptIn = e.target.checked; saveProfile(); if (!profile.lbOptIn) { await lbRemove(); saveProfile(); } else lbSync(); };
+  $("#slb").onchange = async (e) => {
+    if (e.target.checked && !hasConsent()) { e.target.checked = false; go("ranking"); return; }
+    profile.lbOptIn = e.target.checked; saveProfile(); if (!profile.lbOptIn) { await lbRemove(); saveProfile(); } else lbSync();
+  };
+  $("#sexport").onclick = exportMyData;
+  $("#sshare").onclick = shareApp;
+  $("#sintro").onclick = () => showIntro(true);
   $("#sreset").onclick = () => {
     $("#sreset").outerHTML = `<div class="confirm" id="sreset"><p>${esc(t("Wirklich alles löschen? Profil, Punkte, Schritte, gemerkte Stellen und Einstellungen auf diesem Gerät gehen verloren."))}</p>
       <div class="row2"><button class="act" type="button" id="rno">${esc(t("Abbrechen"))}</button><button class="act danger" type="button" id="ryes">${esc(t("Ja, alles löschen"))}</button></div></div>`;
@@ -1439,6 +1522,67 @@ function renderSettings() {
     $("#ryes").onclick = async () => { await lbRemove(); try { Object.keys(localStorage).filter((k) => k.startsWith("aqua-")).forEach((k) => localStorage.removeItem(k)); } catch (er) { /* egal */ } location.reload(); };
   };
 }
+// Auskunft über alle gespeicherten Daten (Art. 15 und 20 DSGVO) als Datei
+async function exportMyData() {
+  const btn = $("#sexport"); if (btn) btn.disabled = true;
+  const device = {};
+  try { Object.keys(localStorage).filter((k) => k.startsWith("aqua-")).sort().forEach((k) => { let v = localStorage.getItem(k); try { v = JSON.parse(v); } catch (e) { /* Text */ } device[k] = v; }); } catch (e) { /* kein Speicher */ }
+  // Das geheime Gerätepasswort für die Rangliste gehört nicht in eine Datei, die man weitergeben könnte
+  if (device["aqua-lb-id"]) device["aqua-lb-id"] = { id: device["aqua-lb-id"].id, secret: "(nicht exportiert)" };
+  let online = null, note = "";
+  if (lbReady() && navigator.onLine) {
+    try { const r = await rpc("my_data", { p_id: lbIdent.id, p_secret: lbIdent.secret }); online = await r.json(); }
+    catch (e) { note = "Online-Daten konnten nicht geladen werden. Versuche es später noch einmal."; }
+  }
+  const data = { app: "Aqua Map", version: APP_VERSION, exported_at: new Date().toISOString(),
+    explanation: "on_this_device: alles, was Aqua Map in diesem Browser gespeichert hat. online: dein Eintrag in der Rangliste (Supabase, Frankfurt), falls vorhanden.",
+    on_this_device: device, online: online || (note ? { error: note } : "Kein Eintrag in der Online-Rangliste.") };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `aqua-map-daten-${today()}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  if (btn) btn.disabled = false;
+  toast(t("Datei mit deinen Daten wird heruntergeladen"));
+}
+async function shareApp() {
+  const url = new URL("./", location.href).href;
+  const data = { title: "Aqua Map", text: t("Alle kostenlosen Trinkwasserstellen in Luxemburg auf einer Karte."), url };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+    await navigator.clipboard.writeText(url); toast(t("Link kopiert"));
+  } catch (e) { if (e && e.name !== "AbortError") toast(url); }
+}
+
+/* ---------------- Einführung beim ersten Start ---------------- */
+const INTRO_KEY = "aqua-intro";
+function showIntro(force) {
+  if (!force && store.get(INTRO_KEY, false)) return;
+  const slides = [
+    { ic: "map", h: t("Gratis Wasser finden"), p: t("Die Karte zeigt alle Trinkbrunnen, Wasserspender und Refill-Stationen in Luxemburg. Tippe auf einen Punkt für Details und den Weg dorthin.") },
+    { ic: "game", h: t("Punkte sammeln"), p: t("Löse Rätsel, besuche Wasserstellen und erreiche dein Trinkziel. Wer am Ende des Gewinnspiels vorne liegt, gewinnt eine Trinkflasche.") },
+    { ic: "lock", h: t("Deine Daten bleiben bei dir"), p: t("Profil, Schritte und Trinkmengen werden nur auf deinem Gerät gespeichert. Online erscheinst du nur, wenn du bei der Rangliste mitmachst.") }
+  ];
+  const ICONS = {
+    map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/>',
+    game: '<path d="M12 3l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.5 6.7 19.3l1.1-5.9L3.4 9.3l6-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    lock: '<rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>'
+  };
+  let i = 0;
+  const close = openDialog(`<div class="intro" id="intro" aria-live="polite"></div>`);
+  const done = () => close();
+  const draw = () => {
+    const sl = slides[i];
+    $("#intro").innerHTML = `<span class="intro-ic"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">${ICONS[sl.ic]}</svg></span>
+      <h2>${esc(sl.h)}</h2><p>${esc(sl.p)}</p>
+      <div class="intro-dots" aria-hidden="true">${slides.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div>
+      ${i === slides.length - 1 ? `<p class="fine">${withLinks(t("Mehr dazu in der [Datenschutzerklärung]."), ["privacy"])}</p>` : ""}
+      <div class="row2"><button type="button" class="act" id="iskip">${esc(i === 0 ? t("Überspringen") : t("Zurück"))}</button><button type="button" class="act primary" id="inext">${esc(i === slides.length - 1 ? t("Los geht's") : t("Weiter"))}</button></div>`;
+    $("#inext").onclick = () => { if (i === slides.length - 1) done(); else { i++; draw(); $("#inext").focus(); } };
+    $("#iskip").onclick = () => { if (i === 0) done(); else { i--; draw(); } };
+  };
+  draw();
+  store.set(INTRO_KEY, true); // auch Wegklicken zählt als gesehen
+}
+
 const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
 if (mqDark.addEventListener) mqDark.addEventListener("change", () => { if (themeSetting() === "system") { applyThemeAttr(); themeMap(true); } });
 
@@ -1491,5 +1635,9 @@ scheduleReminder();
 if (profile.lbOptIn) { lbQueueSync(); setTimeout(checkWin, 2500); }
 window.addEventListener("online", () => { if (profile.lbOptIn) lbQueueSync(); });
 if (/^#(spiel|raetsel)$/.test(location.hash)) go("games");
+if (location.hash === "#heute") go("today");
+if (location.hash === "#rangliste") go("ranking");
 if (location.hash === "#admin") go("admin");
+// Einführung nur beim allerersten Start (nicht für alte Nutzer, nicht auf der Moderationsseite)
+if (location.hash !== "#admin" && !profile.created && !store.get(INTRO_KEY, false)) setTimeout(() => { if ($("#dlg").hidden) showIntro(false); }, 700);
 window.addEventListener("hashchange", () => { if (location.hash === "#admin") go("admin"); });

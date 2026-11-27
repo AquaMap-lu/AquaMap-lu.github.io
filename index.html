@@ -13,6 +13,17 @@
 <meta name="apple-mobile-web-app-title" content="Aqua Map">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yanisfabeck-cpu.github.io/aqua-app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aqua Map">
+<meta property="og:title" content="Aqua Map – Gratis Trinkwasser in Luxemburg">
+<meta property="og:description" content="Alle kostenlosen Trinkbrunnen, Wasserspender und Refill-Stationen in Luxemburg auf einer Karte. Mit Rätseln, Trinkziel und Gewinnspiel.">
+<meta property="og:url" content="https://yanisfabeck-cpu.github.io/aqua-app/">
+<meta property="og:image" content="https://yanisfabeck-cpu.github.io/aqua-app/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aqua Map: Karte mit Trinkwasserstellen in Luxemburg">
+<meta name="twitter:card" content="summary_large_image">
 <script>
   // Design vor dem ersten Zeichnen setzen, damit der dunkle Modus nicht aufblitzt
   (function () {
@@ -23,12 +34,10 @@
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet" crossorigin="anonymous">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/vendor.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
@@ -122,6 +131,7 @@
       <footer class="sheet-foot">
         <p><span data-i18n="Wasserstelle fehlt?">Wasserstelle fehlt?</span> <button type="button" class="linkbtn" data-go="add" data-i18n="Jetzt eintragen">Jetzt eintragen</button></p>
         <p><span data-i18n="Daten:">Daten:</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" data-i18n="OpenStreetMap-Mitwirkende">OpenStreetMap-Mitwirkende</a> (ODbL). <span data-i18n="Karte: OpenFreeMap. Ortssuche: Photon. Routen: Valhalla. Angaben ohne Gewähr.">Karte: OpenFreeMap. Ortssuche: Photon. Routen: Valhalla. Angaben ohne Gewähr.</span></p>
+        <nav class="legal-links" data-i18n-aria="Rechtliches" aria-label="Rechtliches"><a href="datenschutz.html" target="_blank" rel="noopener" data-i18n="Datenschutz">Datenschutz</a><a href="bedingungen.html" target="_blank" rel="noopener" data-i18n="Nutzungsbedingungen">Nutzungsbedingungen</a><a href="impressum.html" target="_blank" rel="noopener" data-i18n="Impressum">Impressum</a></nav>
       </footer>
     </div>
   </section>
@@ -219,6 +229,7 @@
 <script src="js/lu-border.js"></script>
 <script src="js/core.js"></script>
 <script src="js/route.js"></script>
+<script src="js/operator.js"></script>
 <script src="js/namefilter-words.js"></script>
 <script src="js/features.js"></script>
 </body>
