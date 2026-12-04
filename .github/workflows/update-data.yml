@@ -2,7 +2,7 @@ name: Wasserstellen aktualisieren
 
 on:
   schedule:
-    - cron: "17 3 * * *"   # jeden Tag um 03:17 UTC
+    - cron: "17 3 * * *"   # jeden Tag um 03:17 UTC (hält auch die Datenbank wach)
   workflow_dispatch:        # auch per Knopfdruck unter „Actions“
 
 permissions:
@@ -19,6 +19,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Datenbank wach halten
+        # Supabase pausiert kostenlose Projekte nach 7 Tagen ohne Aufrufe. Ein täglicher Aufruf verhindert das.
+        # Der Schlüssel ist der öffentliche Publishable Key, der auch in der App steht.
+        continue-on-error: true
+        run: |
+          curl -fsS -X POST "https://zwperzojxovytftcvuwf.supabase.co/rest/v1/rpc/contest_info" \
+            -H "apikey: sb_publishable_HRJUl4dzeOSkGSbj73zraQ_MaDNycjA" -H "Content-Type: application/json" -d '{}' -o /dev/null \
+            && echo "Datenbank ist wach."
       - uses: actions/setup-node@v4
         with:
           node-version: 22

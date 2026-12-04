@@ -44,7 +44,7 @@ const PROFILE_KEY = "aqua-profile-v1";
 const AVATARS = ["💧", "🐟", "🐳", "🦆", "🐸", "🌊", "🐬", "🦦"];
 const LEVELS = [[0, "Tropfen"], [50, "Pfütze"], [150, "Bach"], [300, "Fluss"], [600, "See"], [1000, "Ozean"]];
 function blankProfile() {
-  return { name: "", avatar: "💧", created: null, points: 0, riddles: {}, quiz: {}, quizBest: 0, anagrams: {}, visits: {}, scans: 0, reports: [], badges: {}, lbOptIn: null, stepAwards: {}, waterAwards: {}, photo: null, photoVer: 0, contactHint: "", contactRound: null, consent: null, consentAt: null };
+  return { name: "", avatar: "💧", created: null, points: 0, riddles: {}, quiz: {}, quizBest: 0, anagrams: {}, visits: {}, scans: 0, reports: [], badges: {}, lbOptIn: null, stepAwards: {}, waterAwards: {}, photo: null, photoVer: 0, consent: null, consentAt: null, lbId: null, arcade: { day: "", pts: 0, best: 0 } };
 }
 let profile = Object.assign(blankProfile(), store.get(PROFILE_KEY, {}));
 
@@ -58,7 +58,8 @@ const BADGES = [
   { id: "first-report", name: "Brunnenfinder", desc: "Eine fehlende Wasserstelle gemeldet", test: (p) => p.reports.length >= 1 },
   { id: "steps-10k", name: "Zehntausender", desc: "10.000 Schritte an einem Tag gezählt", test: () => Object.values(health.days).some((d) => d.steps >= 10000) },
   { id: "water-7", name: "Gut versorgt", desc: "7 Tage dein Trinkziel erreicht", test: (p) => Object.keys(p.waterAwards).length >= 7 },
-  { id: "points-300", name: "Wasserprofi", desc: "300 Punkte gesammelt", test: (p) => p.points >= 300 }
+  { id: "points-300", name: "Wasserprofi", desc: "300 Punkte gesammelt", test: (p) => p.points >= 300 },
+  { id: "drops-100", name: "Flaschengeist", desc: "100 Tropfen-Punkte in einer Runde Gluck-Gluck", test: (p) => !!(p.arcade && p.arcade.best >= 100) }
 ];
 
 function saveProfile() { store.set(PROFILE_KEY, profile); renderNavAvatar(); lbQueueSync(); }
@@ -133,7 +134,8 @@ function profileForm(editing) {
     </fieldset>
     ${!editing && profile.points ? `<p class="fine">${esc(t("Deine bisherigen {n} Punkte werden übernommen.", { n: profile.points }))}</p>` : ""}
     <div class="row2">${editing ? `<button class="act" type="button" id="profcancel">${esc(t("Abbrechen"))}</button>` : ""}<button class="act primary" type="submit">${esc(editing ? t("Speichern") : t("Profil erstellen"))}</button></div>
-    <p class="fine">${esc(t("Dein Profil wird auf diesem Gerät gespeichert. Es gibt kein Konto und kein Passwort."))}</p>
+    <p class="fine">${esc(t("Dein Profil wird auf diesem Gerät gespeichert. Für die Rangliste meldest du dich später mit deiner E-Mail-Adresse an."))}</p>
+    ${!editing && lbReady() && !signedIn() ? `<p class="fine">${esc(t("Du hast schon ein Konto?"))} <button type="button" class="linkbtn" data-auth="signin">${esc(t("Anmelden"))}</button></p>` : ""}
   </form>`;
 }
 function bindProfileForm(editing) {
@@ -187,6 +189,7 @@ function renderProfile() {
       <span class="avatar-lg" aria-hidden="true">${avatarHTML(profile.photo, profile.avatar)}</span>
       <div><p class="prof-name">${esc(profile.name)}</p><p class="prof-level">${esc(t("Level {n}: {name}", { n: lv.i + 1, name: lv.name }))}</p></div>
     </div>
+    ${lbReady() ? (signedIn() ? `<p class="acct-line">${esc(t("Angemeldet als {email}", { email: session.email || "…" }))}</p>` : `<div class="acct-box"><p>${esc(t("Melde dich mit deiner E-Mail-Adresse an, um bei der Rangliste mitzumachen und deine Punkte auf jedem Gerät zu haben."))}</p><div class="row2"><button type="button" class="act" data-auth="signin">${esc(t("Anmelden"))}</button><button type="button" class="act primary" data-auth="signup">${esc(t("Konto erstellen"))}</button></div></div>`) : ""}
     <div class="levelbar" role="progressbar" aria-label="${esc(t("Fortschritt zum nächsten Level"))}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
     <p class="fine">${esc(lv.to ? t("Noch {n} Punkte bis {level}", { n: lv.to - profile.points, level: lv.next }) : t("Du hast das höchste Level erreicht."))}</p>
     <dl class="stats">
@@ -204,10 +207,10 @@ function renderProfile() {
     <div class="row2 prof-actions" id="profactions"><button class="act" type="button" id="profedit">${esc(t("Profil bearbeiten"))}</button><button class="act danger" type="button" id="profdel">${esc(t("Profil löschen"))}</button></div>`;
   $("#profedit").onclick = () => { b.innerHTML = profileForm(true); bindProfileForm(true); };
   $("#profdel").onclick = () => {
-    $("#profactions").outerHTML = `<div class="confirm" id="profactions"><p>${esc(t("Profil wirklich löschen? Punkte, Abzeichen und die Liste deiner Meldungen auf diesem Gerät gehen verloren. Deine Meldungen bei OpenStreetMap bleiben bestehen."))}</p>
+    $("#profactions").outerHTML = `<div class="confirm" id="profactions"><p>${esc(t("Profil wirklich löschen? Punkte, Abzeichen und die Liste deiner Meldungen auf diesem Gerät gehen verloren, und du wirst abgemeldet. Dein Konto löschst du in den Einstellungen. Deine Meldungen bei OpenStreetMap bleiben bestehen."))}</p>
       <div class="row2"><button class="act" type="button" id="delno">${esc(t("Abbrechen"))}</button><button class="act danger" type="button" id="delyes">${esc(t("Ja, löschen"))}</button></div></div>`;
     $("#delno").onclick = renderProfile;
-    $("#delyes").onclick = async () => { await lbRemove(); profile = blankProfile(); saveProfile(); drawReports(); renderProfile(); toast(t("Profil gelöscht")); };
+    $("#delyes").onclick = async () => { await lbRemove(); await signOut(); profile = blankProfile(); saveProfile(); drawReports(); renderProfile(); toast(t("Profil gelöscht")); };
   };
   const sf = $("#showfavs");
   if (sf) sf.onclick = () => { go("map"); $("#tab-fav").click(); if (isMobile()) { setSheet("half"); scrollToList(); } };
@@ -383,19 +386,20 @@ function renderGames() {
     <ul class="modes">
       <li><button type="button" class="mode" data-mode="riddle">${dropSVG("brunnen", 30)}<span class="m-main"><span class="m-title">${esc(t("Wasser-Rätsel"))}</span><span class="m-desc">${esc(t("Errate, was gemeint ist. Tipps helfen dir weiter."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nR, b: RIDDLES.length }))}</span></button></li>
       <li><button type="button" class="mode" data-mode="quiz">${dropSVG("hahn", 30)}<span class="m-main"><span class="m-title">${esc(t("Wasser-Quiz"))}</span><span class="m-desc">${esc(t("10 Fragen zu Wasser und zu Luxemburgs Flüssen."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nQ, b: QUIZ.length }))}</span></button></li>
+      <li><button type="button" class="mode mode-fun" data-mode="drops"><span class="m-ic-fun" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="9" y="2" width="12" height="5" rx="2" fill="#00A3E0"/><path d="M8 8h14l3 5v12a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V13z" fill="#fff" stroke="#13304D" stroke-width="2"/><path d="M6 19h18v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="#00A3E0"/><circle cx="12" cy="15" r="1.6" fill="#13304D"/><circle cx="18" cy="15" r="1.6" fill="#13304D"/></svg></span><span class="m-main"><span class="m-title">${esc(t("Gluck-Gluck!"))}</span><span class="m-desc">${esc(t("Fang Regentropfen mit deiner Flasche und weich den Socken aus. Ganz ohne Rätsel."))}</span></span><span class="m-prog">${profile.arcade && profile.arcade.best ? esc(t("Rekord {n}", { n: num(profile.arcade.best) })) : esc(t("Neu"))}</span></button></li>
       <li><button type="button" class="mode" data-mode="anagram">${dropSVG("refill", 30)}<span class="m-main"><span class="m-title">${esc(t("Buchstabensalat"))}</span><span class="m-desc">${esc(t("Bring die Buchstaben in die richtige Reihenfolge."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nA, b: ANAGRAMS.length }))}</span></button></li>
     </ul>
-    <p class="fine">${esc(t("Punkte gibt es für jedes Rätsel beim ersten Lösen. Ein Tipp kostet ein paar Punkte."))}</p>`;
+    <p class="fine">${esc(t("Punkte gibt es für jedes Rätsel beim ersten Lösen. Ein Tipp kostet ein paar Punkte."))} ${esc(t("Bei Gluck-Gluck gibt es bis zu 60 Punkte pro Tag."))}</p>`;
   document.querySelectorAll(".mode").forEach((b) => b.onclick = () => {
     const m = b.dataset.mode;
-    if (m === "riddle") startRiddle(); else if (m === "quiz") startQuiz(); else startAnagram();
+    if (m === "riddle") startRiddle(); else if (m === "quiz") startQuiz(); else if (m === "drops") { game = { mode: "drops" }; renderGame(); } else startAnagram();
   });
 }
 function renderGame() {
-  if (game.mode === "riddle") renderRiddle(); else if (game.mode === "quiz") renderQuiz(); else renderAnagram();
+  if (game.mode === "riddle") renderRiddle(); else if (game.mode === "quiz") renderQuiz(); else if (game.mode === "drops") renderDrops(); else renderAnagram();
   $("#page-games").scrollTop = 0;
 }
-$("#games-body").addEventListener("click", (e) => { if (e.target.closest("#gback")) { game = null; renderGames(); } });
+$("#games-body").addEventListener("click", (e) => { if (e.target.closest("#gback")) { if (typeof stopDrops === "function") stopDrops(); game = null; renderGames(); } });
 const gameBack = () => backBtnHTML(t("Alle Spiele"), "gback");
 const firstOpen = (list, done, key) => { const i = list.findIndex((x) => !done[key(x)]); return i < 0 ? 0 : i; };
 
@@ -634,21 +638,6 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) stopScanner(); else if ($("#scanresult").hidden) startScanner();
 });
 
-/* QR-Code für eine Wasserstelle */
-function fountainURL(it) { return location.href.split("#")[0].split("?")[0] + "#" + it.id; }
-function showFountainQR(it) {
-  const qr = qrcode(0, "M"); qr.addData(fountainURL(it)); qr.make();
-  const svg = qr.createSvgTag({ cellSize: 8, margin: 3, scalable: true });
-  openDialog(`<h2>${esc(t("QR-Code für diese Wasserstelle"))}</h2><p>${esc(it.title)}${it.locality ? ", " + esc(it.locality) : ""}</p>
-    <div class="qrbox">${svg}</div>
-    <p class="fine">${esc(t("Drucke den Code als Aufkleber aus und bring ihn an der Wasserstelle an. Wer ihn mit Aqua Map scannt, sieht alle Infos und sammelt Punkte."))}</p>
-    <div class="row2"><button type="button" class="act" data-close>${esc(t("Schließen"))}</button><a class="act primary" id="qrdl" download="aqua-map-${it.id}.png">${esc(t("Als Bild speichern"))}</a></div>`);
-  const n = qr.getModuleCount(), cell = 12, m = 4, c = document.createElement("canvas");
-  c.width = c.height = (n + m * 2) * cell;
-  const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = "#13304D";
-  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) ctx.fillRect((k + m) * cell, (r + m) * cell, cell, cell);
-  $("#qrdl").href = c.toDataURL("image/png");
-}
 
 /* ---------------- Fehlende Wasserstelle eintragen ---------------- */
 const ADD_KINDS = {
@@ -1042,10 +1031,14 @@ function updateStepsUI() {
 // der Rangliste und die Funktionen upsert_score, remove_score, set_contact und contest_info, die das Geheimnis prüfen.
 const LB = { url: "https://zwperzojxovytftcvuwf.supabase.co", key: "sb_publishable_HRJUl4dzeOSkGSbj73zraQ_MaDNycjA" };
 const lbReady = () => !!(LB.url && LB.key);
-const lbIdent = (() => { let v = store.get("aqua-lb-id", null); if (!v) { const rnd = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); v = { id: rnd(), secret: rnd() + rnd() }; store.set("aqua-lb-id", v); } return v; })();
+// Alte Geräte-Kennung aus der Zeit vor den Konten (wird beim ersten Anmelden übernommen)
+const legacyIdent = () => { const v = store.get("aqua-lb-id", null); return v && v.id && v.secret ? v : null; };
+// Eigene Kennung in der Rangliste (vom Server vergeben, nicht die Konto-ID)
+const meId = () => profile.lbId || null;
 async function lbCall(path, opts = {}) {
-  // Publishable Keys gehören nur in den apikey-Header (sie sind kein JWT)
-  const auth = LB.key.startsWith("eyJ") ? { Authorization: `Bearer ${LB.key}` } : {};
+  // Publishable Keys gehören nur in den apikey-Header (sie sind kein JWT). Angemeldet: Zugangs-Token des Kontos.
+  const tok = await authToken();
+  const auth = tok ? { Authorization: `Bearer ${tok}` } : LB.key.startsWith("eyJ") ? { Authorization: `Bearer ${LB.key}` } : {};
   const res = await fetch(`${LB.url}/rest/v1/${path}`, { ...opts, headers: { apikey: LB.key, ...auth, "Content-Type": "application/json", ...(opts.headers || {}) } });
   if (!res.ok) { let m = ""; try { m = (await res.json()).message || ""; } catch (e) { /* kein JSON */ } throw new Error(m || "HTTP " + res.status); }
   return res;
@@ -1055,31 +1048,244 @@ const winCode = (id) => { const h = String(id).replace(/-/g, "").toUpperCase(); 
 const LB_PHOTO_KEY = "aqua-lb-photo";
 // Version der Einwilligung. Ändern sich Datenschutzerklärung oder Teilnahmebedingungen wesentlich,
 // wird die Version erhöht und alle müssen neu zustimmen.
-const CONSENT_VERSION = "2026-11";
+const CONSENT_VERSION = "2026-12";
 const hasConsent = () => profile.consent === CONSENT_VERSION;
+/* ---------------- Konto: Anmelden mit E-Mail und Passwort (Supabase Auth) ---------------- */
+const AUTH_KEY = "aqua-auth", PENDING_CONSENT_KEY = "aqua-pending-consent";
+let session = store.get(AUTH_KEY, null); // { access_token, refresh_token, expires_at, email }
+const signedIn = () => !!(session && session.refresh_token);
+const APP_URL = () => new URL("./", location.href).href;
+function setSession(d) {
+  if (!d || !d.access_token || !d.refresh_token) { session = null; store.set(AUTH_KEY, null); return; }
+  session = { access_token: d.access_token, refresh_token: d.refresh_token,
+    expires_at: +d.expires_at || Math.floor(Date.now() / 1000) + (+d.expires_in || 3600),
+    email: (d.user && d.user.email) || (session && session.email) || "" };
+  store.set(AUTH_KEY, session);
+}
+async function authReq(path, body, opts = {}) {
+  const res = await fetch(`${LB.url}/auth/v1/${path}`, { method: opts.method || "POST",
+    headers: { apikey: LB.key, "Content-Type": "application/json", ...(opts.token ? { Authorization: "Bearer " + opts.token } : {}) },
+    body: body ? JSON.stringify(body) : undefined });
+  let data = null; try { data = await res.json(); } catch (e) { /* leere Antwort */ }
+  if (!res.ok) { const er = new Error((data && (data.msg || data.error_description || data.message)) || "HTTP " + res.status); er.code = (data && (data.error_code || data.error)) || "http_" + res.status; er.status = res.status; throw er; }
+  return data;
+}
+let refreshing = null;
+async function authToken() {
+  if (!signedIn()) return null;
+  if (session.expires_at * 1000 - Date.now() > 60000) return session.access_token;
+  if (!refreshing) {
+    refreshing = authReq("token?grant_type=refresh_token", { refresh_token: session.refresh_token })
+      .then((d) => { setSession(d); return session ? session.access_token : null; })
+      // Ungültige Anmeldung: abmelden. Ohne Internet: später erneut versuchen.
+      .catch((e) => { if (e.status === 400 || e.status === 401 || e.status === 403) signOutLocal(); return null; })
+      .finally(() => { refreshing = null; });
+  }
+  return refreshing;
+}
+function signOutLocal() {
+  session = null; store.set(AUTH_KEY, null);
+  profile.lbId = null; profile.lbOptIn = false; profile.lbBanned = false; store.set(PROFILE_KEY, profile);
+}
+async function signOut() {
+  const tok = session && session.access_token;
+  signOutLocal();
+  if (tok) { try { await authReq("logout", null, { token: tok }); } catch (e) { /* egal */ } }
+}
+// Eigenen Eintrag vom Server holen: Name, Bild und Punkte von anderen Geräten übernehmen
+async function lbPull() {
+  const me = await (await rpc("lb_me")).json();
+  if (!me) return null;
+  if (me.email && session) { session.email = me.email; store.set(AUTH_KEY, session); }
+  profile.lbBanned = !!me.banned;
+  const e = me.entry;
+  if (e) {
+    profile.lbId = e.id;
+    if (!profile.name) {
+      profile.name = e.name; profile.avatar = e.avatar || profile.avatar;
+      if (!profile.created) profile.created = new Date().toISOString();
+      if (isPhoto(e.photo)) { profile.photo = e.photo; profile.photoVer = (profile.photoVer || 0) + 1; store.set(LB_PHOTO_KEY, profile.photoVer); profile.photoState = "ok"; }
+    }
+    if ((e.points || 0) > profile.points) { profile.points = e.points; checkBadges(); }
+    if (e.consent_version === CONSENT_VERSION) { profile.consent = CONSENT_VERSION; profile.lbOptIn = true; }
+  }
+  store.set(PROFILE_KEY, profile); renderNavAvatar();
+  return me;
+}
+async function afterSignIn(consented) {
+  if (consented || store.get(PENDING_CONSENT_KEY, null) === CONSENT_VERSION) {
+    profile.consent = CONSENT_VERSION; profile.consentAt = new Date().toISOString(); profile.lbOptIn = true;
+    store.set(PENDING_CONSENT_KEY, null);
+  }
+  // Eintrag aus der Zeit vor den Konten mit dem Konto verbinden
+  const dev = legacyIdent();
+  if (dev) { try { await rpc("lb_claim", { p_id: dev.id, p_secret: dev.secret }); store.set("aqua-lb-id", null); } catch (e) { /* später erneut */ } }
+  try { await lbPull(); } catch (e) { /* offline */ }
+  store.set(PROFILE_KEY, profile);
+  await lbSync();
+  renderNavAvatar();
+  if (view === "ranking") renderRanking(); else if (view === "profile") renderProfile(); else if (view === "settings") renderSettings();
+}
+
 let lbTimer = null;
 function lbQueueSync() { if (!lbReady()) return; clearTimeout(lbTimer); lbTimer = setTimeout(lbSync, 2500); }
 async function lbSync() {
-  if (!lbReady() || !profile.name || profile.lbOptIn !== true || !hasConsent() || !navigator.onLine) return;
-  const body = { p_id: lbIdent.id, p_secret: lbIdent.secret, p_name: profile.name, p_avatar: profile.avatar, p_points: profile.points, p_consent: CONSENT_VERSION };
+  if (!lbReady() || !signedIn() || !profile.name || profile.lbOptIn !== true || !hasConsent() || !navigator.onLine) return;
+  const body = { p_name: profile.name, p_avatar: profile.avatar, p_points: profile.points, p_consent: CONSENT_VERSION };
   // Das Foto nur schicken, wenn es sich geändert hat
   const photoChanged = store.get(LB_PHOTO_KEY, -1) !== (profile.photoVer || 0);
   if (photoChanged) body.p_photo = isPhoto(profile.photo) ? profile.photo : "";
   try {
-    await rpc("upsert_score", body);
+    const d = await (await rpc("lb_save", body)).json();
+    if (d && d.id) profile.lbId = d.id;
+    // Auf einem anderen Gerät gesammelte Punkte übernehmen
+    if (d && d.points > profile.points) { profile.points = d.points; checkBadges(); }
     if (photoChanged) { store.set(LB_PHOTO_KEY, profile.photoVer || 0); if (isPhoto(profile.photo)) profile.photoState = "pending"; }
-    if (profile.nameRejected || profile.lbBanned) { profile.nameRejected = false; profile.lbBanned = false; store.set(PROFILE_KEY, profile); }
+    profile.nameRejected = false; profile.lbBanned = false;
+    store.set(PROFILE_KEY, profile);
   } catch (e) {
-    // Name gesperrt oder Gerät ausgeschlossen: merken und in der Rangliste anzeigen
+    // Name gesperrt oder Konto ausgeschlossen: merken und in der Rangliste anzeigen
     if (e.message === "name_not_allowed" && !profile.nameRejected) { profile.nameRejected = true; store.set(PROFILE_KEY, profile); }
     if (e.message === "banned" && !profile.lbBanned) { profile.lbBanned = true; store.set(PROFILE_KEY, profile); }
+    if (e.message === "consent_required") { profile.consent = null; store.set(PROFILE_KEY, profile); }
   }
 }
+// Aus der Rangliste austragen (das Konto bleibt bestehen)
 async function lbRemove() {
   store.set(LB_PHOTO_KEY, -1);
-  profile.contactHint = ""; profile.contactRound = null; profile.consent = null; profile.consentAt = null;
+  profile.consent = null; profile.consentAt = null; profile.lbId = null;
   if (!lbReady()) return;
-  try { await rpc("remove_score", { p_id: lbIdent.id, p_secret: lbIdent.secret }); } catch (e) { /* egal */ }
+  if (signedIn()) { try { await rpc("lb_remove"); } catch (e) { /* egal */ } }
+  const dev = legacyIdent();
+  if (dev) { try { await rpc("remove_score", { p_id: dev.id, p_secret: dev.secret }); store.set("aqua-lb-id", null); } catch (e) { /* egal */ } }
+}
+
+/* Anmelde-Dialog: Anmelden, Konto erstellen, Passwort vergessen */
+const EYE = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>`;
+function authErrorText(e) {
+  const c = e && e.code;
+  if (!c) return t("Keine Verbindung. Prüfe deine Internetverbindung.");
+  if (c === "invalid_credentials" || c === "invalid_grant") return t("E-Mail-Adresse oder Passwort stimmt nicht.");
+  if (c === "email_not_confirmed") return t("Bestätige zuerst deine E-Mail-Adresse. Schau in dein Postfach.");
+  if (c === "user_already_exists" || c === "email_exists") return t("Mit dieser E-Mail-Adresse gibt es schon ein Konto. Melde dich an.");
+  if (c === "weak_password") return t("Das Passwort ist zu leicht zu erraten. Nimm mindestens 8 Zeichen mit Buchstaben und Zahlen.");
+  if (/rate_limit/.test(c)) return t("Zu viele Versuche. Warte ein paar Minuten und versuche es dann noch einmal.");
+  if (c === "email_address_invalid" || c === "validation_failed") return t("Bitte gib eine gültige E-Mail-Adresse ein.");
+  if (c === "signup_disabled" || c === "email_provider_disabled") return t("Neue Konten sind gerade nicht möglich.");
+  if (c === "email_address_not_authorized" || c === "unexpected_failure" || e.status >= 500) return t("Die E-Mail konnte nicht verschickt werden. Versuche es später noch einmal.");
+  if (c === "same_password") return t("Das neue Passwort muss anders sein als das alte.");
+  return t("Das hat nicht geklappt. Versuche es noch einmal.");
+}
+const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function pwField(id, auto, label) {
+  return `<label class="field"><span>${esc(label)}</span><span class="pw-wrap"><input id="${id}" type="password" autocomplete="${auto}" required maxlength="72"><button type="button" class="pw-eye" data-eye="${id}" aria-label="${esc(t("Passwort anzeigen"))}" aria-pressed="false">${EYE}</button></span></label>`;
+}
+document.addEventListener("click", (e) => {
+  const eye = e.target.closest("[data-eye]");
+  if (eye) { const inp = $("#" + eye.dataset.eye); const show = inp.type === "password"; inp.type = show ? "text" : "password"; eye.setAttribute("aria-pressed", String(show)); return; }
+  const a = e.target.closest("[data-auth]"); if (a) openAuth(a.dataset.auth);
+});
+function openAuth(mode = "signin", email = "") {
+  if (!lbReady()) return;
+  const close = openDialog(`<div class="auth-dlg" id="authdlg"></div>`);
+  const draw = () => {
+    const box = $("#authdlg"), signup = mode === "signup";
+    if (mode === "sent") {
+      box.innerHTML = `<h2>${esc(t("Schau in dein Postfach"))}</h2><p>${esc(t("Wir haben dir eine E-Mail an {email} geschickt. Tippe auf den Link darin, dann bist du angemeldet.", { email }))}</p>
+        <p class="fine">${esc(t("Keine E-Mail bekommen? Schau auch im Spam-Ordner nach."))}</p><button type="button" class="act primary wide" data-close>${esc(t("OK"))}</button>`;
+      return;
+    }
+    if (mode === "reset") {
+      box.innerHTML = `<h2>${esc(t("Passwort vergessen"))}</h2><p class="fine">${esc(t("Gib die E-Mail-Adresse deines Kontos ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst."))}</p>
+        <form id="authform" class="form" novalidate><label class="field"><span>${esc(t("E-Mail-Adresse"))}</span><input id="aemail" type="email" inputmode="email" autocomplete="email" required maxlength="254" value="${esc(email)}"></label>
+        <p class="field-err" id="aerr" role="alert" hidden></p>
+        <button type="submit" class="act primary wide" id="ago">${esc(t("Link schicken"))}</button></form>
+        <p class="auth-switch"><button type="button" class="linkbtn" id="aswitch">${esc(t("Zurück zum Anmelden"))}</button></p>`;
+    } else {
+      box.innerHTML = `<h2>${esc(signup ? t("Konto erstellen") : t("Anmelden"))}</h2>
+        <p class="fine">${esc(signup ? t("Mit einem Konto machst du bei der Rangliste mit und hast deine Punkte auf jedem Gerät.") : t("Melde dich mit deiner E-Mail-Adresse und deinem Passwort an."))}</p>
+        <form id="authform" class="form" novalidate>
+          <label class="field"><span>${esc(t("E-Mail-Adresse"))}</span><input id="aemail" type="email" inputmode="email" autocomplete="${signup ? "email" : "username"}" required maxlength="254" value="${esc(email)}"></label>
+          ${pwField("apw", signup ? "new-password" : "current-password", t("Passwort"))}
+          ${signup ? `<p class="fine">${esc(t("Mindestens 8 Zeichen."))}</p>${consentHTML(contestOpen(contest))}` : ""}
+          <p class="field-err" id="aerr" role="alert" hidden></p>
+          <button type="submit" class="act primary wide" id="ago">${esc(signup ? t("Konto erstellen") : t("Anmelden"))}</button>
+        </form>
+        ${signup ? "" : `<p class="auth-switch"><button type="button" class="linkbtn" id="aforgot">${esc(t("Passwort vergessen?"))}</button></p>`}
+        <p class="auth-switch">${esc(signup ? t("Du hast schon ein Konto?") : t("Noch kein Konto?"))} <button type="button" class="linkbtn" id="aswitch">${esc(signup ? t("Anmelden") : t("Konto erstellen"))}</button></p>`;
+    }
+    const keep = () => { email = $("#aemail").value.trim(); };
+    $("#aswitch").onclick = () => { keep(); mode = mode === "signin" ? "signup" : "signin"; draw(); $("#aemail").focus(); };
+    const fg = $("#aforgot"); if (fg) fg.onclick = () => { keep(); mode = "reset"; draw(); $("#aemail").focus(); };
+    const err = (m, field) => { const el = $("#aerr"); el.textContent = m; el.hidden = !m; if (field) $(field).focus(); };
+    $("#authform").onsubmit = async (ev) => {
+      ev.preventDefault();
+      keep();
+      if (!validEmail(email)) return err(t("Bitte gib eine gültige E-Mail-Adresse ein."), "#aemail");
+      const pw = $("#apw") ? $("#apw").value : "";
+      if (mode === "signup" && pw.length < 8) return err(t("Das Passwort braucht mindestens 8 Zeichen."), "#apw");
+      if (mode === "signin" && !pw) return err(t("Gib dein Passwort ein."), "#apw");
+      if (mode === "signup" && !$("#lbconsent").checked) return err(t("Bitte bestätige zuerst das Häkchen."), "#lbconsent");
+      if (!navigator.onLine) return err(t("Keine Verbindung. Prüfe deine Internetverbindung."));
+      const go = $("#ago"); go.disabled = true; err("");
+      try {
+        if (mode === "reset") {
+          await authReq(`recover?redirect_to=${encodeURIComponent(APP_URL())}`, { email });
+          mode = "sent"; draw(); return;
+        }
+        if (mode === "signup") {
+          const d = await authReq(`signup?redirect_to=${encodeURIComponent(APP_URL())}`, { email, password: pw });
+          if (!d || !d.access_token) {
+            // Bestätigung per E-Mail nötig: Einwilligung bis zur ersten Anmeldung merken
+            store.set(PENDING_CONSENT_KEY, CONSENT_VERSION); mode = "sent"; draw(); return;
+          }
+          setSession(d); close(); toast(t("Konto erstellt. Willkommen!")); await afterSignIn(true); return;
+        }
+        const d = await authReq("token?grant_type=password", { email, password: pw });
+        setSession(d); close(); toast(t("Du bist angemeldet.")); await afterSignIn(false);
+      } catch (e) {
+        go.disabled = false; err(authErrorText(e));
+        if (e.code === "user_already_exists" || e.code === "email_exists") { mode = "signin"; draw(); err(authErrorText(e)); }
+      }
+    };
+  };
+  draw();
+  setTimeout(() => { const f = $("#aemail"); if (f) f.focus(); }, 50);
+}
+// Neues Passwort festlegen (nach dem Link aus der E-Mail oder in den Einstellungen)
+function openNewPassword() {
+  const close = openDialog(`<div class="auth-dlg"><h2>${esc(t("Neues Passwort"))}</h2>
+    <form id="npform" class="form" novalidate>${pwField("npw", "new-password", t("Neues Passwort"))}<p class="fine">${esc(t("Mindestens 8 Zeichen."))}</p>
+    <p class="field-err" id="nperr" role="alert" hidden></p>
+    <div class="row2"><button type="button" class="act" data-close>${esc(t("Abbrechen"))}</button><button type="submit" class="act primary">${esc(t("Speichern"))}</button></div></form></div>`);
+  $("#npform").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const pw = $("#npw").value, er = $("#nperr");
+    if (pw.length < 8) { er.textContent = t("Das Passwort braucht mindestens 8 Zeichen."); er.hidden = false; return; }
+    try { await authReq("user", { password: pw }, { method: "PUT", token: await authToken() }); close(); toast(t("Passwort geändert")); }
+    catch (e) { er.textContent = authErrorText(e); er.hidden = false; }
+  };
+}
+// Rückkehr über einen Link aus einer E-Mail (Bestätigung oder Passwort zurücksetzen)
+function handleAuthRedirect() {
+  const h = location.hash.slice(1);
+  if (!/(^|&)(access_token|error_code)=/.test(h)) return;
+  const q = new URLSearchParams(h);
+  history.replaceState(null, "", location.pathname + location.search);
+  if (q.get("error_code")) { toast(q.get("error_code") === "otp_expired" ? t("Der Link ist abgelaufen. Fordere einen neuen an.") : t("Der Link funktioniert nicht mehr. Fordere einen neuen an.")); return; }
+  setSession({ access_token: q.get("access_token"), refresh_token: q.get("refresh_token"), expires_at: q.get("expires_at"), expires_in: q.get("expires_in") });
+  if (!signedIn()) return;
+  if (q.get("type") === "recovery") openNewPassword(); else toast(t("E-Mail bestätigt. Du bist angemeldet."));
+  afterSignIn(false);
+}
+async function deleteAccount() {
+  try {
+    const ok = await (await rpc("delete_account")).json();
+    if (!ok) throw new Error("nope");
+    store.set(LB_PHOTO_KEY, -1); profile.consent = null; signOutLocal();
+    toast(t("Dein Konto wurde gelöscht."));
+    return true;
+  } catch (e) { toast(t("Das hat nicht geklappt. Prüfe deine Internetverbindung.")); return false; }
 }
 
 // Gewinnspiel
@@ -1119,11 +1325,10 @@ const BOTTLE_SVG = `<svg class="prize-bottle" viewBox="0 0 90 160" width="78" he
 const TROPHY = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5A3.5 3.5 0 0 1 16.5 11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 14v4M8 20h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 function rulesHTML(c) {
   return `<details class="prize-rules"><summary>${esc(t("Teilnahmebedingungen"))}</summary><ol>
-    <li>${esc(t("Mitmachen ist kostenlos. Du brauchst ein Profil und musst bei der Rangliste mitmachen."))}</li>
+    <li>${esc(t("Mitmachen ist kostenlos. Du brauchst ein Konto mit E-Mail-Adresse und musst bei der Rangliste mitmachen."))}</li>
     <li>${esc(t("Es zählen die Punkte, die du während des Gewinnspiels sammelst, höchstens 500 pro Tag."))}</li>
     <li>${esc(t("Wer am {date} um 23:59 Uhr auf Platz 1 liegt, gewinnt eine Trinkflasche. Bei Gleichstand gewinnt, wer die Punktzahl zuerst erreicht hat.", { date: dayMonth(new Date(c.ends_at)) }))}</li>
-    <li>${esc(t("Der Gewinner sieht die Nachricht in der App. Wer einen Kontakt angegeben hat, wird zusätzlich benachrichtigt."))}</li>
-    <li>${esc(t("Kontaktangaben nutzen wir nur, um den Gewinner zu benachrichtigen. Nach dem Gewinnspiel löschen wir alle anderen."))}</li>
+    <li>${esc(t("Der Gewinner sieht die Nachricht in der App und bekommt eine E-Mail an die Adresse seines Kontos."))}</li>
     <li>${esc(t("Wer schummelt oder beleidigende Namen oder Fotos benutzt, wird ausgeschlossen."))}</li></ol>
     <p class="fine">${withLinks(t("Alle Regeln stehen in den [Teilnahmebedingungen]."), ["contest"])}</p></details>`;
 }
@@ -1134,11 +1339,11 @@ function prizeHTML(c, me) {
     return `<section class="prize"><div class="prize-main"><p class="prize-tag">${TROPHY}${esc(t("Gewinnspiel"))}</p><p class="prize-t">${esc(t("Das Gewinnspiel ist vorbei"))}</p><p class="prize-sub">${esc(t("Der Gewinner wird gerade ermittelt."))}</p></div>${BOTTLE_SVG}</section>`;
   }
   if (c.decided) {
-    const iWon = c.winner_id && c.winner_id === lbIdent.id;
+    const iWon = c.winner_id && c.winner_id === meId();
     if (iWon) return `<section class="prize won"><div class="prize-main"><p class="prize-tag">${TROPHY}${esc(t("Gewinnspiel"))}</p><p class="prize-t">${esc(t("Du hast gewonnen!"))}</p>
       <p class="prize-sub">${esc(t("Du bist auf Platz 1 und bekommst die Trinkflasche."))}</p>
-      <p class="prize-code">${esc(t("Dein Gewinncode"))} <strong>${esc(winCode(lbIdent.id))}</strong></p>
-      <button type="button" class="act prize-btn" data-contact>${esc(profile.contactHint ? t("Kontakt ändern") : t("Kontakt angeben"))}</button></div>${BOTTLE_SVG}</section>`;
+      <p class="prize-code">${esc(t("Dein Gewinncode"))} <strong>${esc(winCode(meId()))}</strong></p>
+      <p class="prize-sub">${esc(t("Wir schreiben dir an {email}.", { email: (session && session.email) || t("deine E-Mail-Adresse") }))}</p></div>${BOTTLE_SVG}</section>`;
     return `<section class="prize"><div class="prize-main"><p class="prize-tag">${TROPHY}${esc(t("Gewinnspiel beendet"))}</p>
       ${c.winner_id ? `<div class="prize-winner"><span class="lb-av">${avatarHTML(c.winner_photo, c.winner_avatar)}</span><p class="prize-t small">${esc(t("{name} hat die Trinkflasche gewonnen", { name: c.winner_name || "?" }))}</p></div>
       <p class="prize-sub">${esc(t("Mit {n} Punkten. Herzlichen Glückwunsch!", { n: num(c.winner_points || 0) }))}</p>` : `<p class="prize-t small">${esc(t("Diesmal hat niemand Punkte gesammelt."))}</p>`}
@@ -1153,55 +1358,19 @@ function prizeHTML(c, me) {
       ${rulesHTML(c)}
     </div>${BOTTLE_SVG}</section>`;
 }
-const maskContact = (v) => { v = String(v || "").trim(); if (v.length <= 4) return "•".repeat(v.length); return v.slice(0, 2) + "•••" + v.slice(-3); };
-// Nach dem Ende bleibt der Kontakt nur beim Gewinner gespeichert
-const contactValid = (c) => {
-  if (!profile.contactHint) return false;
-  if (!c) return true;
-  if (c.decided) return c.winner_id === lbIdent.id;
-  return profile.contactRound == null || profile.contactRound === c.id;
-};
-function contactFieldHTML() {
-  return `<label class="field"><span>${esc(t("Kontakt, falls du gewinnst"))} <span class="opt-l">${esc(t("freiwillig"))}</span></span><input id="lbcontact" maxlength="120" autocomplete="email" inputmode="email" placeholder="${esc(t("E-Mail oder Telefonnummer"))}"></label>
-    <p class="fine">${esc(t("Nur das Aqua-Map-Team sieht diese Angabe. Wir nutzen sie nur, um dich bei einem Gewinn zu benachrichtigen, und löschen sie nach dem Gewinnspiel, außer beim Gewinner. Bist du unter 16, frag vorher deine Eltern."))}</p>`;
-}
-async function saveContact(value) {
-  value = String(value || "").trim().slice(0, 120);
-  try {
-    await lbSync();
-    const r = await rpc("set_contact", { p_id: lbIdent.id, p_secret: lbIdent.secret, p_contact: value });
-    if (!(await r.json())) throw new Error("nope");
-    profile.contactHint = value ? maskContact(value) : ""; profile.contactRound = contest ? contest.id : null;
-    saveProfile();
-    toast(value ? t("Kontakt gespeichert. Wir melden uns, wenn du gewinnst.") : t("Kontakt gelöscht"));
-    return true;
-  } catch (e) { toast(t("Das hat nicht geklappt. Prüfe deine Internetverbindung.")); return false; }
-}
-function openContactDialog() {
-  const close = openDialog(`<h2>${esc(t("Kontakt für das Gewinnspiel"))}</h2>
-    <form id="ctform" class="form">${contactFieldHTML()}
-      ${profile.contactHint ? `<p class="fine">${esc(t("Hinterlegt: {c}", { c: profile.contactHint }))}</p>` : ""}
-      <div class="row2"><button type="button" class="act" data-close>${esc(t("Abbrechen"))}</button><button type="submit" class="act primary">${esc(t("Speichern"))}</button></div>
-      ${profile.contactHint ? `<button type="button" class="linkbtn" id="ctdel">${esc(t("Kontakt löschen"))}</button>` : ""}
-    </form>`);
-  $("#ctform").onsubmit = async (e) => { e.preventDefault(); const v = $("#lbcontact").value.trim(); if (!v) { $("#lbcontact").focus(); return; } if (await saveContact(v)) { close(); if (view === "ranking") renderRanking(); } };
-  const d = $("#ctdel"); if (d) d.onclick = async () => { if (await saveContact("")) { close(); if (view === "ranking") renderRanking(); } };
-}
-document.addEventListener("click", (e) => { if (e.target.closest("[data-contact]")) openContactDialog(); });
-
 // Gewinner bekommt beim Öffnen der App eine Nachricht
 async function checkWin() {
-  if (!lbReady() || profile.lbOptIn !== true || !profile.name) return;
+  if (!lbReady() || !signedIn() || profile.lbOptIn !== true || !profile.name) return;
   const c = await loadContest(true);
-  if (!c || !c.decided || c.winner_id !== lbIdent.id) return;
+  if (!c || !c.decided || !meId() || c.winner_id !== meId()) return;
   const k = "aqua-won-" + c.id; if (store.get(k, false)) return;
   store.set(k, true);
   if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate([90, 60, 90, 60, 160]);
   openDialog(`<div class="won-dlg">${BOTTLE_SVG}<h2>${esc(t("Du hast gewonnen!"))}</h2>
     <p>${esc(t("Du bist auf Platz 1 und bekommst die Trinkflasche."))}</p>
-    <p class="prize-code">${esc(t("Dein Gewinncode"))} <strong>${esc(winCode(lbIdent.id))}</strong></p>
-    <p class="fine">${esc(contactValid(c) ? t("Wir melden uns über deinen hinterlegten Kontakt. Zeig den Code, wenn du die Flasche bekommst.") : t("Gib an, wie wir dich erreichen können, damit du die Flasche bekommst. Zeig den Code bei der Übergabe."))}</p>
-    <div class="row2"><button type="button" class="act" data-close>${esc(t("Schließen"))}</button><button type="button" class="act primary" data-contact data-close>${esc(contactValid(c) ? t("Kontakt ändern") : t("Kontakt angeben"))}</button></div></div>`);
+    <p class="prize-code">${esc(t("Dein Gewinncode"))} <strong>${esc(winCode(meId()))}</strong></p>
+    <p class="fine">${esc(t("Wir schreiben dir an {email}. Zeig den Code, wenn du die Flasche bekommst.", { email: (session && session.email) || t("deine E-Mail-Adresse") }))}</p>
+    <div class="row2"><button type="button" class="act primary wide" data-close>${esc(t("Super!"))}</button></div></div>`);
 }
 
 /* ---------------- Rechtliches ---------------- */
@@ -1231,7 +1400,8 @@ function openPlayer(id) {
   const rank = lbRows.indexOf(x) + 1, reported = store.get(REPORTED_KEY, {})[id] || [];
   const close = openDialog(`<div class="player-dlg"><span class="lb-av big">${avatarHTML(x.photo, x.avatar)}</span>
     <h2>${esc(x.name)}</h2><p>${esc(t("Platz {n}", { n: rank }))} · ${esc(t("{n} Punkte", { n: num(x[lbKey] || 0) }))}</p>
-    <div id="pbody"><div class="row2"><button type="button" class="act" id="prep">${esc(t("Melden"))}</button><button type="button" class="act primary" data-close>${esc(t("Schließen"))}</button></div></div></div>`);
+    <div id="pbody"><div class="row2">${meId() ? `<button type="button" class="act" id="prep">${esc(t("Melden"))}</button>` : ""}<button type="button" class="act primary${meId() ? "" : " wide"}" data-close>${esc(t("Schließen"))}</button></div></div></div>`);
+  if (!meId()) return;
   $("#prep").onclick = () => {
     const reasons = [["name", t("Name ist beleidigend oder unpassend")], ...(x.photo ? [["photo", t("Bild ist unpassend")]] : []), ["cheat", t("Punkte wirken geschummelt")]];
     $("#pbody").innerHTML = `<form id="pform" class="form"><fieldset class="reasons"><legend>${esc(t("Was stimmt nicht?"))}</legend>
@@ -1243,7 +1413,7 @@ function openPlayer(id) {
       const r = ($("#pform").querySelector('input[name="preason"]:checked') || {}).value;
       if (!r) { toast(t("Wähle einen Grund aus.")); return; }
       try {
-        const res = await rpc("report_entry", { p_reporter: lbIdent.id, p_secret: lbIdent.secret, p_target: id, p_reason: r });
+        const res = await rpc("lb_report", { p_target: id, p_reason: r });
         if (!(await res.json())) throw new Error("nope");
         const all = store.get(REPORTED_KEY, {}); all[id] = [...new Set([...(all[id] || []), r])]; store.set(REPORTED_KEY, all);
         close(); toast(t("Danke! Das Team schaut sich das an."));
@@ -1260,10 +1430,27 @@ function howPoints() {
     <li>${esc(t("Fehlende Wasserstelle melden: 20 Punkte"))}</li><li>${esc(t("Trinkziel erreichen: 10 Punkte pro Tag"))}</li><li>${esc(t("1.000 Schritte: 5 Punkte"))}</li></ul>`;
 }
 const RANK_DOT = (n) => `<span class="pod-block">${n}</span>`;
+function lbListHTML(rows, rest, key) {
+  return rest.length ? `<ol class="lb-list" start="${rows.length - rest.length + 1}">${rest.map((x) => `<li class="${x.id === meId() ? "me" : ""}"${x.id === meId() ? "" : ` data-uid="${esc(x.id)}" role="button" tabindex="0"`}><span class="lb-rank">${rows.indexOf(x) + 1}</span><span class="lb-av">${avatarHTML(x.photo, x.avatar)}</span><span class="lb-name">${esc(x.name)}</span><span class="lb-pts">${num(x[key] || 0)}</span></li>`).join("")}</ol>` : "";
+}
+// Wer (noch) nicht mitmacht, sieht trotzdem, wer gerade vorne liegt
+const PREVIEW_HTML = () => `<section class="lb-preview" id="lbpreview" aria-live="polite"><p class="fine">${esc(t("Rangliste wird geladen …"))}</p></section>`;
+async function rankingPreview(c) {
+  const key = c ? "round_points" : "points", tie = c ? "round_updated_at" : "updated_at";
+  try {
+    const rows = await (await lbCall(`leaderboard_public?select=id,name,avatar,photo,${key}&order=${key}.desc,${tie}.asc&limit=10`)).json();
+    const el = $("#lbpreview"); if (!el || view !== "ranking") return;
+    lbRows = rows; lbKey = key;
+    if (!rows.length) { el.innerHTML = `<p class="fine">${esc(t("Noch niemand dabei. Sei die oder der Erste!"))}</p>`; return; }
+    el.innerHTML = `<h3 class="card-t">${esc(t("So sieht es gerade aus"))}</h3>${podiumHTML(rows, key)}${lbListHTML(rows, rows.filter((x, i) => i >= 3 || (x[key] || 0) <= 0), key)}`;
+  } catch (e) {
+    const el = $("#lbpreview"); if (el) el.innerHTML = `<p class="fine">${esc(t("Die Rangliste konnte nicht geladen werden. Prüfe deine Internetverbindung."))}</p>`;
+  }
+}
 function podiumHTML(rows, key) {
   const top = rows.filter((x) => (x[key] || 0) > 0).slice(0, 3);
   if (!top.length) return "";
-  const slot = (x, place) => x ? `<div class="pod p${place}${x.id === lbIdent.id ? " me" : ""}"${x.id === lbIdent.id ? "" : ` data-uid="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc(x.name)}"`}><span class="pod-av"><span class="lb-av">${avatarHTML(x.photo, x.avatar)}</span>${place === 1 && contest && !contest.decided ? `<span class="pod-prize" title="${esc(t("Gewinnt die Trinkflasche"))}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="3" rx="1" fill="currentColor"/><path d="M8 6h8l2 3v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z" fill="currentColor"/></svg></span>` : ""}</span>
+  const slot = (x, place) => x ? `<div class="pod p${place}${x.id === meId() ? " me" : ""}"${x.id === meId() ? "" : ` data-uid="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc(x.name)}"`}><span class="pod-av"><span class="lb-av">${avatarHTML(x.photo, x.avatar)}</span>${place === 1 && contest && !contest.decided ? `<span class="pod-prize" title="${esc(t("Gewinnt die Trinkflasche"))}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="3" rx="1" fill="currentColor"/><path d="M8 6h8l2 3v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z" fill="currentColor"/></svg></span>` : ""}</span>
       <span class="pod-name">${esc(x.name)}</span><span class="pod-pts">${num(x[key] || 0)}</span>${RANK_DOT(place)}</div>` : `<div class="pod p${place} empty">${RANK_DOT(place)}</div>`;
   return `<div class="podium" aria-label="${esc(t("Die ersten drei"))}">${slot(top[1], 2)}${slot(top[0], 1)}${slot(top[2], 3)}</div>`;
 }
@@ -1274,28 +1461,35 @@ async function renderRanking() {
   const prize = prizeHTML(c);
   const meBox = (rank, pts, extra) => `<div class="lb-me"><span class="lb-av">${profile.name ? avatarHTML(profile.photo, profile.avatar) : "💧"}</span><div class="lb-me-main"><span class="lb-name">${esc(profile.name || t("Du"))}</span>${extra ? `<span class="lb-me-sub">${esc(extra)}</span>` : ""}</div><span class="lb-pts">${rank ? esc(t("Platz {n}", { n: rank })) + "<br>" : ""}<small>${esc(t("{n} Punkte", { n: num(pts) }))}</small></span></div>`;
   if (!profile.name) {
-    b.innerHTML = `${prize}<p class="lead">${esc(t("Erstelle zuerst ein Profil mit Spitzname, um in der Rangliste mitzumachen."))}</p><button type="button" class="act primary wide" data-go="profile">${esc(t("Profil erstellen"))}</button>${howPoints()}`;
+    b.innerHTML = `${prize}<p class="lead">${esc(t("Erstelle zuerst ein Profil mit Spitzname, um in der Rangliste mitzumachen."))}</p><button type="button" class="act primary wide" data-go="profile">${esc(t("Profil erstellen"))}</button>
+      ${signedIn() ? "" : `<p class="fine">${esc(t("Du hast schon ein Konto?"))} <button type="button" class="linkbtn" data-auth="signin">${esc(t("Anmelden"))}</button></p>`}${lbReady() ? PREVIEW_HTML() : ""}${howPoints()}`;
+    if (lbReady()) rankingPreview(c);
     return;
   }
   if (!lbReady()) { b.innerHTML = `${meBox(0, profile.points)}<p class="hint">${esc(t("Die gemeinsame Rangliste wird gerade eingerichtet. Bis dahin siehst du hier deine eigenen Punkte."))}</p>${howPoints()}`; return; }
+  if (!signedIn()) {
+    b.innerHTML = `${prize}<section class="card join-card"><h3 class="card-t">${esc(contestOpen(c) ? t("Beim Gewinnspiel mitmachen?") : t("Bei der Rangliste mitmachen?"))}</h3>
+      <p>${esc(t("Melde dich mit deiner E-Mail-Adresse an. Dann sehen alle Aqua-Map-Nutzer deinen Spitznamen, dein Bild und deine Punkte. Deine E-Mail-Adresse sieht nur das Aqua-Map-Team."))}</p>
+      <p class="fine">${esc(t("Mit einem Konto hast du deine Punkte auf jedem Gerät, und wir können dich benachrichtigen, wenn du gewinnst."))}</p>
+      <div class="row2"><button type="button" class="act" data-auth="signin">${esc(t("Anmelden"))}</button><button type="button" class="act primary" data-auth="signup">${esc(t("Konto erstellen"))}</button></div></section>${PREVIEW_HTML()}${howPoints()}`;
+    rankingPreview(c);
+    return;
+  }
   if (profile.lbOptIn !== true || !hasConsent()) {
-    const first = profile.lbOptIn !== false, again = profile.lbOptIn === true;
+    const again = !!meId();
     b.innerHTML = `${prize}<section class="card join-card"><h3 class="card-t">${esc(contestOpen(c) ? t("Beim Gewinnspiel mitmachen?") : t("Bei der Rangliste mitmachen?"))}</h3>
       ${again ? `<p class="hint">${esc(t("Wir haben die Regeln für die Rangliste überarbeitet. Bitte bestätige sie einmal, damit du weiter mitmachen kannst."))}</p>` : ""}
       <p>${esc(t("Dann sehen alle Aqua-Map-Nutzer deinen Spitznamen, dein Bild und deine Punkte. Mehr nicht. Du kannst das in den Einstellungen jederzeit wieder ausschalten."))}</p>
-      ${contestOpen(c) ? contactFieldHTML() : ""}
       ${consentHTML(contestOpen(c))}
-      <div class="row2">${first ? `<button type="button" class="act" id="lbno">${esc(t("Nein danke"))}</button>` : ""}<button type="button" class="act primary${first ? "" : " wide"}" id="lbyes" disabled>${esc(t("Mitmachen"))}</button></div></section>${howPoints()}`;
+      <button type="button" class="act primary wide" id="lbyes" disabled>${esc(t("Mitmachen"))}</button></section>${PREVIEW_HTML()}${howPoints()}`;
+    rankingPreview(c);
     const cb = $("#lbconsent"), yes = $("#lbyes");
     cb.onchange = () => { yes.disabled = !cb.checked; };
     yes.onclick = async () => {
       if (!cb.checked) return;
-      const ct = $("#lbcontact") ? $("#lbcontact").value.trim() : "";
       profile.lbOptIn = true; profile.consent = CONSENT_VERSION; profile.consentAt = new Date().toISOString(); saveProfile(); await lbSync();
-      if (ct) await saveContact(ct);
       renderRanking();
     };
-    const no = $("#lbno"); if (no) no.onclick = async () => { const was = profile.lbOptIn === true; profile.lbOptIn = false; if (was) await lbRemove(); saveProfile(); renderRanking(); };
     return;
   }
   b.innerHTML = `${prize}${meBox(0, profile.points)}<p class="fine">${esc(t("Rangliste wird geladen …"))}</p>`;
@@ -1315,12 +1509,12 @@ async function renderRanking() {
     const key = c ? "round_points" : "points", tie = c ? "round_updated_at" : "updated_at";
     const [rowsRes, meRes] = await Promise.all([
       lbCall(`leaderboard_public?select=id,name,avatar,photo,${key}&order=${key}.desc,${tie}.asc&limit=50`),
-      lbCall(`leaderboard_public?select=${key},photo_status&id=eq.${encodeURIComponent(lbIdent.id)}`)
+      meId() ? lbCall(`leaderboard_public?select=${key},photo_status&id=eq.${encodeURIComponent(meId())}`) : null
     ]);
-    const rows = await rowsRes.json(), meRow = (await meRes.json())[0] || {}, mine = meRow[key] || 0;
+    const rows = await rowsRes.json(), meRow = (meRes ? (await meRes.json())[0] : null) || {}, mine = meRow[key] || 0;
     lbRows = rows; lbKey = key;
     // eigenes Foto immer aus dem Gerät zeigen, auch solange es geprüft wird
-    rows.forEach((x) => { if (x.id === lbIdent.id) x.photo = isPhoto(profile.photo) ? profile.photo : x.photo; });
+    rows.forEach((x) => { if (x.id === meId()) x.photo = isPhoto(profile.photo) ? profile.photo : x.photo; });
     const photoPending = isPhoto(profile.photo) && meRow.photo_status === "pending";
     if (meRow.photo_status === "ok" && profile.photoState !== "ok") { profile.photoState = "ok"; store.set(PROFILE_KEY, profile); }
     if (isPhoto(profile.photo) && meRow.photo_status === null && meRow[key] !== undefined && store.get(LB_PHOTO_KEY, -1) === (profile.photoVer || 0)) {
@@ -1328,22 +1522,20 @@ async function renderRanking() {
       profile.photo = null; profile.photoVer = (profile.photoVer || 0) + 1; store.set(LB_PHOTO_KEY, profile.photoVer); profile.photoState = null;
       store.set(PROFILE_KEY, profile); renderNavAvatar(); toast(t("Dein Foto wurde nicht freigegeben. Du kannst ein anderes wählen."));
     }
-    let myRank = rows.findIndex((x) => x.id === lbIdent.id) + 1;
+    let myRank = rows.findIndex((x) => x.id === meId()) + 1;
     if (!myRank) {
       const cr = await lbCall(`leaderboard_public?select=id&${key}=gt.${mine}&limit=1`, { headers: { Prefer: "count=exact" } });
       const m = /\/(\d+)/.exec(cr.headers.get("content-range") || ""); myRank = m ? +m[1] + 1 : 0;
     }
     if (view !== "ranking") return;
-    if (profile.contactHint && !contactValid(c)) { profile.contactHint = ""; profile.contactRound = null; saveProfile(); }
     const lead = rows[0] ? rows[0][key] || 0 : 0;
     let extra = "";
     if (c && contestOpen(c)) extra = mine <= 0 ? t("Sammle Punkte, um ins Gewinnspiel zu kommen.") : myRank === 1 ? t("Du liegst vorne! Halte durch bis zum Ende.") : t("Noch {n} Punkte bis Platz 1", { n: num(lead - mine + 1) });
     const rest = rows.filter((x, i) => i >= 3 || (x[key] || 0) <= 0);
     b.innerHTML = `${prize}${meBox(myRank, c ? mine : profile.points, extra)}
-      ${c && contestOpen(c) ? `<div class="lb-contact"><span>${esc(contactValid(c) ? t("Kontakt für den Gewinnfall: {c}", { c: profile.contactHint }) : t("Noch kein Kontakt für den Gewinnfall hinterlegt."))}</span><button type="button" class="linkbtn" data-contact>${esc(contactValid(c) ? t("Ändern") : t("Hinzufügen"))}</button></div>` : ""}
       ${photoPending ? `<p class="hint">${esc(t("Dein Foto wird noch geprüft. Andere sehen es erst, wenn es freigegeben ist."))}</p>` : ""}
       ${podiumHTML(rows, key)}
-      ${rest.length ? `<ol class="lb-list" start="${rows.length - rest.length + 1}">${rest.map((x) => `<li class="${x.id === lbIdent.id ? "me" : ""}"${x.id === lbIdent.id ? "" : ` data-uid="${esc(x.id)}" role="button" tabindex="0"`}><span class="lb-rank">${rows.indexOf(x) + 1}</span><span class="lb-av">${avatarHTML(x.photo, x.avatar)}</span><span class="lb-name">${esc(x.name)}</span><span class="lb-pts">${num(x[key] || 0)}</span></li>`).join("")}</ol>` : ""}
+      ${lbListHTML(rows, rest, key)}
       ${rows.length ? "" : `<p class="lead">${esc(t("Noch niemand dabei. Sei die oder der Erste!"))}</p>`}
       ${c ? `<p class="fine">${esc(t("In der Rangliste stehen die Punkte aus dem Gewinnspiel. Deine Gesamtpunkte siehst du im Profil."))}</p>` : ""}
       <button type="button" class="act wide" id="lbreload">${esc(t("Aktualisieren"))}</button>${howPoints()}`;
@@ -1482,16 +1674,20 @@ function renderSettings() {
     <section class="card"><h3 class="card-t">${esc(t("Design"))}</h3>
       <div class="seg" role="radiogroup">${[["light", t("Hell")], ["dark", t("Dunkel")], ["system", t("Wie das Gerät")]].map(([k, l]) => `<label><input type="radio" name="stheme" value="${k}" ${k === th ? "checked" : ""}><span>${esc(l)}</span></label>`).join("")}</div>
     </section>
-    <section class="card"><h3 class="card-t">${esc(t("Rangliste"))}</h3>
-      <label class="switch"><input type="checkbox" id="slb" ${profile.lbOptIn && hasConsent() ? "checked" : ""} ${profile.name ? "" : "disabled"}><span>${esc(t("Mit Spitzname in der Rangliste erscheinen"))}</span></label>
+    <section class="card"><h3 class="card-t">${esc(t("Konto und Rangliste"))}</h3>
+      ${signedIn() ? `<p class="acct-line">${esc(t("Angemeldet als {email}", { email: session.email || "…" }))}</p>` : `<p class="fine">${esc(t("Für die Rangliste und das Gewinnspiel brauchst du ein Konto mit E-Mail-Adresse."))}</p>
+        <div class="row2"><button type="button" class="act" data-auth="signin">${esc(t("Anmelden"))}</button><button type="button" class="act primary" data-auth="signup">${esc(t("Konto erstellen"))}</button></div>`}
+      <label class="switch"><input type="checkbox" id="slb" ${signedIn() && profile.lbOptIn && hasConsent() ? "checked" : ""} ${profile.name ? "" : "disabled"}><span>${esc(t("Mit Spitzname in der Rangliste erscheinen"))}</span></label>
       ${profile.name ? "" : `<p class="fine">${esc(t("Dafür brauchst du zuerst ein Profil."))}</p>`}
+      ${signedIn() ? `<div class="row2"><button type="button" class="act" id="snewpw">${esc(t("Passwort ändern"))}</button><button type="button" class="act" id="slogout">${esc(t("Abmelden"))}</button></div>
+        <div id="sdelacct"><button type="button" class="linkbtn danger" id="sdelask">${esc(t("Konto löschen"))}</button></div>` : ""}
     </section>
     <section class="card water-info-card"><h3 class="card-t">${esc(t("Woher kommt das Wasser?"))}</h3>
       ${info.map(([h, p]) => (h ? `<h4>${esc(h)}</h4>` : "") + `<p>${esc(p)}</p>`).join("")}
       <p class="fine">${esc(t("Quellen: Ville de Luxembourg, Service des eaux; Regierung Luxemburg, Wasserwirtschaftsamt; SEBES."))}</p>
     </section>
     <section class="card"><h3 class="card-t">${esc(t("Deine Daten"))}</h3>
-      <p class="fine">${esc(t("Fast alles bleibt auf diesem Gerät. Nur wenn du bei der Rangliste mitmachst, speichern wir Spitzname, Bild und Punkte online."))}</p>
+      <p class="fine">${esc(t("Fast alles bleibt auf diesem Gerät. Nur wenn du ein Konto hast, speichern wir deine E-Mail-Adresse und, wenn du bei der Rangliste mitmachst, Spitzname, Bild und Punkte online."))}</p>
       <button type="button" class="act wide" id="sexport">${esc(t("Meine Daten herunterladen"))}</button>
       <button type="button" class="act danger wide" id="sreset">${esc(t("Alle Daten auf diesem Gerät löschen"))}</button>
     </section>
@@ -1509,10 +1705,21 @@ function renderSettings() {
     applyThemeAttr(); themeMap(true);
   });
   $("#slb").onchange = async (e) => {
+    if (e.target.checked && !signedIn()) { e.target.checked = false; openAuth("signup"); return; }
     if (e.target.checked && !hasConsent()) { e.target.checked = false; go("ranking"); return; }
     profile.lbOptIn = e.target.checked; saveProfile(); if (!profile.lbOptIn) { await lbRemove(); saveProfile(); } else lbSync();
   };
   $("#sexport").onclick = exportMyData;
+  if (signedIn()) {
+    $("#snewpw").onclick = openNewPassword;
+    $("#slogout").onclick = async () => { await signOut(); renderSettings(); toast(t("Du bist abgemeldet.")); };
+    $("#sdelask").onclick = () => {
+      $("#sdelacct").innerHTML = `<div class="confirm"><p>${esc(t("Konto wirklich löschen? Deine E-Mail-Adresse und dein Eintrag in der Rangliste werden sofort gelöscht. Profil und Punkte auf diesem Gerät bleiben."))}</p>
+        <div class="row2"><button class="act" type="button" id="sdelno">${esc(t("Abbrechen"))}</button><button class="act danger" type="button" id="sdelyes">${esc(t("Ja, Konto löschen"))}</button></div></div>`;
+      $("#sdelno").onclick = renderSettings;
+      $("#sdelyes").onclick = async () => { if (await deleteAccount()) renderSettings(); };
+    };
+  }
   $("#sshare").onclick = shareApp;
   $("#sintro").onclick = () => showIntro(true);
   $("#sreset").onclick = () => {
@@ -1527,16 +1734,17 @@ async function exportMyData() {
   const btn = $("#sexport"); if (btn) btn.disabled = true;
   const device = {};
   try { Object.keys(localStorage).filter((k) => k.startsWith("aqua-")).sort().forEach((k) => { let v = localStorage.getItem(k); try { v = JSON.parse(v); } catch (e) { /* Text */ } device[k] = v; }); } catch (e) { /* kein Speicher */ }
-  // Das geheime Gerätepasswort für die Rangliste gehört nicht in eine Datei, die man weitergeben könnte
+  // Geheimnisse und Zugangs-Token gehören nicht in eine Datei, die man weitergeben könnte
   if (device["aqua-lb-id"]) device["aqua-lb-id"] = { id: device["aqua-lb-id"].id, secret: "(nicht exportiert)" };
+  if (device[AUTH_KEY]) device[AUTH_KEY] = { email: device[AUTH_KEY].email, tokens: "(nicht exportiert)" };
   let online = null, note = "";
-  if (lbReady() && navigator.onLine) {
-    try { const r = await rpc("my_data", { p_id: lbIdent.id, p_secret: lbIdent.secret }); online = await r.json(); }
+  if (lbReady() && navigator.onLine && signedIn()) {
+    try { const r = await rpc("lb_my_data"); online = await r.json(); }
     catch (e) { note = "Online-Daten konnten nicht geladen werden. Versuche es später noch einmal."; }
   }
   const data = { app: "Aqua Map", version: APP_VERSION, exported_at: new Date().toISOString(),
-    explanation: "on_this_device: alles, was Aqua Map in diesem Browser gespeichert hat. online: dein Eintrag in der Rangliste (Supabase, Frankfurt), falls vorhanden.",
-    on_this_device: device, online: online || (note ? { error: note } : "Kein Eintrag in der Online-Rangliste.") };
+    explanation: "on_this_device: alles, was Aqua Map in diesem Browser gespeichert hat. online: dein Konto und dein Eintrag in der Rangliste (Supabase, Frankfurt), falls vorhanden.",
+    on_this_device: device, online: online || (note ? { error: note } : "Kein Konto angemeldet.") };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `aqua-map-daten-${today()}.json`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -1632,12 +1840,14 @@ drawReports();
 coreInit();
 fitNavLabels();
 scheduleReminder();
-if (profile.lbOptIn) { lbQueueSync(); setTimeout(checkWin, 2500); }
-window.addEventListener("online", () => { if (profile.lbOptIn) lbQueueSync(); });
+// Angemeldet: Stand vom Server holen (Punkte von anderen Geräten), dann eigene Punkte senden
+if (signedIn() && lbReady()) setTimeout(() => { lbPull().catch(() => null).then(() => { lbQueueSync(); setTimeout(checkWin, 1500); }); }, 1200);
+window.addEventListener("online", () => { if (signedIn() && profile.lbOptIn) lbQueueSync(); });
+handleAuthRedirect();
 if (/^#(spiel|raetsel)$/.test(location.hash)) go("games");
 if (location.hash === "#heute") go("today");
 if (location.hash === "#rangliste") go("ranking");
 if (location.hash === "#admin") go("admin");
 // Einführung nur beim allerersten Start (nicht für alte Nutzer, nicht auf der Moderationsseite)
 if (location.hash !== "#admin" && !profile.created && !store.get(INTRO_KEY, false)) setTimeout(() => { if ($("#dlg").hidden) showIntro(false); }, 700);
-window.addEventListener("hashchange", () => { if (location.hash === "#admin") go("admin"); });
+window.addEventListener("hashchange", () => { if (location.hash === "#admin") go("admin"); else handleAuthRedirect(); });

@@ -535,12 +535,6 @@ const TR = {
 "Mierken",
 "Guardar"
 ],
-"QR-Code": [
-"Code QR",
-"QR code",
-"QR-Code",
-"Código QR"
-],
 "Link kopieren": [
 "Copier le lien",
 "Copy link",
@@ -817,12 +811,6 @@ const TR = {
 "Profil uleeën",
 "Criar perfil"
 ],
-"Dein Profil wird auf diesem Gerät gespeichert. Es gibt kein Konto und kein Passwort.": [
-"Ton profil est enregistré sur cet appareil. Pas de compte, pas de mot de passe.",
-"Your profile is saved on this device. There is no account and no password.",
-"Däi Profil gëtt op dësem Apparat gespäichert. Et gëtt kee Kont a kee Passwuert.",
-"O teu perfil fica guardado neste aparelho. Não há conta nem palavra-passe."
-],
 "Willkommen, {name}!": [
 "Bienvenue, {name} !",
 "Welcome, {name}!",
@@ -954,12 +942,6 @@ const TR = {
 "Delete profile",
 "Profil läschen",
 "Apagar perfil"
-],
-"Profil wirklich löschen? Punkte, Abzeichen und die Liste deiner Meldungen auf diesem Gerät gehen verloren. Deine Meldungen bei OpenStreetMap bleiben bestehen.": [
-"Vraiment supprimer le profil ? Les points, les badges et la liste de tes signalements sur cet appareil seront perdus. Tes signalements sur OpenStreetMap restent.",
-"Really delete your profile? Points, badges and the list of your reports on this device will be lost. Your reports on OpenStreetMap remain.",
-"Profil wierklech läschen? Punkten, Badgen an d'Lëscht vun denge Meldungen op dësem Apparat gi verluer. Deng Meldungen op OpenStreetMap bleiwen.",
-"Apagar mesmo o perfil? Os pontos, os distintivos e a lista das tuas comunicações neste aparelho perdem-se. As tuas comunicações no OpenStreetMap ficam."
 ],
 "Ja, löschen": [
 "Oui, supprimer",
@@ -1381,29 +1363,11 @@ const TR = {
 "Kopéieren net méiglech",
 "Não foi possível copiar"
 ],
-"QR-Code für diese Wasserstelle": [
-"Code QR de ce point d'eau",
-"QR code for this water point",
-"QR-Code fir dës Waasserstell",
-"Código QR deste ponto de água"
-],
-"Drucke den Code als Aufkleber aus und bring ihn an der Wasserstelle an. Wer ihn mit Aqua Map scannt, sieht alle Infos und sammelt Punkte.": [
-"Imprime le code en autocollant et colle-le au point d'eau. Qui le scanne avec Aqua Map voit toutes les infos et gagne des points.",
-"Print the code as a sticker and put it up at the water point. Anyone who scans it with Aqua Map sees all the details and earns points.",
-"Dréck de Code als Autocollant a pech en un d'Waasserstell. Wien e mat Aqua Map scannt, gesäit all d'Infoen a sammelt Punkten.",
-"Imprime o código como autocolante e cola-o no ponto de água. Quem o ler com a Aqua Map vê todas as informações e ganha pontos."
-],
 "Schließen": [
 "Fermer",
 "Close",
 "Zoumaachen",
 "Fechar"
-],
-"Als Bild speichern": [
-"Enregistrer l'image",
-"Save as image",
-"Als Bild späicheren",
-"Guardar como imagem"
 ],
 "Nein": [
 "Non",
@@ -1950,12 +1914,6 @@ const TR = {
 "All Aqua Map users will then see your nickname, your picture and your points. Nothing else. You can turn this off any time in the settings.",
 "Da gesinn all Aqua-Map-Benotzer däi Spëtznumm, däi Bild an deng Punkten. Méi net. Du kanns dat an den Astellungen ëmmer nees ausschalten.",
 "Todos os utilizadores da Aqua Map passam a ver a tua alcunha, a tua imagem e os teus pontos. Mais nada. Podes desligar isto nas definições a qualquer momento."
-],
-"Nein danke": [
-"Non merci",
-"No thanks",
-"Nee merci",
-"Não, obrigado"
 ],
 "Mitmachen": [
 "Participer",
@@ -2671,12 +2629,6 @@ const TR = {
 "Kamera nei starten",
 "Reiniciar câmara"
 ],
-"Tipp: Jede Wasserstelle in Aqua Map hat einen eigenen QR-Code. Du findest ihn in den Details unter „QR-Code“ und kannst ihn als Aufkleber ausdrucken.": [
-"Astuce : chaque point d'eau d'Aqua Map a son propre code QR. Tu le trouves dans les détails sous « Code QR » et tu peux l'imprimer en autocollant.",
-"Tip: every water point in Aqua Map has its own QR code. You find it in the details under “QR code” and can print it as a sticker.",
-"Tipp: All Waasserstell an Aqua Map huet hiren eegene QR-Code. Du fënns en an den Detailer ënner „QR-Code“ a kanns en als Autocollant drécken.",
-"Dica: cada ponto de água na Aqua Map tem o seu código QR. Encontras-o nos detalhes, em «Código QR», e podes imprimi-lo como autocolante."
-],
 "Wer sammelt die meisten Wasserpunkte?": [
 "Qui gagne le plus de points ?",
 "Who earns the most points?",
@@ -2857,12 +2809,6 @@ const TR = {
 "Konditioune fir matzemaachen",
 "Regulamento"
 ],
-"Mitmachen ist kostenlos. Du brauchst ein Profil und musst bei der Rangliste mitmachen.": [
-"La participation est gratuite. Il te faut un profil et tu dois participer au classement.",
-"Taking part is free. You need a profile and must join the leaderboard.",
-"Matmaachen ass gratis. Du brauchs e Profil a muss bei der Ranglëscht matmaachen.",
-"Participar é grátis. Precisas de um perfil e de entrar na classificação."
-],
 "Es zählen die Punkte, die du während des Gewinnspiels sammelst, höchstens 500 pro Tag.": [
 "Seuls comptent les points gagnés pendant le concours, au maximum 500 par jour.",
 "Only points earned during the contest count, at most 500 per day.",
@@ -2874,18 +2820,6 @@ const TR = {
 "Whoever is in first place on {date} at 11:59 pm wins a water bottle. In a tie, whoever reached the score first wins.",
 "Wien den {date} um 23:59 Auer op der éischter Plaz ass, gewënnt eng Drénkfläsch. Bei Gläichstand gewënnt deen, deen d'Punktzuel als Éischten hat.",
 "Quem estiver em 1.º lugar a {date} às 23h59 ganha uma garrafa. Em caso de empate, ganha quem chegou primeiro a essa pontuação."
-],
-"Der Gewinner sieht die Nachricht in der App. Wer einen Kontakt angegeben hat, wird zusätzlich benachrichtigt.": [
-"Le gagnant voit le message dans l'app. Si un contact a été indiqué, il est aussi prévenu par ce moyen.",
-"The winner sees the message in the app. If a contact was given, they are also notified that way.",
-"De Gewënner gesäit d'Noriicht an der App. Wien e Kontakt uginn huet, kritt zousätzlech Bescheed.",
-"O vencedor vê a mensagem na app. Quem deixou um contacto também é avisado por aí."
-],
-"Kontaktangaben nutzen wir nur, um den Gewinner zu benachrichtigen. Nach dem Gewinnspiel löschen wir alle anderen.": [
-"Nous utilisons les contacts uniquement pour prévenir le gagnant. Après le concours, nous supprimons tous les autres.",
-"We only use contact details to notify the winner. After the contest we delete all the others.",
-"Kontakter benotze mir nëmmen, fir de Gewënner ze informéieren. Nom Concours läsche mir all déi aner.",
-"Usamos os contactos só para avisar o vencedor. Depois do passatempo apagamos todos os outros."
 ],
 "Gewinnspiel": [
 "Concours",
@@ -2922,18 +2856,6 @@ const TR = {
 "Your winner code",
 "Däi Gewënnercode",
 "O teu código de vencedor"
-],
-"Kontakt ändern": [
-"Modifier le contact",
-"Change contact",
-"Kontakt änneren",
-"Alterar contacto"
-],
-"Kontakt angeben": [
-"Indiquer un contact",
-"Add contact",
-"Kontakt uginn",
-"Indicar contacto"
 ],
 "Gewinnspiel beendet": [
 "Concours terminé",
@@ -2977,71 +2899,11 @@ const TR = {
 "Sammel bis den {date} déi meescht Punkten.",
 "Ganha mais pontos até {date}."
 ],
-"Kontakt, falls du gewinnst": [
-"Contact, si tu gagnes",
-"Contact in case you win",
-"Kontakt, wann s de gewënns",
-"Contacto, se ganhares"
-],
-"E-Mail oder Telefonnummer": [
-"E-mail ou numéro de téléphone",
-"Email or phone number",
-"E-Mail oder Telefonsnummer",
-"E-mail ou número de telefone"
-],
-"Nur das Aqua-Map-Team sieht diese Angabe. Wir nutzen sie nur, um dich bei einem Gewinn zu benachrichtigen, und löschen sie nach dem Gewinnspiel, außer beim Gewinner. Bist du unter 16, frag vorher deine Eltern.": [
-"Seule l'équipe Aqua Map voit cette information. Nous l'utilisons uniquement pour te prévenir si tu gagnes et la supprimons après le concours, sauf pour le gagnant. Si tu as moins de 16 ans, demande d'abord à tes parents.",
-"Only the Aqua Map team sees this. We use it only to tell you if you win and delete it after the contest, except for the winner. If you're under 16, ask your parents first.",
-"Just d'Aqua-Map-Team gesäit dës Angab. Mir benotzen se nëmmen, fir dech bei engem Gewënn ze informéieren, a läsche se nom Concours, ausser beim Gewënner. Bass de ënner 16, fro virdrun deng Elteren.",
-"Só a equipa da Aqua Map vê este dado. Usamo-lo apenas para te avisar se ganhares e apagamo-lo depois do passatempo, exceto o do vencedor. Se tens menos de 16 anos, pergunta primeiro aos teus pais."
-],
-"Kontakt gespeichert. Wir melden uns, wenn du gewinnst.": [
-"Contact enregistré. Nous te contacterons si tu gagnes.",
-"Contact saved. We'll get in touch if you win.",
-"Kontakt gespäichert. Mir mellen eis, wann s de gewënns.",
-"Contacto guardado. Falamos contigo se ganhares."
-],
-"Kontakt gelöscht": [
-"Contact supprimé",
-"Contact deleted",
-"Kontakt geläscht",
-"Contacto apagado"
-],
 "Das hat nicht geklappt. Prüfe deine Internetverbindung.": [
 "Ça n'a pas marché. Vérifie ta connexion Internet.",
 "That didn't work. Check your internet connection.",
 "Dat huet net geklappt. Kuck deng Internetverbindung no.",
 "Não funcionou. Verifica a tua ligação à Internet."
-],
-"Kontakt für das Gewinnspiel": [
-"Contact pour le concours",
-"Contact for the contest",
-"Kontakt fir de Concours",
-"Contacto para o passatempo"
-],
-"Hinterlegt: {c}": [
-"Enregistré : {c}",
-"Saved: {c}",
-"Hannerluecht: {c}",
-"Guardado: {c}"
-],
-"Kontakt löschen": [
-"Supprimer le contact",
-"Delete contact",
-"Kontakt läschen",
-"Apagar contacto"
-],
-"Wir melden uns über deinen hinterlegten Kontakt. Zeig den Code, wenn du die Flasche bekommst.": [
-"Nous te contacterons via le contact indiqué. Montre le code quand tu reçois la gourde.",
-"We'll contact you using the details you left. Show the code when you get the bottle.",
-"Mir mellen eis iwwer däi Kontakt. Weis de Code, wann s de d'Fläsch kriss.",
-"Vamos contactar-te pelo contacto que deixaste. Mostra o código quando receberes a garrafa."
-],
-"Gib an, wie wir dich erreichen können, damit du die Flasche bekommst. Zeig den Code bei der Übergabe.": [
-"Indique comment te joindre pour recevoir la gourde. Montre le code lors de la remise.",
-"Tell us how to reach you so you can get the bottle. Show the code when you collect it.",
-"So eis, wéi mir dech erreechen, fir datt s de d'Fläsch kriss. Weis de Code bei der Iwwergab.",
-"Diz-nos como te contactar para receberes a garrafa. Mostra o código na entrega."
 ],
 "Gewinnt die Trinkflasche": [
 "Gagne la gourde",
@@ -3078,30 +2940,6 @@ const TR = {
 "{n} points to first place",
 "Nach {n} Punkte bis op déi éischt Plaz",
 "Faltam {n} pontos para o 1.º lugar"
-],
-"Kontakt für den Gewinnfall: {c}": [
-"Contact si tu gagnes : {c}",
-"Contact if you win: {c}",
-"Kontakt am Gewënnfall: {c}",
-"Contacto se ganhares: {c}"
-],
-"Noch kein Kontakt für den Gewinnfall hinterlegt.": [
-"Pas encore de contact au cas où tu gagnes.",
-"No contact saved in case you win.",
-"Nach kee Kontakt fir de Gewënnfall hannerluecht.",
-"Ainda não deixaste contacto para o caso de ganhares."
-],
-"Ändern": [
-"Modifier",
-"Change",
-"Änneren",
-"Alterar"
-],
-"Hinzufügen": [
-"Ajouter",
-"Add",
-"Derbäisetzen",
-"Adicionar"
 ],
 "In der Rangliste stehen die Punkte aus dem Gewinnspiel. Deine Gesamtpunkte siehst du im Profil.": [
 "Le classement affiche les points du concours. Ton total est dans ton profil.",
@@ -3235,12 +3073,6 @@ const TR = {
 "Deng Donnéeën",
 "Os teus dados"
 ],
-"Fast alles bleibt auf diesem Gerät. Nur wenn du bei der Rangliste mitmachst, speichern wir Spitzname, Bild und Punkte online.": [
-"Presque tout reste sur cet appareil. Nous ne stockons en ligne ton pseudo, ton image et tes points que si tu participes au classement.",
-"Almost everything stays on this device. Only if you join the leaderboard do we store your nickname, picture and points online.",
-"Bal alles bleift op dësem Apparat. Just wann s de bei der Ranglëscht matmaachs, späichere mir Spëtznumm, Bild a Punkten online.",
-"Quase tudo fica neste dispositivo. Só guardamos online a alcunha, a imagem e os pontos se participares na classificação."
-],
 "Meine Daten herunterladen": [
 "Télécharger mes données",
 "Download my data",
@@ -3348,5 +3180,659 @@ const TR = {
 "Let's go",
 "Lass geet et",
 "Vamos lá"
+],
+"Dein Profil wird auf diesem Gerät gespeichert. Für die Rangliste meldest du dich später mit deiner E-Mail-Adresse an.": [
+"Ton profil est enregistré sur cet appareil. Pour le classement, tu te connecteras plus tard avec ton adresse e-mail.",
+"Your profile is saved on this device. For the leaderboard you'll sign in later with your email address.",
+"Däi Profil gëtt op dësem Apparat gespäichert. Fir d'Ranglëscht mells de dech méi spéit mat denger E-Mail-Adress un.",
+"O teu perfil fica guardado neste dispositivo. Para a classificação, entras mais tarde com o teu endereço de e-mail."
+],
+"Du hast schon ein Konto?": [
+"Tu as déjà un compte ?",
+"Already have an account?",
+"Hues de schonn e Kont?",
+"Já tens conta?"
+],
+"Anmelden": [
+"Se connecter",
+"Sign in",
+"Umellen",
+"Entrar"
+],
+"Angemeldet als {email}": [
+"Connecté·e en tant que {email}",
+"Signed in as {email}",
+"Ugemellt als {email}",
+"Sessão iniciada como {email}"
+],
+"Melde dich mit deiner E-Mail-Adresse an, um bei der Rangliste mitzumachen und deine Punkte auf jedem Gerät zu haben.": [
+"Connecte-toi avec ton adresse e-mail pour participer au classement et retrouver tes points sur tous tes appareils.",
+"Sign in with your email address to join the leaderboard and keep your points on every device.",
+"Mell dech mat denger E-Mail-Adress un, fir bei der Ranglëscht matzemaachen an deng Punkten op all Apparat ze hunn.",
+"Entra com o teu endereço de e-mail para participares na classificação e teres os teus pontos em todos os dispositivos."
+],
+"Konto erstellen": [
+"Créer un compte",
+"Create account",
+"Kont erstellen",
+"Criar conta"
+],
+"Profil wirklich löschen? Punkte, Abzeichen und die Liste deiner Meldungen auf diesem Gerät gehen verloren, und du wirst abgemeldet. Dein Konto löschst du in den Einstellungen. Deine Meldungen bei OpenStreetMap bleiben bestehen.": [
+"Vraiment supprimer le profil ? Les points, badges et la liste de tes signalements sur cet appareil seront perdus et tu seras déconnecté·e. Ton compte se supprime dans les réglages. Tes signalements sur OpenStreetMap restent.",
+"Really delete your profile? Points, badges and the list of your reports on this device will be lost, and you'll be signed out. You can delete your account in the settings. Your reports on OpenStreetMap stay.",
+"Profil wierklech läschen? Punkten, Badgen an d'Lëscht vun denge Meldungen op dësem Apparat gi verluer, an du gëss ofgemellt. Däi Kont läschs de an den Astellungen. Deng Meldungen op OpenStreetMap bleiwen.",
+"Apagar mesmo o perfil? Os pontos, as medalhas e a lista das tuas comunicações neste dispositivo perdem-se e terminas a sessão. A conta apaga-se nas definições. As tuas comunicações no OpenStreetMap ficam."
+],
+"Gluck-Gluck!": [
+"Glou-glou !",
+"Glug-glug!",
+"Gluck-Gluck!",
+"Glu-glu!"
+],
+"Fang Regentropfen mit deiner Flasche und weich den Socken aus. Ganz ohne Rätsel.": [
+"Attrape les gouttes de pluie avec ta gourde et évite les chaussettes. Sans aucune énigme.",
+"Catch raindrops with your bottle and dodge the socks. No riddles at all.",
+"Fang Reendrëpsen mat denger Fläsch a wäich de Strëmp aus. Ganz ouni Rätselen.",
+"Apanha gotas de chuva com a tua garrafa e foge das meias. Sem enigmas."
+],
+"Rekord {n}": [
+"Record {n}",
+"Best {n}",
+"Rekord {n}",
+"Recorde {n}"
+],
+"Neu": [
+"Nouveau",
+"New",
+"Nei",
+"Novo"
+],
+"Bei Gluck-Gluck gibt es bis zu 60 Punkte pro Tag.": [
+"Glou-glou rapporte jusqu'à 60 points par jour.",
+"Glug-glug gives up to 60 points a day.",
+"Bei Gluck-Gluck gëtt et bis zu 60 Punkten den Dag.",
+"No Glu-glu ganhas até 60 pontos por dia."
+],
+"Keine Verbindung. Prüfe deine Internetverbindung.": [
+"Pas de connexion. Vérifie ta connexion Internet.",
+"No connection. Check your internet connection.",
+"Keng Verbindung. Kuck deng Internetverbindung no.",
+"Sem ligação. Verifica a tua ligação à internet."
+],
+"E-Mail-Adresse oder Passwort stimmt nicht.": [
+"L'adresse e-mail ou le mot de passe est incorrect.",
+"The email address or password is wrong.",
+"E-Mail-Adress oder Passwuert stëmmt net.",
+"O e-mail ou a palavra-passe não estão certos."
+],
+"Bestätige zuerst deine E-Mail-Adresse. Schau in dein Postfach.": [
+"Confirme d'abord ton adresse e-mail. Regarde dans ta boîte de réception.",
+"Confirm your email address first. Check your inbox.",
+"Bestäteg fir d'éischt deng E-Mail-Adress. Kuck an däi Postfach.",
+"Confirma primeiro o teu e-mail. Vê a tua caixa de entrada."
+],
+"Mit dieser E-Mail-Adresse gibt es schon ein Konto. Melde dich an.": [
+"Un compte existe déjà avec cette adresse e-mail. Connecte-toi.",
+"There's already an account with this email address. Please sign in.",
+"Mat dëser E-Mail-Adress gëtt et schonn e Kont. Mell dech un.",
+"Já existe uma conta com este e-mail. Entra."
+],
+"Das Passwort ist zu leicht zu erraten. Nimm mindestens 8 Zeichen mit Buchstaben und Zahlen.": [
+"Le mot de passe est trop facile à deviner. Utilise au moins 8 caractères avec des lettres et des chiffres.",
+"That password is too easy to guess. Use at least 8 characters with letters and numbers.",
+"D'Passwuert ass ze einfach ze roden. Huel op d'mannst 8 Zeechen mat Buschtawen an Zuelen.",
+"A palavra-passe é fácil demais de adivinhar. Usa pelo menos 8 caracteres com letras e números."
+],
+"Zu viele Versuche. Warte ein paar Minuten und versuche es dann noch einmal.": [
+"Trop de tentatives. Attends quelques minutes puis réessaie.",
+"Too many attempts. Wait a few minutes and try again.",
+"Ze vill Versich. Waart e puer Minutten a probéier et dann nach eng Kéier.",
+"Demasiadas tentativas. Espera uns minutos e tenta outra vez."
+],
+"Bitte gib eine gültige E-Mail-Adresse ein.": [
+"Saisis une adresse e-mail valide.",
+"Please enter a valid email address.",
+"Gëff w.e.g. eng gülteg E-Mail-Adress an.",
+"Introduz um endereço de e-mail válido."
+],
+"Neue Konten sind gerade nicht möglich.": [
+"Impossible de créer un compte pour le moment.",
+"New accounts can't be created right now.",
+"Nei Konte sinn de Moment net méiglech.",
+"De momento não é possível criar contas."
+],
+"Die E-Mail konnte nicht verschickt werden. Versuche es später noch einmal.": [
+"L'e-mail n'a pas pu être envoyé. Réessaie plus tard.",
+"The email couldn't be sent. Try again later.",
+"D'E-Mail konnt net geschéckt ginn. Probéier et méi spéit nach eng Kéier.",
+"Não foi possível enviar o e-mail. Tenta mais tarde."
+],
+"Das neue Passwort muss anders sein als das alte.": [
+"Le nouveau mot de passe doit être différent de l'ancien.",
+"The new password must be different from the old one.",
+"Dat neit Passwuert muss anescht si wéi dat aalt.",
+"A nova palavra-passe tem de ser diferente da antiga."
+],
+"Das hat nicht geklappt. Versuche es noch einmal.": [
+"Ça n'a pas marché. Réessaie.",
+"That didn't work. Please try again.",
+"Dat huet net geklappt. Probéier et nach eng Kéier.",
+"Não resultou. Tenta outra vez."
+],
+"Passwort anzeigen": [
+"Afficher le mot de passe",
+"Show password",
+"Passwuert weisen",
+"Mostrar palavra-passe"
+],
+"Schau in dein Postfach": [
+"Regarde ta boîte de réception",
+"Check your inbox",
+"Kuck an däi Postfach",
+"Vê a tua caixa de entrada"
+],
+"Wir haben dir eine E-Mail an {email} geschickt. Tippe auf den Link darin, dann bist du angemeldet.": [
+"Nous t'avons envoyé un e-mail à {email}. Touche le lien qu'il contient et tu seras connecté·e.",
+"We've sent an email to {email}. Tap the link in it and you'll be signed in.",
+"Mir hunn der eng E-Mail op {email} geschéckt. Tipp op de Link dran, da bass de ugemellt.",
+"Enviámos um e-mail para {email}. Toca no link e a sessão fica iniciada."
+],
+"Keine E-Mail bekommen? Schau auch im Spam-Ordner nach.": [
+"Pas reçu d'e-mail ? Regarde aussi dans les spams.",
+"No email? Check your spam folder too.",
+"Keng E-Mail kritt? Kuck och am Spam-Dossier.",
+"Não recebeste? Vê também a pasta de spam."
+],
+"OK": [
+"OK",
+"OK",
+"OK",
+"OK"
+],
+"Passwort vergessen": [
+"Mot de passe oublié",
+"Forgot password",
+"Passwuert vergiess",
+"Palavra-passe esquecida"
+],
+"Gib die E-Mail-Adresse deines Kontos ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.": [
+"Saisis l'adresse e-mail de ton compte. Nous t'enverrons un lien pour choisir un nouveau mot de passe.",
+"Enter your account's email address. We'll send you a link to set a new password.",
+"Gëff d'E-Mail-Adress vun dengem Kont an. Mir schécken der e Link, mat deem s de en neit Passwuert festleës.",
+"Introduz o e-mail da tua conta. Enviamos-te um link para definires uma nova palavra-passe."
+],
+"E-Mail-Adresse": [
+"Adresse e-mail",
+"Email address",
+"E-Mail-Adress",
+"Endereço de e-mail"
+],
+"Link schicken": [
+"Envoyer le lien",
+"Send link",
+"Link schécken",
+"Enviar link"
+],
+"Zurück zum Anmelden": [
+"Retour à la connexion",
+"Back to sign in",
+"Zréck bei d'Umellen",
+"Voltar a entrar"
+],
+"Mit einem Konto machst du bei der Rangliste mit und hast deine Punkte auf jedem Gerät.": [
+"Avec un compte, tu participes au classement et retrouves tes points sur chaque appareil.",
+"With an account you join the leaderboard and have your points on every device.",
+"Mat engem Kont maachs de bei der Ranglëscht mat an hues deng Punkten op all Apparat.",
+"Com uma conta participas na classificação e tens os teus pontos em todos os dispositivos."
+],
+"Melde dich mit deiner E-Mail-Adresse und deinem Passwort an.": [
+"Connecte-toi avec ton adresse e-mail et ton mot de passe.",
+"Sign in with your email address and password.",
+"Mell dech mat denger E-Mail-Adress an dengem Passwuert un.",
+"Entra com o teu e-mail e a tua palavra-passe."
+],
+"Passwort": [
+"Mot de passe",
+"Password",
+"Passwuert",
+"Palavra-passe"
+],
+"Mindestens 8 Zeichen.": [
+"Au moins 8 caractères.",
+"At least 8 characters.",
+"Op d'mannst 8 Zeechen.",
+"Pelo menos 8 caracteres."
+],
+"Passwort vergessen?": [
+"Mot de passe oublié ?",
+"Forgot your password?",
+"Passwuert vergiess?",
+"Esqueceste a palavra-passe?"
+],
+"Noch kein Konto?": [
+"Pas encore de compte ?",
+"No account yet?",
+"Nach kee Kont?",
+"Ainda não tens conta?"
+],
+"Das Passwort braucht mindestens 8 Zeichen.": [
+"Le mot de passe doit contenir au moins 8 caractères.",
+"The password needs at least 8 characters.",
+"D'Passwuert brauch op d'mannst 8 Zeechen.",
+"A palavra-passe precisa de pelo menos 8 caracteres."
+],
+"Gib dein Passwort ein.": [
+"Saisis ton mot de passe.",
+"Enter your password.",
+"Gëff däi Passwuert an.",
+"Introduz a tua palavra-passe."
+],
+"Bitte bestätige zuerst das Häkchen.": [
+"Coche d'abord la case.",
+"Please tick the box first.",
+"Maach w.e.g. fir d'éischt den Haken.",
+"Marca primeiro a caixa."
+],
+"Konto erstellt. Willkommen!": [
+"Compte créé. Bienvenue !",
+"Account created. Welcome!",
+"Kont erstallt. Wëllkomm!",
+"Conta criada. Bem-vindo!"
+],
+"Du bist angemeldet.": [
+"Tu es connecté·e.",
+"You're signed in.",
+"Du bass ugemellt.",
+"Sessão iniciada."
+],
+"Neues Passwort": [
+"Nouveau mot de passe",
+"New password",
+"Neit Passwuert",
+"Nova palavra-passe"
+],
+"Passwort geändert": [
+"Mot de passe modifié",
+"Password changed",
+"Passwuert geännert",
+"Palavra-passe alterada"
+],
+"Der Link ist abgelaufen. Fordere einen neuen an.": [
+"Le lien a expiré. Demandes-en un nouveau.",
+"The link has expired. Request a new one.",
+"De Link ass ofgelaf. Fro en neien un.",
+"O link expirou. Pede um novo."
+],
+"Der Link funktioniert nicht mehr. Fordere einen neuen an.": [
+"Le lien ne fonctionne plus. Demandes-en un nouveau.",
+"The link no longer works. Request a new one.",
+"De Link funktionéiert net méi. Fro en neien un.",
+"O link já não funciona. Pede um novo."
+],
+"E-Mail bestätigt. Du bist angemeldet.": [
+"E-mail confirmé. Tu es connecté·e.",
+"Email confirmed. You're signed in.",
+"E-Mail bestätegt. Du bass ugemellt.",
+"E-mail confirmado. Sessão iniciada."
+],
+"Dein Konto wurde gelöscht.": [
+"Ton compte a été supprimé.",
+"Your account has been deleted.",
+"Däi Kont gouf geläscht.",
+"A tua conta foi apagada."
+],
+"Mitmachen ist kostenlos. Du brauchst ein Konto mit E-Mail-Adresse und musst bei der Rangliste mitmachen.": [
+"La participation est gratuite. Il te faut un compte avec adresse e-mail et participer au classement.",
+"Taking part is free. You need an account with an email address and must join the leaderboard.",
+"Matmaachen ass gratis. Du brauchs e Kont mat E-Mail-Adress a muss bei der Ranglëscht matmaachen.",
+"Participar é grátis. Precisas de uma conta com e-mail e de participar na classificação."
+],
+"Der Gewinner sieht die Nachricht in der App und bekommt eine E-Mail an die Adresse seines Kontos.": [
+"Le gagnant voit le message dans l'appli et reçoit un e-mail à l'adresse de son compte.",
+"The winner sees the message in the app and gets an email at their account's address.",
+"De Gewënner gesäit d'Noriicht an der App a kritt eng E-Mail op d'Adress vu sengem Kont.",
+"O vencedor vê a mensagem na app e recebe um e-mail no endereço da sua conta."
+],
+"Wir schreiben dir an {email}.": [
+"Nous t'écrirons à {email}.",
+"We'll email you at {email}.",
+"Mir schreiwen der op {email}.",
+"Vamos escrever-te para {email}."
+],
+"deine E-Mail-Adresse": [
+"ton adresse e-mail",
+"your email address",
+"deng E-Mail-Adress",
+"o teu e-mail"
+],
+"Wir schreiben dir an {email}. Zeig den Code, wenn du die Flasche bekommst.": [
+"Nous t'écrirons à {email}. Montre le code quand tu reçois la gourde.",
+"We'll email you at {email}. Show the code when you get the bottle.",
+"Mir schreiwen der op {email}. Weis de Code, wann s de d'Fläsch kriss.",
+"Vamos escrever-te para {email}. Mostra o código quando receberes a garrafa."
+],
+"Super!": [
+"Super !",
+"Great!",
+"Super!",
+"Fixe!"
+],
+"Melde dich mit deiner E-Mail-Adresse an. Dann sehen alle Aqua-Map-Nutzer deinen Spitznamen, dein Bild und deine Punkte. Deine E-Mail-Adresse sieht nur das Aqua-Map-Team.": [
+"Connecte-toi avec ton adresse e-mail. Tous les utilisateurs d'Aqua Map verront alors ton pseudo, ton image et tes points. Seule l'équipe Aqua Map voit ton adresse e-mail.",
+"Sign in with your email address. All Aqua Map users will then see your nickname, picture and points. Only the Aqua Map team sees your email address.",
+"Mell dech mat denger E-Mail-Adress un. Da gesinn all Aqua-Map-Benotzer däi Spëtznumm, däi Bild an deng Punkten. Deng E-Mail-Adress gesäit just d'Aqua-Map-Team.",
+"Entra com o teu e-mail. Todos os utilizadores da Aqua Map veem a tua alcunha, a tua imagem e os teus pontos. Só a equipa da Aqua Map vê o teu e-mail."
+],
+"Mit einem Konto hast du deine Punkte auf jedem Gerät, und wir können dich benachrichtigen, wenn du gewinnst.": [
+"Avec un compte, tu retrouves tes points sur chaque appareil et nous pouvons te prévenir si tu gagnes.",
+"With an account you have your points on every device, and we can let you know if you win.",
+"Mat engem Kont hues de deng Punkten op all Apparat, a mir kënnen dech informéieren, wann s de gewënns.",
+"Com uma conta tens os pontos em todos os dispositivos e podemos avisar-te se ganhares."
+],
+"Konto und Rangliste": [
+"Compte et classement",
+"Account and leaderboard",
+"Kont a Ranglëscht",
+"Conta e classificação"
+],
+"Für die Rangliste und das Gewinnspiel brauchst du ein Konto mit E-Mail-Adresse.": [
+"Pour le classement et le concours, il te faut un compte avec adresse e-mail.",
+"For the leaderboard and the contest you need an account with an email address.",
+"Fir d'Ranglëscht an de Concours brauchs de e Kont mat E-Mail-Adress.",
+"Para a classificação e o passatempo precisas de uma conta com e-mail."
+],
+"Passwort ändern": [
+"Changer le mot de passe",
+"Change password",
+"Passwuert änneren",
+"Alterar palavra-passe"
+],
+"Abmelden": [
+"Se déconnecter",
+"Sign out",
+"Ofmellen",
+"Terminar sessão"
+],
+"Konto löschen": [
+"Supprimer le compte",
+"Delete account",
+"Kont läschen",
+"Apagar conta"
+],
+"Fast alles bleibt auf diesem Gerät. Nur wenn du ein Konto hast, speichern wir deine E-Mail-Adresse und, wenn du bei der Rangliste mitmachst, Spitzname, Bild und Punkte online.": [
+"Presque tout reste sur cet appareil. Si tu as un compte, nous stockons ton adresse e-mail et, si tu participes au classement, ton pseudo, ton image et tes points en ligne.",
+"Almost everything stays on this device. Only if you have an account do we store your email address online, plus your nickname, picture and points if you join the leaderboard.",
+"Bal alles bleift op dësem Apparat. Just wann s de e Kont hues, späichere mir deng E-Mail-Adress an, wann s de bei der Ranglëscht matmaachs, Spëtznumm, Bild a Punkten online.",
+"Quase tudo fica neste dispositivo. Só se tiveres conta guardamos online o teu e-mail e, se participares na classificação, a alcunha, a imagem e os pontos."
+],
+"Du bist abgemeldet.": [
+"Tu es déconnecté·e.",
+"You're signed out.",
+"Du bass ofgemellt.",
+"Sessão terminada."
+],
+"Konto wirklich löschen? Deine E-Mail-Adresse und dein Eintrag in der Rangliste werden sofort gelöscht. Profil und Punkte auf diesem Gerät bleiben.": [
+"Vraiment supprimer le compte ? Ton adresse e-mail et ton entrée au classement seront supprimées tout de suite. Le profil et les points sur cet appareil restent.",
+"Really delete your account? Your email address and your leaderboard entry are deleted straight away. The profile and points on this device stay.",
+"Kont wierklech läschen? Deng E-Mail-Adress an däin Androg an der Ranglëscht gi direkt geläscht. Profil a Punkten op dësem Apparat bleiwen.",
+"Apagar mesmo a conta? O teu e-mail e a tua entrada na classificação são apagados de imediato. O perfil e os pontos neste dispositivo ficam."
+],
+"Ja, Konto löschen": [
+"Oui, supprimer le compte",
+"Yes, delete account",
+"Jo, Kont läschen",
+"Sim, apagar conta"
+],
+"Flaschengeist": [
+"Génie de la gourde",
+"Bottle genie",
+"Fläschegeescht",
+"Génio da garrafa"
+],
+"100 Tropfen-Punkte in einer Runde Gluck-Gluck": [
+"100 points-gouttes en une partie de Glou-glou",
+"100 drop points in one round of Glug-glug",
+"100 Drëpse-Punkten an enger Ronn Gluck-Gluck",
+"100 pontos-gota numa ronda de Glu-glu"
+],
+"Igitt, eine Socke!": [
+"Beurk, une chaussette !",
+"Eww, a sock!",
+"Iwwel, e Strëmp!",
+"Que nojo, uma meia!"
+],
+"Bäh, eine Dose!": [
+"Bah, une canette !",
+"Yuck, a can!",
+"Bäh, eng Dous!",
+"Bah, uma lata!"
+],
+"Bananenschale? Echt jetzt?": [
+"Une peau de banane ? Sérieux ?",
+"A banana peel? Seriously?",
+"Eng Bananeschuel? Am Eescht?",
+"Uma casca de banana? A sério?"
+],
+"Ein alter Stiefel!": [
+"Une vieille botte !",
+"An old boot!",
+"En ale Stiwwel!",
+"Uma bota velha!"
+],
+"Deine Flasche hat eine Socke verschluckt.": [
+"Ta gourde a avalé une chaussette.",
+"Your bottle swallowed a sock.",
+"Deng Fläsch huet e Strëmp verschléckt.",
+"A tua garrafa engoliu uma meia."
+],
+"Zu viel Blech im Wasser.": [
+"Trop de ferraille dans l'eau.",
+"Too much tin in the water.",
+"Ze vill Blech am Waasser.",
+"Demasiada lata na água."
+],
+"Ausgerutscht auf der Bananenschale.": [
+"Glissé sur une peau de banane.",
+"Slipped on a banana peel.",
+"Op der Bananeschuel ausgerutscht.",
+"Escorregaste numa casca de banana."
+],
+"Der Stiefel war zu groß für deine Flasche.": [
+"La botte était trop grande pour ta gourde.",
+"The boot was too big for your bottle.",
+"De Stiwwel war ze grouss fir deng Fläsch.",
+"A bota era grande demais para a tua garrafa."
+],
+"Ton": [
+"Son",
+"Sound",
+"Toun",
+"Som"
+],
+"Spielfeld: Fang die Tropfen mit der Flasche.": [
+"Terrain de jeu : attrape les gouttes avec la gourde.",
+"Game area: catch the drops with the bottle.",
+"Spillfeld: Fang d'Drëpse mat der Fläsch.",
+"Área de jogo: apanha as gotas com a garrafa."
+],
+"Zieh mit dem Finger oder der Maus, um die Flasche zu bewegen. Mit den Pfeiltasten geht es auch.": [
+"Fais glisser ton doigt ou la souris pour déplacer la gourde. Les flèches du clavier marchent aussi.",
+"Drag with your finger or the mouse to move the bottle. The arrow keys work too.",
+"Zéi mam Fanger oder der Maus, fir d'Fläsch ze beweegen. Mat de Feiltasten geet et och.",
+"Arrasta com o dedo ou o rato para mexer a garrafa. As setas do teclado também funcionam."
+],
+"Tropfen: 1 Punkt": [
+"Goutte : 1 point",
+"Drop: 1 point",
+"Drëps: 1 Punkt",
+"Gota: 1 ponto"
+],
+"Goldtropfen: 5 Punkte": [
+"Goutte d'or : 5 points",
+"Golden drop: 5 points",
+"Golddrëps: 5 Punkten",
+"Gota dourada: 5 pontos"
+],
+"Ente: 10 Punkte": [
+"Canard : 10 points",
+"Duck: 10 points",
+"Int: 10 Punkten",
+"Pato: 10 pontos"
+],
+"Eiswürfel: Hirnfrost!": [
+"Glaçon : cerveau gelé !",
+"Ice cube: brain freeze!",
+"Äiswierfel: Gehirfrascht!",
+"Cubo de gelo: cérebro congelado!"
+],
+"Müll: kostet ein Herz": [
+"Déchets : coûtent un cœur",
+"Rubbish: costs a heart",
+"Dreck: kascht en Häerz",
+"Lixo: custa um coração"
+],
+"Fang die Tropfen!": [
+"Attrape les gouttes !",
+"Catch the drops!",
+"Fang d'Drëpsen!",
+"Apanha as gotas!"
+],
+"Deine Flasche hat Durst. Fang Regentropfen, aber lass den Müll fallen. Du hast drei Herzen.": [
+"Ta gourde a soif. Attrape les gouttes de pluie mais laisse tomber les déchets. Tu as trois cœurs.",
+"Your bottle is thirsty. Catch raindrops but let the rubbish fall. You have three hearts.",
+"Deng Fläsch huet Duuscht. Fang Reendrëpsen, mee looss den Dreck falen. Du hues dräi Häerzer.",
+"A tua garrafa tem sede. Apanha as gotas de chuva mas deixa cair o lixo. Tens três corações."
+],
+"Dein Rekord: {n}": [
+"Ton record : {n}",
+"Your best: {n}",
+"Däi Rekord: {n}",
+"O teu recorde: {n}"
+],
+"Los geht's!": [
+"C'est parti !",
+"Let's go!",
+"Lass geet et!",
+"Vamos lá!"
+],
+"Pause": [
+"Pause",
+"Paused",
+"Paus",
+"Pausa"
+],
+"Deine Flasche wartet auf dich.": [
+"Ta gourde t'attend.",
+"Your bottle is waiting for you.",
+"Deng Fläsch waart op dech.",
+"A tua garrafa está à tua espera."
+],
+"+{n} Gold!": [
+"+{n} or !",
+"+{n} gold!",
+"+{n} Gold!",
+"+{n} ouro!"
+],
+"Quak! +{n}": [
+"Coin ! +{n}",
+"Quack! +{n}",
+"Quak! +{n}",
+"Quá! +{n}"
+],
+"Combo ×{n}!": [
+"Combo ×{n} !",
+"Combo ×{n}!",
+"Combo ×{n}!",
+"Combo ×{n}!"
+],
+"Gluck gluck! +{n}": [
+"Glou glou ! +{n}",
+"Glug glug! +{n}",
+"Gluck gluck! +{n}",
+"Glu glu! +{n}"
+],
+"Hicks!": [
+"Hic !",
+"Hic!",
+"Hick!",
+"Hic!"
+],
+"Brrr! Hirnfrost!": [
+"Brrr ! Cerveau gelé !",
+"Brrr! Brain freeze!",
+"Brrr! Gehirfrascht!",
+"Brrr! Cérebro congelado!"
+],
+"Noch {n} Herzen": [
+"Encore {n} cœurs",
+"{n} hearts left",
+"Nach {n} Häerzer",
+"Restam {n} corações"
+],
+"im Spiel Gluck-Gluck": [
+"au jeu Glou-glou",
+"in Glug-glug",
+"am Spill Gluck-Gluck",
+"no Glu-glu"
+],
+"Neuer Rekord!": [
+"Nouveau record !",
+"New record!",
+"Neie Rekord!",
+"Novo recorde!"
+],
+"Flasche leer!": [
+"Gourde vide !",
+"Bottle empty!",
+"Fläsch eidel!",
+"Garrafa vazia!"
+],
+"Tropfen-Punkte": [
+"points-gouttes",
+"drop points",
+"Drëpse-Punkten",
+"pontos-gota"
+],
+"+{n} Punkte für dein Profil": [
+"+{n} points pour ton profil",
+"+{n} points for your profile",
+"+{n} Punkte fir däi Profil",
+"+{n} pontos para o teu perfil"
+],
+"Für heute hast du in diesem Spiel alle Punkte gesammelt. Spiel einfach zum Spaß weiter!": [
+"Tu as gagné tous les points de ce jeu pour aujourd'hui. Continue juste pour le plaisir !",
+"You've collected all of today's points in this game. Keep playing just for fun!",
+"Fir haut hues de an dësem Spill all d'Punkte gesammelt. Spill einfach fir de Spaass weider!",
+"Já ganhaste hoje todos os pontos deste jogo. Continua a jogar só por diversão!"
+],
+"Sammle mindestens 8 Tropfen-Punkte, um Punkte fürs Profil zu bekommen.": [
+"Fais au moins 8 points-gouttes pour gagner des points de profil.",
+"Get at least 8 drop points to earn profile points.",
+"Sammel op d'mannst 8 Drëpse-Punkten, fir Punkte fir däi Profil ze kréien.",
+"Faz pelo menos 8 pontos-gota para ganhar pontos de perfil."
+],
+"Nochmal": [
+"Rejouer",
+"Play again",
+"Nach eng Kéier",
+"Outra vez"
+],
+"Spiel vorbei. {n} Tropfen-Punkte.": [
+"Partie terminée. {n} points-gouttes.",
+"Game over. {n} drop points.",
+"Spill eriwwer. {n} Drëpse-Punkten.",
+"Fim do jogo. {n} pontos-gota."
+],
+"Steuerung verkehrt herum!": [
+"Commandes inversées !",
+"Controls reversed!",
+"Steierung verkéiert!",
+"Controlos ao contrário!"
+],
+"So sieht es gerade aus": [
+"Le classement en ce moment",
+"Here's how it looks right now",
+"Sou gesäit et elo aus",
+"Assim está agora"
 ]
 };

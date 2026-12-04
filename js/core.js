@@ -699,8 +699,7 @@ function renderDetail(it) {
     <div class="actions">
       <button class="act primary" type="button" id="routebtn">${ICON_ROUTE}${esc(t("Route hierhin"))}</button>
       <button class="act" type="button" id="favbtn" aria-pressed="${fav}">${esc(fav ? t("Gemerkt") : t("Merken"))}</button>
-      <button class="act" type="button" id="qrbtn">${esc(t("QR-Code"))}</button>
-      <button class="act" type="button" id="sharebtn" style="grid-column:1 / -1">${esc(t("Link kopieren"))}</button>
+      <button class="act" type="button" id="sharebtn">${esc(t("Link kopieren"))}</button>
     </div>
     ${hint}
     ${photo ? `<figure class="photo-fig"><img class="photo" src="${esc(photo.src)}" alt="${esc(t("Foto der Wasserstelle"))}" loading="lazy" onerror="this.parentNode.remove()"><figcaption><a href="${esc(photo.page)}" target="_blank" rel="noopener">${esc(t("Foto: Wikimedia Commons (Urheber und Lizenz)"))}</a></figcaption></figure>` : ""}
@@ -719,7 +718,6 @@ function renderDetail(it) {
   $("#back").onclick = closeDetail;
   $("#favbtn").onclick = () => toggleFav(it);
   $("#sharebtn").onclick = () => share(it);
-  $("#qrbtn").onclick = () => showFountainQR(it);
   $("#routebtn").onclick = () => routeTo(it);
   if (!addrParts.length) reverse(it);
   if (!isMobile()) $("#dtitle").focus({ preventScroll: true });

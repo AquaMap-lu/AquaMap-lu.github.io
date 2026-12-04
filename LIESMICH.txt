@@ -6,11 +6,12 @@ Adresse: https://yanisfabeck-cpu.github.io/aqua-app/
 Funktionen
   Karte      Alle kostenlosen Wasserstellen aus OpenStreetMap, mit Ortsnamen,
              Filtern, Suche, „In meiner Nähe“, Luftbildern und Routen.
-  Spiel      Wasser-Rätsel, Wasser-Quiz und Buchstabensalat. Gibt Punkte.
+  Spiel      Wasser-Rätsel, Wasser-Quiz, Buchstabensalat und das
+             Geschicklichkeitsspiel „Gluck-Gluck!“. Gibt Punkte.
   Heute      Schrittzähler, Trinkziel, Trink-Erinnerungen, Kalender-Export.
-  Scannen    QR-Codes mit der Kamera oder von einem Foto lesen. Jede
-             Wasserstelle hat einen eigenen QR-Code (Details > QR-Code).
+  Scannen    QR-Codes mit der Kamera oder von einem Foto lesen.
   Rangliste  Gemeinsame Rangliste und Gewinnspiel (bis 31.12.2026, 23:59).
+             Mitmachen nur mit Konto (E-Mail-Adresse und Passwort).
   Profil     Spitzname, Bild, Punkte, Abzeichen, Einstellungen, eigene Daten.
 
 VOR DER VERÖFFENTLICHUNG ERLEDIGEN
@@ -22,7 +23,16 @@ VOR DER VERÖFFENTLICHUNG ERLEDIGEN
   2. Bei Supabase den Vertrag zur Auftragsverarbeitung (DPA) abschließen:
      Dashboard > Organization > Legal Documents > Data Processing Addendum,
      unterschreiben und an privacy@supabase.com schicken.
-  3. Die Rechtstexte von einer erwachsenen Person lesen lassen. Sie sind
+  3. Konten einrichten (Supabase-Dashboard > Authentication):
+     a) URL Configuration: „Site URL“ und unter „Redirect URLs“ die Adresse
+        der App eintragen (z. B. https://yanisfabeck-cpu.github.io/aqua-app/).
+        Sonst führen die Links in den E-Mails ins Leere.
+     b) Emails > SMTP Settings: eigenen E-Mail-Dienst eintragen (z. B. Brevo,
+        kostenlos bis 300 E-Mails am Tag). Ohne das verschickt Supabase
+        E-Mails nur an Mitglieder des Supabase-Teams. Den Dienst danach in der
+        Datenschutzerklärung nennen.
+     c) Optional: Emails > Templates auf Deutsch übersetzen.
+  4. Die Rechtstexte von einer erwachsenen Person lesen lassen. Sie sind
      sorgfältig vorbereitet, aber keine Rechtsberatung.
 
 Rechtsseiten
@@ -42,6 +52,10 @@ Daten
   Wasserstellen und Ortsnamen: OpenStreetMap-Mitwirkende (ODbL).
   Karte: OpenFreeMap, OpenMapTiles. Luftbilder: ACT Luxemburg (CC0).
   Ortssuche: Photon (komoot). Routen: Valhalla (FOSSGIS e. V.).
+
+Neue Adresse mit „aquamap“
+  build/assemble.sh: SITE_URL ändern. Außerdem die neue Adresse bei Supabase
+  (Site URL, Redirect URLs) eintragen.
 
 Hinweis zur Datenbank
   Supabase pausiert kostenlose Projekte nach 7 Tagen ohne Aufrufe. Dann im
