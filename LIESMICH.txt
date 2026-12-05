@@ -7,7 +7,7 @@ Funktionen
   Karte      Alle kostenlosen Wasserstellen aus OpenStreetMap, mit Ortsnamen,
              Filtern, Suche, „In meiner Nähe“, Luftbildern und Routen.
   Spiel      Wasser-Rätsel, Wasser-Quiz, Buchstabensalat und das
-             Feuerwehr-Spiel „Wasser marsch!“. Gibt Punkte.
+             Surf-Spiel „Aqua Rush“. Gibt Punkte.
   Heute      Schrittzähler, Trinkziel, Trink-Erinnerungen, Kalender-Export.
   Scannen    QR-Codes mit der Kamera oder von einem Foto lesen.
   Rangliste  Gemeinsame Rangliste und Gewinnspiel (bis 31.12.2026, 23:59).

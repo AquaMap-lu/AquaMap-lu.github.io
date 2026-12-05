@@ -1,6 +1,6 @@
 /* Aqua Map – Service Worker
    Hält die App offline verfügbar und speichert angesehene Kartenkacheln. */
-const VERSION = "aqua-map-v13";
+const VERSION = "aqua-map-v14";
 const SHELL_CACHE = `${VERSION}-shell`;
 const TILE_CACHE = "aqua-map-tiles-v2";
 const MAX_TILES = 3000;
@@ -22,7 +22,7 @@ const SHELL = [
   "./js/operator.js",
   "./js/namefilter-words.js",
   "./js/features.js",
-  "./js/game-fire.js",
+  "./js/game-rush.js",
   "./manifest.webmanifest",
   "./fonts/atkinson-hyperlegible-next-latin-400-normal.woff2",
   "./fonts/atkinson-hyperlegible-next-latin-600-normal.woff2",
