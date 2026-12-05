@@ -1,6 +1,6 @@
 /* Aqua Map – Service Worker
    Hält die App offline verfügbar und speichert angesehene Kartenkacheln. */
-const VERSION = "aqua-map-v14";
+const VERSION = "aqua-map-v15";
 const SHELL_CACHE = `${VERSION}-shell`;
 const TILE_CACHE = "aqua-map-tiles-v2";
 const MAX_TILES = 3000;
@@ -22,7 +22,7 @@ const SHELL = [
   "./js/operator.js",
   "./js/namefilter-words.js",
   "./js/features.js",
-  "./js/game-rush.js",
+  "./js/game-dash.js",
   "./manifest.webmanifest",
   "./fonts/atkinson-hyperlegible-next-latin-400-normal.woff2",
   "./fonts/atkinson-hyperlegible-next-latin-600-normal.woff2",
@@ -100,7 +100,10 @@ self.addEventListener("fetch", (event) => {
       // Rechtsseiten unter ihrem eigenen Namen speichern, alles andere ist die App selbst
       const page = /\/(datenschutz|bedingungen|impressum|lizenzen)\.html$/.test(url.pathname) ? "./" + url.pathname.split("/").pop() : "./index.html";
       try {
-        const res = await fetch(req);
+        // immer beim Server nachfragen, damit Updates sofort ankommen
+        let res = await fetch(req.url, { cache: "no-cache", credentials: "same-origin" });
+        // Safari mag weitergeleitete Antworten aus dem Service Worker nicht
+        if (res.redirected) res = new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers });
         if (res.ok) (await caches.open(SHELL_CACHE)).put(page, res.clone());
         return res;
       } catch (e) {

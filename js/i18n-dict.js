@@ -3223,12 +3223,6 @@ const TR = {
 "Profil wierklech läschen? Punkten, Badgen an d'Lëscht vun denge Meldungen op dësem Apparat gi verluer, an du gëss ofgemellt. Däi Kont läschs de an den Astellungen. Deng Meldungen op OpenStreetMap bleiwen.",
 "Apagar mesmo o perfil? Os pontos, as medalhas e a lista das tuas comunicações neste dispositivo perdem-se e terminas a sessão. A conta apaga-se nas definições. As tuas comunicações no OpenStreetMap ficam."
 ],
-"Rekord {n}": [
-"Record {n}",
-"Best {n}",
-"Rekord {n}",
-"Recorde {n}"
-],
 "Neu": [
 "Nouveau",
 "New",
@@ -3565,41 +3559,17 @@ const TR = {
 "Jo, Kont läschen",
 "Sim, apagar conta"
 ],
-"Dein Rekord: {n}": [
-"Ton record : {n}",
-"Your best: {n}",
-"Däi Rekord: {n}",
-"O teu recorde: {n}"
-],
-"Los geht's!": [
-"C'est parti !",
-"Let's go!",
-"Lass geet et!",
-"Vamos lá!"
-],
 "Pause": [
 "Pause",
 "Paused",
 "Paus",
 "Pausa"
 ],
-"Neuer Rekord!": [
-"Nouveau record !",
-"New record!",
-"Neie Rekord!",
-"Novo recorde!"
-],
 "+{n} Punkte für dein Profil": [
 "+{n} points pour ton profil",
 "+{n} points for your profile",
 "+{n} Punkte fir däi Profil",
 "+{n} pontos para o teu perfil"
-],
-"Für heute hast du in diesem Spiel alle Punkte gesammelt. Spiel einfach zum Spaß weiter!": [
-"Tu as gagné tous les points de ce jeu pour aujourd'hui. Continue juste pour le plaisir !",
-"You've collected all of today's points in this game. Keep playing just for fun!",
-"Fir haut hues de an dësem Spill all d'Punkte gesammelt. Spill einfach fir de Spaass weider!",
-"Já ganhaste hoje todos os pontos deste jogo. Continua a jogar só por diversão!"
 ],
 "Nochmal": [
 "Rejouer",
@@ -3613,214 +3583,196 @@ const TR = {
 "Sou gesäit et elo aus",
 "Assim está agora"
 ],
-"Surf als Wassertropfen den Fluss entlang, spring über Fässer und tauch unter Stegen durch. Ganz ohne Rätsel.": [
-"Surfe sur la rivière en goutte d'eau, saute par-dessus les tonneaux et plonge sous les passerelles. Sans énigme.",
-"Surf down the river as a water drop, jump over barrels and dive under footbridges. No riddles at all.",
-"Surf als Waasserdrëps de Floss erof, spréng iwwer Fässer an tauch ënner Stéig duerch. Ganz ouni Rätselen.",
-"Surfa pelo rio como uma gota de água, salta por cima de barris e mergulha por baixo das pontes. Sem enigmas."
-],
-"Bei Aqua Rush gibt es bis zu 60 Punkte pro Tag.": [
-"Aqua Rush rapporte jusqu'à 60 points par jour.",
-"Aqua Rush gives up to 60 points a day.",
-"Bei Aqua Rush gëtt et bis zu 60 Punkten den Dag.",
-"No Aqua Rush ganhas até 60 pontos por dia."
-],
 "Ton und Musik": [
 "Son et musique",
 "Sound and music",
 "Toun a Musek",
 "Som e música"
 ],
-"Spielfeld: Ein Wassertropfen surft auf einem Fluss.": [
-"Terrain de jeu : une goutte d'eau surfe sur une rivière.",
-"Game area: a water drop surfs on a river.",
-"Spillfeld: En Waasserdrëps surft op engem Floss.",
-"Área de jogo: uma gota de água surfa num rio."
+"Eine neue Version von Aqua Map ist da.": [
+"Une nouvelle version d'Aqua Map est disponible.",
+"A new version of Aqua Map is available.",
+"Eng nei Versioun vun Aqua Map ass do.",
+"Há uma nova versão da Aqua Map."
 ],
-"Wischen oder auf den Rand tippen. Am Computer mit den Pfeiltasten.": [
-"Balaie l'écran ou touche les bords. Sur ordinateur, utilise les flèches.",
-"Swipe or tap the edges. On a computer, use the arrow keys.",
-"Wëschen oder op de Rand tippen. Um Computer mat de Pfeiltasten.",
-"Desliza o dedo ou toca nas margens. No computador, usa as setas."
+"Jetzt laden": [
+"Charger",
+"Load now",
+"Elo lueden",
+"Carregar agora"
 ],
-"Nach links oder rechts wischen: Bahn wechseln": [
-"Glisse à gauche ou à droite : changer de couloir",
-"Swipe left or right: change lane",
-"No lénks oder riets wëschen: Bunn wiesselen",
-"Desliza para a esquerda ou direita: mudar de faixa"
+"Spring als Eiswürfel im Takt der Musik über Stacheln und Blöcke. Drei Level, von leicht bis richtig schwer.": [
+"Saute en glaçon au rythme de la musique par-dessus les pics et les blocs. Trois niveaux, du facile au très difficile.",
+"Jump as an ice cube to the beat over spikes and blocks. Three levels, from easy to really hard.",
+"Spréng als Äiswierfel am Takt vun der Musek iwwer Stachelen a Blöck. Dräi Level, vu liicht bis richteg schwéier.",
+"Salta como um cubo de gelo ao ritmo da música por cima de picos e blocos. Três níveis, do fácil ao muito difícil."
 ],
-"Nach oben wischen: über Fässer und Baumstämme springen": [
-"Glisse vers le haut : sauter par-dessus les tonneaux et les troncs",
-"Swipe up: jump over barrels and logs",
-"No uewen wëschen: iwwer Fässer a Bamstämm sprangen",
-"Desliza para cima: saltar barris e troncos"
+"{n} von 3 Level": [
+"{n} niveau(x) sur 3",
+"{n} of 3 levels",
+"{n} vun 3 Level",
+"{n} de 3 níveis"
 ],
-"Nach unten wischen: unter Stegen durchtauchen": [
-"Glisse vers le bas : plonger sous les passerelles",
-"Swipe down: dive under footbridges",
-"No ënnen wëschen: ënner Stéig duerchtauchen",
-"Desliza para baixo: mergulhar por baixo das pontes"
+"Bei Aqua Dash gibt es bis zu 60 Punkte pro Tag.": [
+"Aqua Dash rapporte jusqu'à 60 points par jour.",
+"Aqua Dash gives up to 60 points a day.",
+"Bei Aqua Dash gëtt et bis zu 60 Punkten den Dag.",
+"No Aqua Dash ganhas até 60 pontos por dia."
 ],
-"Tropfen sammeln, Goldtropfen sind 25 Punkte wert": [
-"Ramasse des gouttes, les gouttes d'or valent 25 points",
-"Collect drops, gold drops are worth 25 points",
-"Dräpse sammelen, Golddräpse si 25 Punkte wäert",
-"Apanha gotas, as gotas douradas valem 25 pontos"
+"Tippen oder gedrückt halten zum Springen. Jeder Versuch ist gleich: Merk dir die Strecke und schaff es bis 100 %.": [
+"Touche ou maintiens pour sauter. Chaque essai est identique : retiens le parcours et va jusqu'à 100 %.",
+"Tap or hold to jump. Every attempt is the same: learn the course and make it to 100 %.",
+"Tipp oder hal gedréckt fir ze sprangen. All Versuch ass gläich: Mierk der d'Streck a schaff et bis 100 %.",
+"Toca ou mantém premido para saltar. Todas as tentativas são iguais: decora o percurso e chega aos 100 %."
 ],
-"Power-ups: Magnet, Schutzblase, doppelte Punkte, Riesenwelle": [
-"Bonus : aimant, bulle de protection, points doublés, vague géante",
-"Power-ups: magnet, shield bubble, double points, giant wave",
-"Power-ups: Magnéit, Schutzbloos, duebel Punkten, Risewell",
-"Power-ups: íman, bolha protetora, pontos a dobrar, onda gigante"
+"{n} Versuche": [
+"{n} essais",
+"{n} attempts",
+"{n} Versich",
+"{n} tentativas"
 ],
-"Surf als Wassertropfen den Fluss entlang. Je weiter du kommst, desto schneller wird es.": [
-"Surfe sur la rivière en goutte d'eau. Plus tu vas loin, plus ça va vite.",
-"Surf down the river as a water drop. The further you get, the faster it goes.",
-"Surf als Waasserdrëps de Floss erof. Wat s de méi wäit kënns, wat et méi séier gëtt.",
-"Surfa pelo rio como uma gota de água. Quanto mais longe fores, mais rápido fica."
+"Ein geschafftes Level bringt Punkte fürs Profil: 10, 15 oder 25, einmal pro Tag und Level.": [
+"Un niveau réussi rapporte des points pour ton profil : 10, 15 ou 25, une fois par jour et par niveau.",
+"Finishing a level earns profile points: 10, 15 or 25, once per day and level.",
+"E geschafte Level bréngt Punkte fir de Profil: 10, 15 oder 25, eemol pro Dag a Level.",
+"Um nível concluído dá pontos para o perfil: 10, 15 ou 25, uma vez por dia e por nível."
 ],
-"Der Fluss wartet auf dich.": [
-"La rivière t'attend.",
-"The river is waiting for you.",
-"De Floss waart op dech.",
-"O rio está à tua espera."
+"Alle Level": [
+"Tous les niveaux",
+"All levels",
+"All Level",
+"Todos os níveis"
 ],
-"Magnet!": [
-"Aimant !",
-"Magnet!",
-"Magnéit!",
-"Íman!"
+"Spielfeld: Ein Eiswürfel springt über Stacheln und Blöcke.": [
+"Terrain de jeu : un glaçon saute par-dessus des pics et des blocs.",
+"Game area: an ice cube jumps over spikes and blocks.",
+"Spillfeld: En Äiswierfel spréngt iwwer Stachelen a Blöck.",
+"Área de jogo: um cubo de gelo salta por cima de picos e blocos."
 ],
-"Schutzblase!": [
-"Bulle de protection !",
-"Shield bubble!",
-"Schutzbloos!",
-"Bolha protetora!"
+"Am Computer: Leertaste, Pfeil nach oben oder Maustaste. P oder Esc für Pause.": [
+"Sur ordinateur : barre d'espace, flèche vers le haut ou clic. P ou Échap pour la pause.",
+"On a computer: space bar, up arrow or mouse button. P or Esc to pause.",
+"Um Computer: Espacetast, Pfeil no uewen oder Maustast. P oder Esc fir Paus.",
+"No computador: barra de espaço, seta para cima ou botão do rato. P ou Esc para pausa."
 ],
-"Doppelte Punkte!": [
-"Points doublés !",
-"Double points!",
-"Duebel Punkten!",
-"Pontos a dobrar!"
+"{p} % geschafft, Versuch {n}": [
+"{p} % réussi, essai {n}",
+"{p} % done, attempt {n}",
+"{p} % geschafft, Versuch {n}",
+"{p} % feito, tentativa {n}"
 ],
-"Riesenwelle!": [
-"Vague géante !",
-"Giant wave!",
-"Risewell!",
-"Onda gigante!"
+"{p} % geschafft": [
+"{p} % réussi",
+"{p} % done",
+"{p} % geschafft",
+"{p} % feito"
 ],
-"Blase geplatzt!": [
-"La bulle a éclaté !",
-"Bubble popped!",
-"Bloos geplatzt!",
-"A bolha rebentou!"
+"im Spiel Aqua Dash": [
+"dans le jeu Aqua Dash",
+"in the game Aqua Dash",
+"am Spill Aqua Dash",
+"no jogo Aqua Dash"
 ],
-"Platsch!": [
-"Plouf !",
-"Splash!",
-"Platsch!",
-"Splash!"
+"Level geschafft!": [
+"Niveau réussi !",
+"Level complete!",
+"Level geschafft!",
+"Nível concluído!"
 ],
-"im Spiel Aqua Rush": [
-"dans le jeu Aqua Rush",
-"in the game Aqua Rush",
-"am Spill Aqua Rush",
-"no jogo Aqua Rush"
+"Zum ersten Mal bis zum Ziel. Stark!": [
+"Arrivé au bout pour la première fois. Bravo !",
+"Made it to the finish for the first time. Awesome!",
+"Fir déi éischte Kéier bis an d'Zil. Staark!",
+"Chegaste ao fim pela primeira vez. Fantástico!"
 ],
-"Gegen ein Fass gesurft.": [
-"Tu as foncé dans un tonneau.",
-"You surfed into a barrel.",
-"Géint e Fass gesurft.",
-"Bateste num barril."
+"Wieder bis zum Ziel.": [
+"De nouveau jusqu'au bout.",
+"To the finish again.",
+"Erëm bis an d'Zil.",
+"Outra vez até ao fim."
 ],
-"Volle Kanne gegen einen Felsen.": [
-"En plein dans un rocher.",
-"Smack into a rock.",
-"Voll géint e Fiels.",
-"Em cheio contra uma rocha."
+"Versuch {n}": [
+"Essai {n}",
+"Attempt {n}",
+"Versuch {n}",
+"Tentativa {n}"
 ],
-"Das Boot war schneller.": [
-"Le bateau était plus rapide.",
-"The boat was faster.",
-"De Boot war méi séier.",
-"O barco foi mais rápido."
+"{n} Sprünge": [
+"{n} sauts",
+"{n} jumps",
+"{n} Spréng",
+"{n} saltos"
 ],
-"Über den Baumstamm gestolpert.": [
-"Tu as trébuché sur le tronc.",
-"Tripped over the log.",
-"Iwwer de Bamstamm gestolpert.",
-"Tropeçaste no tronco."
+"Heute gab es für dieses Level schon Punkte.": [
+"Tu as déjà reçu des points pour ce niveau aujourd'hui.",
+"You already got points for this level today.",
+"Haut gouf et fir dëse Level scho Punkten.",
+"Hoje já recebeste pontos por este nível."
 ],
-"Den Steg nicht gesehen.": [
-"Tu n'as pas vu la passerelle.",
-"Didn't see the footbridge.",
-"De Stéig net gesinn.",
-"Não viste a ponte."
+"Nächstes Level": [
+"Niveau suivant",
+"Next level",
+"Nächste Level",
+"Nível seguinte"
 ],
-"{m} Meter gesurft": [
-"{m} mètres surfés",
-"{m} metres surfed",
-"{m} Meter gesurft",
-"{m} metros surfados"
+"Neuer Bestwert: {p} %": [
+"Nouveau record : {p} %",
+"New best: {p} %",
+"Neie Bestwäert: {p} %",
+"Novo recorde: {p} %"
 ],
-"1 Tropfen gesammelt": [
-"1 goutte ramassée",
-"1 drop collected",
-"1 Drëps gesammelt",
-"1 gota apanhada"
+"Würfel-Meister": [
+"Maître du cube",
+"Cube master",
+"Wierfel-Meeschter",
+"Mestre do cubo"
 ],
-"{n} Tropfen gesammelt": [
-"{n} gouttes ramassées",
-"{n} drops collected",
-"{n} Dräpse gesammelt",
-"{n} gotas apanhadas"
+"Alle drei Level in Aqua Dash geschafft": [
+"Les trois niveaux d'Aqua Dash réussis",
+"Finished all three levels in Aqua Dash",
+"All dräi Level an Aqua Dash geschafft",
+"Os três níveis do Aqua Dash concluídos"
 ],
-"Ab 60 Punkten gibt es Punkte fürs Profil.": [
-"À partir de 60 points, tu gagnes des points pour ton profil.",
-"From 60 points on you earn points for your profile.",
-"Ab 60 Punkte gëtt et Punkte fir de Profil.",
-"A partir de 60 pontos ganhas pontos para o perfil."
+"Tropfen-Tal": [
+"Vallée des gouttes",
+"Droplet Valley",
+"Drëpsendall",
+"Vale das Gotas"
 ],
-"Spiel vorbei. {n} Punkte.": [
-"Partie terminée. {n} points.",
-"Game over. {n} points.",
-"Spill eriwwer. {n} Punkten.",
-"Fim do jogo. {n} pontos."
+"Eiszeit": [
+"Âge de glace",
+"Ice Age",
+"Äiszäit",
+"Era do Gelo"
 ],
-"Nach oben wischen: springen!": [
-"Glisse vers le haut : saute !",
-"Swipe up: jump!",
-"No uewen wëschen: sprangen!",
-"Desliza para cima: salta!"
+"Sturmflut": [
+"Raz-de-marée",
+"Storm Surge",
+"Stuermflut",
+"Maré de Tempestade"
 ],
-"Nach unten wischen: tauchen!": [
-"Glisse vers le bas : plonge !",
-"Swipe down: dive!",
-"No ënnen wëschen: tauchen!",
-"Desliza para baixo: mergulha!"
+"Leicht": [
+"Facile",
+"Easy",
+"Liicht",
+"Fácil"
 ],
-"Nach links wischen!": [
-"Glisse à gauche !",
-"Swipe left!",
-"No lénks wëschen!",
-"Desliza para a esquerda!"
+"Mittel": [
+"Moyen",
+"Medium",
+"Mëttel",
+"Médio"
 ],
-"Nach rechts wischen!": [
-"Glisse à droite !",
-"Swipe right!",
-"No riets wëschen!",
-"Desliza para a direita!"
+"Schwer": [
+"Difficile",
+"Hard",
+"Schwéier",
+"Difícil"
 ],
-"Wellenreiter": [
-"Surfeur des vagues",
-"Wave rider",
-"Wellereider",
-"Surfista das ondas"
-],
-"3.000 Punkte in einer Runde Aqua Rush": [
-"3 000 points en une partie d'Aqua Rush",
-"3,000 points in one round of Aqua Rush",
-"3.000 Punkten an enger Ronn Aqua Rush",
-"3000 pontos numa ronda de Aqua Rush"
+"1 Versuch": [
+"1 essai",
+"1 attempt",
+"1 Versuch",
+"1 tentativa"
 ]
 };

@@ -44,7 +44,7 @@ const PROFILE_KEY = "aqua-profile-v1";
 const AVATARS = ["💧", "🐟", "🐳", "🦆", "🐸", "🌊", "🐬", "🦦"];
 const LEVELS = [[0, "Tropfen"], [50, "Pfütze"], [150, "Bach"], [300, "Fluss"], [600, "See"], [1000, "Ozean"]];
 function blankProfile() {
-  return { name: "", avatar: "💧", created: null, points: 0, riddles: {}, quiz: {}, quizBest: 0, anagrams: {}, visits: {}, scans: 0, reports: [], badges: {}, lbOptIn: null, stepAwards: {}, waterAwards: {}, photo: null, photoVer: 0, consent: null, consentAt: null, lbId: null, arcade: { day: "", pts: 0, best: 0 }, rush: { day: "", pts: 0, best: 0 } };
+  return { name: "", avatar: "💧", created: null, points: 0, riddles: {}, quiz: {}, quizBest: 0, anagrams: {}, visits: {}, scans: 0, reports: [], badges: {}, lbOptIn: null, stepAwards: {}, waterAwards: {}, photo: null, photoVer: 0, consent: null, consentAt: null, lbId: null, arcade: { day: "", pts: 0, best: 0 }, dash: {} };
 }
 let profile = Object.assign(blankProfile(), store.get(PROFILE_KEY, {}));
 
@@ -59,7 +59,7 @@ const BADGES = [
   { id: "steps-10k", name: "Zehntausender", desc: "10.000 Schritte an einem Tag gezählt", test: () => Object.values(health.days).some((d) => d.steps >= 10000) },
   { id: "water-7", name: "Gut versorgt", desc: "7 Tage dein Trinkziel erreicht", test: (p) => Object.keys(p.waterAwards).length >= 7 },
   { id: "points-300", name: "Wasserprofi", desc: "300 Punkte gesammelt", test: (p) => p.points >= 300 },
-  { id: "rush-3000", name: "Wellenreiter", desc: "3.000 Punkte in einer Runde Aqua Rush", test: (p) => !!(p.rush && p.rush.best >= 3000) }
+  { id: "dash-all", name: "Würfel-Meister", desc: "Alle drei Level in Aqua Dash geschafft", test: (p) => !!(p.dash && p.dash.done && p.dash.done[1] && p.dash.done[2] && p.dash.done[3]) }
 ];
 
 function saveProfile() { store.set(PROFILE_KEY, profile); renderNavAvatar(); lbQueueSync(); }
@@ -386,20 +386,20 @@ function renderGames() {
     <ul class="modes">
       <li><button type="button" class="mode" data-mode="riddle">${dropSVG("brunnen", 30)}<span class="m-main"><span class="m-title">${esc(t("Wasser-Rätsel"))}</span><span class="m-desc">${esc(t("Errate, was gemeint ist. Tipps helfen dir weiter."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nR, b: RIDDLES.length }))}</span></button></li>
       <li><button type="button" class="mode" data-mode="quiz">${dropSVG("hahn", 30)}<span class="m-main"><span class="m-title">${esc(t("Wasser-Quiz"))}</span><span class="m-desc">${esc(t("10 Fragen zu Wasser und zu Luxemburgs Flüssen."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nQ, b: QUIZ.length }))}</span></button></li>
-      <li><button type="button" class="mode mode-fun" data-mode="rush"><span class="m-ic-fun" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M2 22c4 0 5-3 9-3s5 3 9 3 5-3 8-3v9H2z" fill="#00A3E0"/><ellipse cx="15" cy="19.5" rx="9" ry="2.2" fill="#F5B700" stroke="#13304D" stroke-width="1.5"/><path d="M15 3c-2 4-6 6.5-6 10.2a6 6 0 0 0 12 0C21 9.5 17 7 15 3z" fill="#1FB2EE" stroke="#13304D" stroke-width="1.5"/><rect x="10.6" y="10.6" width="3.6" height="2.2" rx=".8" fill="#13304D"/><rect x="15.8" y="10.6" width="3.6" height="2.2" rx=".8" fill="#13304D"/><path d="M9.6 9h10.8" stroke="#D7263D" stroke-width="1.6"/></svg></span><span class="m-main"><span class="m-title">Aqua Rush</span><span class="m-desc">${esc(t("Surf als Wassertropfen den Fluss entlang, spring über Fässer und tauch unter Stegen durch. Ganz ohne Rätsel."))}</span></span><span class="m-prog">${profile.rush && profile.rush.best ? esc(t("Rekord {n}", { n: num(profile.rush.best) })) : esc(t("Neu"))}</span></button></li>
+      <li><button type="button" class="mode mode-fun" data-mode="dash"><span class="m-ic-fun" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="2" y="25" width="26" height="3" rx="1" fill="#7FE3FF"/><path d="M19 25l4-7 4 7z" fill="#1A1446" stroke="#13304D" stroke-width="1.5" stroke-linejoin="round"/><g transform="rotate(-20 10 13)"><rect x="4" y="7" width="12" height="12" rx="1.5" fill="#CFF5FF" stroke="#0B3B5B" stroke-width="1.8"/><rect x="6.6" y="10.6" width="2" height="2.6" fill="#13304D"/><rect x="11.4" y="10.6" width="2" height="2.6" fill="#13304D"/><rect x="7.4" y="15" width="5.2" height="1.2" fill="#13304D"/></g></svg></span><span class="m-main"><span class="m-title">Aqua Dash</span><span class="m-desc">${esc(t("Spring als Eiswürfel im Takt der Musik über Stacheln und Blöcke. Drei Level, von leicht bis richtig schwer."))}</span></span><span class="m-prog">${(() => { const dd = profile.dash && profile.dash.done ? Object.keys(profile.dash.done).length : 0; return dd ? esc(t("{n} von 3 Level", { n: dd })) : esc(t("Neu")); })()}</span></button></li>
       <li><button type="button" class="mode" data-mode="anagram">${dropSVG("refill", 30)}<span class="m-main"><span class="m-title">${esc(t("Buchstabensalat"))}</span><span class="m-desc">${esc(t("Bring die Buchstaben in die richtige Reihenfolge."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nA, b: ANAGRAMS.length }))}</span></button></li>
     </ul>
-    <p class="fine">${esc(t("Punkte gibt es für jedes Rätsel beim ersten Lösen. Ein Tipp kostet ein paar Punkte."))} ${esc(t("Bei Aqua Rush gibt es bis zu 60 Punkte pro Tag."))}</p>`;
+    <p class="fine">${esc(t("Punkte gibt es für jedes Rätsel beim ersten Lösen. Ein Tipp kostet ein paar Punkte."))} ${esc(t("Bei Aqua Dash gibt es bis zu 60 Punkte pro Tag."))}</p>`;
   document.querySelectorAll(".mode").forEach((b) => b.onclick = () => {
     const m = b.dataset.mode;
-    if (m === "riddle") startRiddle(); else if (m === "quiz") startQuiz(); else if (m === "rush") { game = { mode: "rush" }; renderGame(); } else startAnagram();
+    if (m === "riddle") startRiddle(); else if (m === "quiz") startQuiz(); else if (m === "dash") { game = { mode: "dash" }; renderGame(); } else startAnagram();
   });
 }
 function renderGame() {
-  if (game.mode === "riddle") renderRiddle(); else if (game.mode === "quiz") renderQuiz(); else if (game.mode === "rush") renderRush(); else renderAnagram();
+  if (game.mode === "riddle") renderRiddle(); else if (game.mode === "quiz") renderQuiz(); else if (game.mode === "dash") renderDash(); else renderAnagram();
   $("#page-games").scrollTop = 0;
 }
-$("#games-body").addEventListener("click", (e) => { if (e.target.closest("#gback")) { if (typeof stopRush === "function") stopRush(); game = null; renderGames(); } });
+$("#games-body").addEventListener("click", (e) => { if (e.target.closest("#gback")) { if (typeof stopDash === "function") stopDash(); game = null; renderGames(); } });
 const gameBack = () => backBtnHTML(t("Alle Spiele"), "gback");
 const firstOpen = (list, done, key) => { const i = list.findIndex((x) => !done[key(x)]); return i < 0 ? 0 : i; };
 

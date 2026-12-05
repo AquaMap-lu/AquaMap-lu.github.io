@@ -965,7 +965,30 @@ $("#iosdlg").addEventListener("click", (e) => { if (e.target.id === "iosdlg") $(
 if (isIOS && !standalone) showInstall(true);
 if (standalone) document.documentElement.classList.add("standalone");
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  // Updates: Auf Handys bleibt die App oft tagelang offen. Deshalb bei jeder Rückkehr in die App
+  // nach einer neuen Version fragen und sie dann laden (oder anbieten, wenn man gerade beschäftigt ist).
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+    const check = () => { if (navigator.onLine) reg.update().catch(() => {}); };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+    setInterval(check, 20 * 60 * 1000);
+  }).catch(() => {}));
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloading) return;
+    const busy = (typeof dash !== "undefined" && dash && dash.running) || !$("#dlg").hidden ||
+      (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+    if (!busy) { reloading = true; location.reload(); return; }
+    showUpdateBar(() => { reloading = true; location.reload(); });
+  });
+}
+function showUpdateBar(onReload) {
+  if ($("#updbar")) return;
+  const bar = document.createElement("div");
+  bar.id = "updbar"; bar.className = "updbar"; bar.setAttribute("role", "status");
+  bar.innerHTML = `<span>${esc(t("Eine neue Version von Aqua Map ist da."))}</span><button type="button" class="act primary">${esc(t("Jetzt laden"))}</button>`;
+  bar.querySelector("button").onclick = onReload;
+  document.body.appendChild(bar);
 }
 
 function coreInit() {
