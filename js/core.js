@@ -976,7 +976,7 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   }).catch(() => {}));
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!hadController || reloading) return;
-    const busy = (typeof dash !== "undefined" && dash && dash.running) || !$("#dlg").hidden ||
+    const busy = (typeof mrg !== "undefined" && mrg && mrg.running) || !$("#dlg").hidden ||
       (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
     if (!busy) { reloading = true; location.reload(); return; }
     showUpdateBar(() => { reloading = true; location.reload(); });

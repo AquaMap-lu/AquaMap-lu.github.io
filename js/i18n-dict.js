@@ -3223,6 +3223,12 @@ const TR = {
 "Profil wierklech läschen? Punkten, Badgen an d'Lëscht vun denge Meldungen op dësem Apparat gi verluer, an du gëss ofgemellt. Däi Kont läschs de an den Astellungen. Deng Meldungen op OpenStreetMap bleiwen.",
 "Apagar mesmo o perfil? Os pontos, as medalhas e a lista das tuas comunicações neste dispositivo perdem-se e terminas a sessão. A conta apaga-se nas definições. As tuas comunicações no OpenStreetMap ficam."
 ],
+"Rekord {n}": [
+"Record {n}",
+"Best {n}",
+"Rekord {n}",
+"Recorde {n}"
+],
 "Neu": [
 "Nouveau",
 "New",
@@ -3565,6 +3571,12 @@ const TR = {
 "Paus",
 "Pausa"
 ],
+"Neuer Rekord!": [
+"Nouveau record !",
+"New record!",
+"Neie Rekord!",
+"Novo recorde!"
+],
 "+{n} Punkte für dein Profil": [
 "+{n} points pour ton profil",
 "+{n} points for your profile",
@@ -3601,178 +3613,340 @@ const TR = {
 "Elo lueden",
 "Carregar agora"
 ],
-"Spring als Eiswürfel im Takt der Musik über Stacheln und Blöcke. Drei Level, von leicht bis richtig schwer.": [
-"Saute en glaçon au rythme de la musique par-dessus les pics et les blocs. Trois niveaux, du facile au très difficile.",
-"Jump as an ice cube to the beat over spikes and blocks. Three levels, from easy to really hard.",
-"Spréng als Äiswierfel am Takt vun der Musek iwwer Stachelen a Blöck. Dräi Level, vu liicht bis richteg schwéier.",
-"Salta como um cubo de gelo ao ritmo da música por cima de picos e blocos. Três níveis, do fácil ao muito difícil."
+"Lass Wasser-Wesen ins Glas fallen. Zwei gleiche verschmelzen zum nächstgrößeren, vom Tropfen bis zum Mega-Wal.": [
+"Fais tomber des créatures aquatiques dans le verre. Deux identiques fusionnent en une plus grande, de la goutte jusqu'à la méga-baleine.",
+"Drop water creatures into the glass. Two of a kind merge into the next bigger one, from droplet to mega whale.",
+"Looss Waasser-Wiesen an d'Glas falen. Zwee gläicher verschmëlzen zum nächstgréissten, vum Drëps bis bei de Mega-Wal.",
+"Deixa cair criaturas aquáticas no copo. Duas iguais fundem-se na seguinte maior, da gota até à mega-baleia."
 ],
-"{n} von 3 Level": [
-"{n} niveau(x) sur 3",
-"{n} of 3 levels",
-"{n} vun 3 Level",
-"{n} de 3 níveis"
+"Bei Aqua Merge gibt es bis zu 60 Punkte pro Tag.": [
+"Aqua Merge rapporte jusqu'à 60 points par jour.",
+"Aqua Merge gives up to 60 points a day.",
+"Bei Aqua Merge gëtt et bis zu 60 Punkten den Dag.",
+"No Aqua Merge ganhas até 60 pontos por dia."
 ],
-"Bei Aqua Dash gibt es bis zu 60 Punkte pro Tag.": [
-"Aqua Dash rapporte jusqu'à 60 points par jour.",
-"Aqua Dash gives up to 60 points a day.",
-"Bei Aqua Dash gëtt et bis zu 60 Punkten den Dag.",
-"No Aqua Dash ganhas até 60 pontos por dia."
+"Blase": [
+"Bulle",
+"Bubble",
+"Blos",
+"Bolha"
 ],
-"Tippen oder gedrückt halten zum Springen. Jeder Versuch ist gleich: Merk dir die Strecke und schaff es bis 100 %.": [
-"Touche ou maintiens pour sauter. Chaque essai est identique : retiens le parcours et va jusqu'à 100 %.",
-"Tap or hold to jump. Every attempt is the same: learn the course and make it to 100 %.",
-"Tipp oder hal gedréckt fir ze sprangen. All Versuch ass gläich: Mierk der d'Streck a schaff et bis 100 %.",
-"Toca ou mantém premido para saltar. Todas as tentativas são iguais: decora o percurso e chega aos 100 %."
+"Eiswürfel": [
+"Glaçon",
+"Ice cube",
+"Äiswierfel",
+"Cubo de gelo"
 ],
-"{n} Versuche": [
-"{n} essais",
-"{n} attempts",
-"{n} Versich",
-"{n} tentativas"
+"Kaulquappe": [
+"Têtard",
+"Tadpole",
+"Kauzekapp",
+"Girino"
 ],
-"Ein geschafftes Level bringt Punkte fürs Profil: 10, 15 oder 25, einmal pro Tag und Level.": [
-"Un niveau réussi rapporte des points pour ton profil : 10, 15 ou 25, une fois par jour et par niveau.",
-"Finishing a level earns profile points: 10, 15 or 25, once per day and level.",
-"E geschafte Level bréngt Punkte fir de Profil: 10, 15 oder 25, eemol pro Dag a Level.",
-"Um nível concluído dá pontos para o perfil: 10, 15 ou 25, uma vez por dia e por nível."
+"Goldfisch": [
+"Poisson rouge",
+"Goldfish",
+"Goldfësch",
+"Peixinho dourado"
 ],
-"Alle Level": [
-"Tous les niveaux",
-"All levels",
-"All Level",
-"Todos os níveis"
+"Frosch": [
+"Grenouille",
+"Frog",
+"Fräsch",
+"Rã"
 ],
-"Spielfeld: Ein Eiswürfel springt über Stacheln und Blöcke.": [
-"Terrain de jeu : un glaçon saute par-dessus des pics et des blocs.",
-"Game area: an ice cube jumps over spikes and blocks.",
-"Spillfeld: En Äiswierfel spréngt iwwer Stachelen a Blöck.",
-"Área de jogo: um cubo de gelo salta por cima de picos e blocos."
+"Qualle": [
+"Méduse",
+"Jellyfish",
+"Quall",
+"Alforreca"
 ],
-"Am Computer: Leertaste, Pfeil nach oben oder Maustaste. P oder Esc für Pause.": [
-"Sur ordinateur : barre d'espace, flèche vers le haut ou clic. P ou Échap pour la pause.",
-"On a computer: space bar, up arrow or mouse button. P or Esc to pause.",
-"Um Computer: Espacetast, Pfeil no uewen oder Maustast. P oder Esc fir Paus.",
-"No computador: barra de espaço, seta para cima ou botão do rato. P ou Esc para pausa."
+"Kugelfisch": [
+"Poisson-globe",
+"Pufferfish",
+"Kugelfësch",
+"Baiacu"
 ],
-"{p} % geschafft, Versuch {n}": [
-"{p} % réussi, essai {n}",
-"{p} % done, attempt {n}",
-"{p} % geschafft, Versuch {n}",
-"{p} % feito, tentativa {n}"
+"Krake": [
+"Pieuvre",
+"Octopus",
+"Krak",
+"Polvo"
 ],
-"{p} % geschafft": [
-"{p} % réussi",
-"{p} % done",
-"{p} % geschafft",
-"{p} % feito"
+"Hai": [
+"Requin",
+"Shark",
+"Hai",
+"Tubarão"
 ],
-"im Spiel Aqua Dash": [
-"dans le jeu Aqua Dash",
-"in the game Aqua Dash",
-"am Spill Aqua Dash",
-"no jogo Aqua Dash"
+"Mega-Wal": [
+"Méga-baleine",
+"Mega whale",
+"Mega-Wal",
+"Mega-baleia"
 ],
-"Level geschafft!": [
-"Niveau réussi !",
-"Level complete!",
-"Level geschafft!",
-"Nível concluído!"
+"Unaufhaltbar!": [
+"Inarrêtable !",
+"Unstoppable!",
+"Net ze stoppen!",
+"Imparável!"
 ],
-"Zum ersten Mal bis zum Ziel. Stark!": [
-"Arrivé au bout pour la première fois. Bravo !",
-"Made it to the finish for the first time. Awesome!",
-"Fir déi éischte Kéier bis an d'Zil. Staark!",
-"Chegaste ao fim pela primeira vez. Fantástico!"
+"Doppel-Blubb!": [
+"Double blob !",
+"Double blub!",
+"Duebel-Blubb!",
+"Blub duplo!"
 ],
-"Wieder bis zum Ziel.": [
-"De nouveau jusqu'au bout.",
-"To the finish again.",
-"Erëm bis an d'Zil.",
-"Outra vez até ao fim."
+"Dreifach!": [
+"Triple !",
+"Triple!",
+"Dräifach!",
+"Triplo!"
 ],
-"Versuch {n}": [
-"Essai {n}",
-"Attempt {n}",
-"Versuch {n}",
-"Tentativa {n}"
+"Das crazy!": [
+"C'est crazy !",
+"That's crazy!",
+"Dat ass crazy!",
+"Que crazy!"
 ],
-"{n} Sprünge": [
-"{n} sauts",
-"{n} jumps",
-"{n} Spréng",
-"{n} saltos"
+"Aura +1000": [
+"Aura +1000",
+"Aura +1000",
+"Aura +1000",
+"Aura +1000"
 ],
-"Heute gab es für dieses Level schon Punkte.": [
-"Tu as déjà reçu des points pour ce niveau aujourd'hui.",
-"You already got points for this level today.",
-"Haut gouf et fir dëse Level scho Punkten.",
-"Hoje já recebeste pontos por este nível."
+"Peak!": [
+"Peak !",
+"Peak!",
+"Peak!",
+"Peak!"
 ],
-"Nächstes Level": [
-"Niveau suivant",
-"Next level",
-"Nächste Level",
-"Nível seguinte"
+"Sammlung: {n} von 11": [
+"Collection : {n} sur 11",
+"Collection: {n} of 11",
+"Sammlung: {n} vun 11",
+"Coleção: {n} de 11"
 ],
-"Neuer Bestwert: {p} %": [
-"Nouveau record : {p} %",
-"New best: {p} %",
-"Neie Bestwäert: {p} %",
-"Novo recorde: {p} %"
+"Noch nicht entdeckt": [
+"Pas encore découvert",
+"Not discovered yet",
+"Nach net entdeckt",
+"Ainda não descoberto"
 ],
-"Würfel-Meister": [
-"Maître du cube",
-"Cube master",
-"Wierfel-Meeschter",
-"Mestre do cubo"
+"Neues Spiel": [
+"Nouvelle partie",
+"New game",
+"Neit Spill",
+"Novo jogo"
 ],
-"Alle drei Level in Aqua Dash geschafft": [
-"Les trois niveaux d'Aqua Dash réussis",
-"Finished all three levels in Aqua Dash",
-"All dräi Level an Aqua Dash geschafft",
-"Os três níveis do Aqua Dash concluídos"
+"Rekord": [
+"Record",
+"Best",
+"Rekord",
+"Recorde"
 ],
-"Tropfen-Tal": [
-"Vallée des gouttes",
-"Droplet Valley",
-"Drëpsendall",
-"Vale das Gotas"
+"Als Nächstes": [
+"Ensuite",
+"Next up",
+"Als Nächst",
+"A seguir"
 ],
-"Eiszeit": [
-"Âge de glace",
-"Ice Age",
-"Äiszäit",
-"Era do Gelo"
+"Spielfeld: Ein Glas, in das Wasser-Wesen fallen.": [
+"Terrain de jeu : un verre dans lequel tombent des créatures aquatiques.",
+"Game area: a glass that water creatures fall into.",
+"Spillfeld: E Glas, an dat Waasser-Wiesen falen.",
+"Área de jogo: um copo onde caem criaturas aquáticas."
 ],
-"Sturmflut": [
-"Raz-de-marée",
-"Storm Surge",
-"Stuermflut",
-"Maré de Tempestade"
+"Zielen und loslassen: Das Wesen fällt ins Glas. Zwei gleiche verschmelzen zum nächstgrößeren. Ragt etwas zu lange über den Rand, ist das Glas voll.": [
+"Vise et relâche : la créature tombe dans le verre. Deux identiques fusionnent en la suivante, plus grande. Si quelque chose dépasse trop longtemps du bord, le verre est plein.",
+"Aim and let go: the creature drops into the glass. Two of a kind merge into the next bigger one. If something sticks out over the rim for too long, the glass is full.",
+"Ziel a looss lass: D'Wiesen fällt an d'Glas. Zwee gläicher verschmëlzen zum nächstgréissten. Steet eppes ze laang iwwer de Rand, ass d'Glas voll.",
+"Aponta e larga: a criatura cai no copo. Duas iguais fundem-se na seguinte maior. Se algo ficar demasiado tempo acima da borda, o copo fica cheio."
 ],
-"Leicht": [
-"Facile",
-"Easy",
-"Liicht",
-"Fácil"
+"Am Computer: Maus oder Pfeiltasten zum Zielen, Klick, Leertaste oder Pfeil nach unten zum Fallenlassen.": [
+"Sur ordinateur : souris ou flèches pour viser, clic, barre d'espace ou flèche vers le bas pour lâcher.",
+"On a computer: mouse or arrow keys to aim, click, space bar or down arrow to drop.",
+"Um Computer: Maus oder Pfeiltaste fir ze zielen, Klick, Espacetast oder Pfeil no ënnen fir falen ze loossen.",
+"No computador: rato ou setas para apontar, clique, barra de espaço ou seta para baixo para largar."
 ],
-"Mittel": [
-"Moyen",
-"Medium",
-"Mëttel",
-"Médio"
+"Je 50 Spielpunkte gibt es 1 Punkt fürs Profil, bis zu 60 pro Tag.": [
+"Chaque tranche de 50 points de jeu rapporte 1 point pour ton profil, jusqu'à 60 par jour.",
+"Every 50 game points earn 1 profile point, up to 60 a day.",
+"All 50 Spillpunkte gëtt et 1 Punkt fir de Profil, bis zu 60 den Dag.",
+"Cada 50 pontos de jogo dão 1 ponto para o perfil, até 60 por dia."
 ],
-"Schwer": [
-"Difficile",
-"Hard",
-"Schwéier",
-"Difícil"
+"Dein letztes Spiel ist noch da.": [
+"Ta dernière partie est toujours là.",
+"Your last game is still here.",
+"Däi leschte Spill ass nach do.",
+"O teu último jogo ainda está aqui."
 ],
-"1 Versuch": [
-"1 essai",
-"1 attempt",
-"1 Versuch",
-"1 tentativa"
+"Weiterspielen?": [
+"Continuer ?",
+"Keep playing?",
+"Weiderspillen?",
+"Continuar a jogar?"
+],
+"Weiterspielen": [
+"Continuer",
+"Keep playing",
+"Weiderspillen",
+"Continuar"
+],
+"Neues Spiel starten?": [
+"Commencer une nouvelle partie ?",
+"Start a new game?",
+"Neit Spill ufänken?",
+"Começar um novo jogo?"
+],
+"Dein aktuelles Spiel mit {n} Punkten ist dann weg.": [
+"Ta partie en cours avec {n} points sera perdue.",
+"Your current game with {n} points will be lost.",
+"Däi aktuellt Spill mat {n} Punkten ass dann fort.",
+"O teu jogo atual com {n} pontos será perdido."
+],
+"Neu starten": [
+"Recommencer",
+"Restart",
+"Nei ufänken",
+"Recomeçar"
+],
+"Glas rütteln, noch {n} Mal": [
+"Secouer le verre, encore {n} fois",
+"Shake the glass, {n} left",
+"Glas rëselen, nach {n} Mol",
+"Abanar o copo, mais {n} vezes"
+],
+"Doppel-Wal! +100": [
+"Double baleine ! +100",
+"Double whale! +100",
+"Duebel-Wal! +100",
+"Baleia dupla! +100"
+],
+"+1 Rütteln": [
+"+1 secousse",
+"+1 shake",
+"+1 Rëselen",
+"+1 abanão"
+],
+"Mega-Wal! Legende.": [
+"Méga-baleine ! Légende.",
+"Mega whale! Legend.",
+"Mega-Wal! Legend.",
+"Mega-baleia! Lenda."
+],
+"Neu entdeckt: {name}": [
+"Nouveau : {name}",
+"New: {name}",
+"Nei entdeckt: {name}",
+"Nova descoberta: {name}"
+],
+"im Spiel Aqua Merge": [
+"dans le jeu Aqua Merge",
+"in the game Aqua Merge",
+"am Spill Aqua Merge",
+"no jogo Aqua Merge"
+],
+"Glas voll! {n} Punkte.": [
+"Verre plein ! {n} points.",
+"Glass full! {n} points.",
+"Glas voll! {n} Punkten.",
+"Copo cheio! {n} pontos."
+],
+"Crashout! Aber nochmal geht immer.": [
+"Crashout ! Mais on peut toujours rejouer.",
+"Crashout! But you can always go again.",
+"Crashout! Mee nach eng Kéier geet ëmmer.",
+"Crashout! Mas dá sempre para jogar outra vez."
+],
+"Solide. Da geht noch mehr.": [
+"Solide. Tu peux faire mieux.",
+"Solid. There's more in you.",
+"Solid. Do geet nach méi.",
+"Sólido. Dá para mais."
+],
+"Das crazy! Richtig stark.": [
+"C'est crazy ! Vraiment fort.",
+"That's crazy! Really strong.",
+"Dat ass crazy! Richteg staark.",
+"Que crazy! Muito forte."
+],
+"Peak! Krasse Aura.": [
+"Peak ! Quelle aura.",
+"Peak! Massive aura.",
+"Peak! Kras Aura.",
+"Peak! Que aura."
+],
+"Absolute Legende. Mega-Wal-Energie.": [
+"Légende absolue. Énergie de méga-baleine.",
+"Absolute legend. Mega whale energy.",
+"Absolutt Legend. Mega-Wal-Energie.",
+"Lenda absoluta. Energia de mega-baleia."
+],
+"Glas voll!": [
+"Verre plein !",
+"Glass full!",
+"Glas voll!",
+"Copo cheio!"
+],
+"Größtes Wesen: {name}": [
+"Plus grande créature : {name}",
+"Biggest creature: {name}",
+"Gréisste Wiesen: {name}",
+"Maior criatura: {name}"
+],
+"Heute hast du schon alle 60 Punkte aus Aqua Merge bekommen.": [
+"Tu as déjà reçu aujourd'hui les 60 points d'Aqua Merge.",
+"You already got all 60 points from Aqua Merge today.",
+"Haut hues du schonn all 60 Punkte vun Aqua Merge kritt.",
+"Hoje já recebeste os 60 pontos do Aqua Merge."
+],
+"Ab 50 Spielpunkten gibt es Punkte fürs Profil.": [
+"À partir de 50 points de jeu, tu gagnes des points pour ton profil.",
+"From 50 game points on, you earn profile points.",
+"Ab 50 Spillpunkte gëtt et Punkte fir de Profil.",
+"A partir de 50 pontos de jogo ganhas pontos para o perfil."
+],
+"Teilen": [
+"Partager",
+"Share",
+"Deelen",
+"Partilhar"
+],
+"Ich habe {n} Punkte in Aqua Merge geschafft. Schaffst du mehr?": [
+"J'ai fait {n} points dans Aqua Merge. Tu peux faire mieux ?",
+"I scored {n} points in Aqua Merge. Can you beat it?",
+"Ech hunn {n} Punkten an Aqua Merge gemaach. Packs du méi?",
+"Fiz {n} pontos no Aqua Merge. Consegues fazer mais?"
+],
+"Zielen und loslassen": [
+"Vise et relâche",
+"Aim and let go",
+"Zielen a lassloossen",
+"Aponta e larga"
+],
+"Hai-Alarm": [
+"Alerte requin",
+"Shark alert",
+"Hai-Alarm",
+"Alerta tubarão"
+],
+"Einen Hai in Aqua Merge gemacht": [
+"Un requin créé dans Aqua Merge",
+"Made a shark in Aqua Merge",
+"En Hai an Aqua Merge gemaach",
+"Fizeste um tubarão no Aqua Merge"
+],
+"Wal-Legende": [
+"Légende de la baleine",
+"Whale legend",
+"Wal-Legend",
+"Lenda da baleia"
+],
+"Einen Mega-Wal in Aqua Merge gemacht": [
+"Une méga-baleine créée dans Aqua Merge",
+"Made a mega whale in Aqua Merge",
+"E Mega-Wal an Aqua Merge gemaach",
+"Fizeste uma mega-baleia no Aqua Merge"
 ]
 };
