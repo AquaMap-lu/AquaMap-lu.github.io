@@ -3223,18 +3223,6 @@ const TR = {
 "Profil wierklech läschen? Punkten, Badgen an d'Lëscht vun denge Meldungen op dësem Apparat gi verluer, an du gëss ofgemellt. Däi Kont läschs de an den Astellungen. Deng Meldungen op OpenStreetMap bleiwen.",
 "Apagar mesmo o perfil? Os pontos, as medalhas e a lista das tuas comunicações neste dispositivo perdem-se e terminas a sessão. A conta apaga-se nas definições. As tuas comunicações no OpenStreetMap ficam."
 ],
-"Gluck-Gluck!": [
-"Glou-glou !",
-"Glug-glug!",
-"Gluck-Gluck!",
-"Glu-glu!"
-],
-"Fang Regentropfen mit deiner Flasche und weich den Socken aus. Ganz ohne Rätsel.": [
-"Attrape les gouttes de pluie avec ta gourde et évite les chaussettes. Sans aucune énigme.",
-"Catch raindrops with your bottle and dodge the socks. No riddles at all.",
-"Fang Reendrëpsen mat denger Fläsch a wäich de Strëmp aus. Ganz ouni Rätselen.",
-"Apanha gotas de chuva com a tua garrafa e foge das meias. Sem enigmas."
-],
 "Rekord {n}": [
 "Record {n}",
 "Best {n}",
@@ -3246,12 +3234,6 @@ const TR = {
 "New",
 "Nei",
 "Novo"
-],
-"Bei Gluck-Gluck gibt es bis zu 60 Punkte pro Tag.": [
-"Glou-glou rapporte jusqu'à 60 points par jour.",
-"Glug-glug gives up to 60 points a day.",
-"Bei Gluck-Gluck gëtt et bis zu 60 Punkten den Dag.",
-"No Glu-glu ganhas até 60 pontos por dia."
 ],
 "Keine Verbindung. Prüfe deine Internetverbindung.": [
 "Pas de connexion. Vérifie ta connexion Internet.",
@@ -3583,125 +3565,11 @@ const TR = {
 "Jo, Kont läschen",
 "Sim, apagar conta"
 ],
-"Flaschengeist": [
-"Génie de la gourde",
-"Bottle genie",
-"Fläschegeescht",
-"Génio da garrafa"
-],
-"100 Tropfen-Punkte in einer Runde Gluck-Gluck": [
-"100 points-gouttes en une partie de Glou-glou",
-"100 drop points in one round of Glug-glug",
-"100 Drëpse-Punkten an enger Ronn Gluck-Gluck",
-"100 pontos-gota numa ronda de Glu-glu"
-],
-"Igitt, eine Socke!": [
-"Beurk, une chaussette !",
-"Eww, a sock!",
-"Iwwel, e Strëmp!",
-"Que nojo, uma meia!"
-],
-"Bäh, eine Dose!": [
-"Bah, une canette !",
-"Yuck, a can!",
-"Bäh, eng Dous!",
-"Bah, uma lata!"
-],
-"Bananenschale? Echt jetzt?": [
-"Une peau de banane ? Sérieux ?",
-"A banana peel? Seriously?",
-"Eng Bananeschuel? Am Eescht?",
-"Uma casca de banana? A sério?"
-],
-"Ein alter Stiefel!": [
-"Une vieille botte !",
-"An old boot!",
-"En ale Stiwwel!",
-"Uma bota velha!"
-],
-"Deine Flasche hat eine Socke verschluckt.": [
-"Ta gourde a avalé une chaussette.",
-"Your bottle swallowed a sock.",
-"Deng Fläsch huet e Strëmp verschléckt.",
-"A tua garrafa engoliu uma meia."
-],
-"Zu viel Blech im Wasser.": [
-"Trop de ferraille dans l'eau.",
-"Too much tin in the water.",
-"Ze vill Blech am Waasser.",
-"Demasiada lata na água."
-],
-"Ausgerutscht auf der Bananenschale.": [
-"Glissé sur une peau de banane.",
-"Slipped on a banana peel.",
-"Op der Bananeschuel ausgerutscht.",
-"Escorregaste numa casca de banana."
-],
-"Der Stiefel war zu groß für deine Flasche.": [
-"La botte était trop grande pour ta gourde.",
-"The boot was too big for your bottle.",
-"De Stiwwel war ze grouss fir deng Fläsch.",
-"A bota era grande demais para a tua garrafa."
-],
 "Ton": [
 "Son",
 "Sound",
 "Toun",
 "Som"
-],
-"Spielfeld: Fang die Tropfen mit der Flasche.": [
-"Terrain de jeu : attrape les gouttes avec la gourde.",
-"Game area: catch the drops with the bottle.",
-"Spillfeld: Fang d'Drëpse mat der Fläsch.",
-"Área de jogo: apanha as gotas com a garrafa."
-],
-"Zieh mit dem Finger oder der Maus, um die Flasche zu bewegen. Mit den Pfeiltasten geht es auch.": [
-"Fais glisser ton doigt ou la souris pour déplacer la gourde. Les flèches du clavier marchent aussi.",
-"Drag with your finger or the mouse to move the bottle. The arrow keys work too.",
-"Zéi mam Fanger oder der Maus, fir d'Fläsch ze beweegen. Mat de Feiltasten geet et och.",
-"Arrasta com o dedo ou o rato para mexer a garrafa. As setas do teclado também funcionam."
-],
-"Tropfen: 1 Punkt": [
-"Goutte : 1 point",
-"Drop: 1 point",
-"Drëps: 1 Punkt",
-"Gota: 1 ponto"
-],
-"Goldtropfen: 5 Punkte": [
-"Goutte d'or : 5 points",
-"Golden drop: 5 points",
-"Golddrëps: 5 Punkten",
-"Gota dourada: 5 pontos"
-],
-"Ente: 10 Punkte": [
-"Canard : 10 points",
-"Duck: 10 points",
-"Int: 10 Punkten",
-"Pato: 10 pontos"
-],
-"Eiswürfel: Hirnfrost!": [
-"Glaçon : cerveau gelé !",
-"Ice cube: brain freeze!",
-"Äiswierfel: Gehirfrascht!",
-"Cubo de gelo: cérebro congelado!"
-],
-"Müll: kostet ein Herz": [
-"Déchets : coûtent un cœur",
-"Rubbish: costs a heart",
-"Dreck: kascht en Häerz",
-"Lixo: custa um coração"
-],
-"Fang die Tropfen!": [
-"Attrape les gouttes !",
-"Catch the drops!",
-"Fang d'Drëpsen!",
-"Apanha as gotas!"
-],
-"Deine Flasche hat Durst. Fang Regentropfen, aber lass den Müll fallen. Du hast drei Herzen.": [
-"Ta gourde a soif. Attrape les gouttes de pluie mais laisse tomber les déchets. Tu as trois cœurs.",
-"Your bottle is thirsty. Catch raindrops but let the rubbish fall. You have three hearts.",
-"Deng Fläsch huet Duuscht. Fang Reendrëpsen, mee looss den Dreck falen. Du hues dräi Häerzer.",
-"A tua garrafa tem sede. Apanha as gotas de chuva mas deixa cair o lixo. Tens três corações."
 ],
 "Dein Rekord: {n}": [
 "Ton record : {n}",
@@ -3721,47 +3589,11 @@ const TR = {
 "Paus",
 "Pausa"
 ],
-"Deine Flasche wartet auf dich.": [
-"Ta gourde t'attend.",
-"Your bottle is waiting for you.",
-"Deng Fläsch waart op dech.",
-"A tua garrafa está à tua espera."
-],
-"+{n} Gold!": [
-"+{n} or !",
-"+{n} gold!",
-"+{n} Gold!",
-"+{n} ouro!"
-],
-"Quak! +{n}": [
-"Coin ! +{n}",
-"Quack! +{n}",
-"Quak! +{n}",
-"Quá! +{n}"
-],
 "Combo ×{n}!": [
 "Combo ×{n} !",
 "Combo ×{n}!",
 "Combo ×{n}!",
 "Combo ×{n}!"
-],
-"Gluck gluck! +{n}": [
-"Glou glou ! +{n}",
-"Glug glug! +{n}",
-"Gluck gluck! +{n}",
-"Glu glu! +{n}"
-],
-"Hicks!": [
-"Hic !",
-"Hic!",
-"Hick!",
-"Hic!"
-],
-"Brrr! Hirnfrost!": [
-"Brrr ! Cerveau gelé !",
-"Brrr! Brain freeze!",
-"Brrr! Gehirfrascht!",
-"Brrr! Cérebro congelado!"
 ],
 "Noch {n} Herzen": [
 "Encore {n} cœurs",
@@ -3769,29 +3601,11 @@ const TR = {
 "Nach {n} Häerzer",
 "Restam {n} corações"
 ],
-"im Spiel Gluck-Gluck": [
-"au jeu Glou-glou",
-"in Glug-glug",
-"am Spill Gluck-Gluck",
-"no Glu-glu"
-],
 "Neuer Rekord!": [
 "Nouveau record !",
 "New record!",
 "Neie Rekord!",
 "Novo recorde!"
-],
-"Flasche leer!": [
-"Gourde vide !",
-"Bottle empty!",
-"Fläsch eidel!",
-"Garrafa vazia!"
-],
-"Tropfen-Punkte": [
-"points-gouttes",
-"drop points",
-"Drëpse-Punkten",
-"pontos-gota"
 ],
 "+{n} Punkte für dein Profil": [
 "+{n} points pour ton profil",
@@ -3805,34 +3619,226 @@ const TR = {
 "Fir haut hues de an dësem Spill all d'Punkte gesammelt. Spill einfach fir de Spaass weider!",
 "Já ganhaste hoje todos os pontos deste jogo. Continua a jogar só por diversão!"
 ],
-"Sammle mindestens 8 Tropfen-Punkte, um Punkte fürs Profil zu bekommen.": [
-"Fais au moins 8 points-gouttes pour gagner des points de profil.",
-"Get at least 8 drop points to earn profile points.",
-"Sammel op d'mannst 8 Drëpse-Punkten, fir Punkte fir däi Profil ze kréien.",
-"Faz pelo menos 8 pontos-gota para ganhar pontos de perfil."
-],
 "Nochmal": [
 "Rejouer",
 "Play again",
 "Nach eng Kéier",
 "Outra vez"
 ],
-"Spiel vorbei. {n} Tropfen-Punkte.": [
-"Partie terminée. {n} points-gouttes.",
-"Game over. {n} drop points.",
-"Spill eriwwer. {n} Drëpse-Punkten.",
-"Fim do jogo. {n} pontos-gota."
-],
-"Steuerung verkehrt herum!": [
-"Commandes inversées !",
-"Controls reversed!",
-"Steierung verkéiert!",
-"Controlos ao contrário!"
-],
 "So sieht es gerade aus": [
 "Le classement en ce moment",
 "Here's how it looks right now",
 "Sou gesäit et elo aus",
 "Assim está agora"
+],
+"Wasser marsch!": [
+"À l'eau !",
+"Hose it down!",
+"Waasser marsch!",
+"Água já!"
+],
+"Lösch mit dem Feuerwehrschlauch die Brände in der Stadt und rette die Katzen. Ganz ohne Rätsel.": [
+"Éteins les incendies de la ville avec la lance des pompiers et sauve les chats. Sans énigme.",
+"Put out the fires in town with the fire hose and rescue the cats. No riddles at all.",
+"Läsch mam Pompjeesschlauch d'Bränn an der Stad a rett d'Kazen. Ganz ouni Rätselen.",
+"Apaga os incêndios da cidade com a mangueira dos bombeiros e salva os gatos. Sem enigmas."
+],
+"Bei Wasser marsch! gibt es bis zu 60 Punkte pro Tag.": [
+"À l'eau ! rapporte jusqu'à 60 points par jour.",
+"Hose it down! gives up to 60 points a day.",
+"Bei Waasser marsch! gëtt et bis zu 60 Punkten den Dag.",
+"No Água já! ganhas até 60 pontos por dia."
+],
+"Spielfeld: Häuser brennen, lösch sie mit dem Wasserstrahl.": [
+"Terrain de jeu : des maisons brûlent, éteins-les avec le jet d'eau.",
+"Game area: houses are on fire, put them out with the water jet.",
+"Spillfeld: Haiser brennen, läsch se mam Waasserstral.",
+"Área de jogo: há casas a arder, apaga-as com o jato de água."
+],
+"Halt den Finger oder die Maus auf ein Feuer, dann spritzt der Schlauch dorthin. Am Computer geht es auch mit den Pfeiltasten und der Leertaste.": [
+"Garde le doigt ou la souris sur un feu, la lance arrose à cet endroit. Sur ordinateur, tu peux aussi utiliser les flèches et la barre d'espace.",
+"Hold your finger or the mouse on a fire and the hose sprays there. On a computer you can also use the arrow keys and the space bar.",
+"Hal de Fanger oder d'Maus op e Feier, da sprëtzt de Schlauch dohinner. Um Computer geet et och mat de Pfeiltasten an der Espacetast.",
+"Mantém o dedo ou o rato num fogo e a mangueira esguicha para lá. No computador também podes usar as setas e a barra de espaço."
+],
+"Lösch jedes Feuer: 10 Punkte, schnell gelöscht noch mehr": [
+"Chaque feu éteint : 10 points, encore plus si tu es rapide",
+"Each fire put out: 10 points, more if you're quick",
+"All geläschte Feier: 10 Punkten, méi wann s de séier bass",
+"Cada fogo apagado: 10 pontos, mais se fores rápido"
+],
+"Brennt ein Feuer zu lange, platzt das Fenster: ein Herz weg": [
+"Si un feu brûle trop longtemps, la fenêtre éclate : un cœur en moins",
+"If a fire burns too long, the window bursts: you lose a heart",
+"Brennt e Feier ze laang, platzt d'Fënster: een Häerz manner",
+"Se um fogo arder demasiado tempo, a janela rebenta: perdes um coração"
+],
+"Katze retten: 30 Punkte": [
+"Sauver un chat : 30 points",
+"Rescue a cat: 30 points",
+"Kaz retten: 30 Punkten",
+"Salvar um gato: 30 pontos"
+],
+"Triff die Wolke, dann regnet es": [
+"Touche le nuage et il pleut",
+"Hit the cloud and it rains",
+"Tréff d'Wollek, da reent et",
+"Acerta na nuvem e começa a chover"
+],
+"5 Feuer hintereinander: Turbo-Strahl": [
+"5 feux d'affilée : jet turbo",
+"5 fires in a row: turbo jet",
+"5 Feier hannerteneen: Turbo-Stral",
+"5 fogos seguidos: jato turbo"
+],
+"Feuer in der Stadt!": [
+"Le feu dans la ville !",
+"Fire in town!",
+"Feier an der Stad!",
+"Fogo na cidade!"
+],
+"Die Feuerwehr braucht dich. Lösch die Brände, bevor sie zu groß werden. Lass zwischendurch los, damit sich der Tank wieder füllt.": [
+"Les pompiers ont besoin de toi. Éteins les feux avant qu'ils ne deviennent trop grands. Relâche de temps en temps pour que la citerne se remplisse.",
+"The fire brigade needs you. Put out the fires before they get too big. Let go now and then so the tank can refill.",
+"D'Pompjeeë brauchen dech. Läsch d'Bränn, ier se ze grouss ginn. Looss tëscheduerch lass, fir datt den Tank sech erëm fëllt.",
+"Os bombeiros precisam de ti. Apaga os fogos antes que fiquem grandes demais. Larga de vez em quando para o depósito voltar a encher."
+],
+"Die Feuer warten auf dich.": [
+"Les feux t'attendent.",
+"The fires are waiting for you.",
+"D'Feieren waarden op dech.",
+"Os fogos estão à tua espera."
+],
+"Tank leer! Kurz loslassen.": [
+"Citerne vide ! Relâche un instant.",
+"Tank empty! Let go for a moment.",
+"Tank eidel! Kuerz lassloossen.",
+"Depósito vazio! Larga um instante."
+],
+"Es regnet!": [
+"Il pleut !",
+"It's raining!",
+"Et reent!",
+"Está a chover!"
+],
+"Miau! Katze gerettet!": [
+"Miaou ! Chat sauvé !",
+"Meow! Cat rescued!",
+"Miau! Kaz gerett!",
+"Miau! Gato salvo!"
+],
+"Blitzschnell! +{n}": [
+"Ultra-rapide ! +{n}",
+"Lightning fast! +{n}",
+"Blëtzschnell! +{n}",
+"Rapidíssimo! +{n}"
+],
+"Turbo-Strahl!": [
+"Jet turbo !",
+"Turbo jet!",
+"Turbo-Stral!",
+"Jato turbo!"
+],
+"Die Katze springt aufs Dach!": [
+"Le chat saute sur le toit !",
+"The cat jumps onto the roof!",
+"D'Kaz spréngt op den Daach!",
+"O gato salta para o telhado!"
+],
+"Fenster geplatzt!": [
+"La fenêtre a éclaté !",
+"Window burst!",
+"Fënster geplatzt!",
+"A janela rebentou!"
+],
+"im Spiel Wasser marsch!": [
+"dans le jeu À l'eau !",
+"in the game Hose it down!",
+"am Spill Waasser marsch!",
+"no jogo Água já!"
+],
+"Einsatz vorbei!": [
+"Intervention terminée !",
+"Mission over!",
+"Asaz eriwwer!",
+"Missão terminada!"
+],
+"Ein Feuer ist zu groß geworden.": [
+"Un feu est devenu trop grand.",
+"A fire got too big.",
+"E Feier ass ze grouss ginn.",
+"Um fogo ficou grande demais."
+],
+"Punkte im Einsatz": [
+"points pendant l'intervention",
+"points in this mission",
+"Punkten am Asaz",
+"pontos na missão"
+],
+"{n} Feuer gelöscht": [
+"{n} feux éteints",
+"{n} fires put out",
+"{n} Feieren geläscht",
+"{n} fogos apagados"
+],
+"{n} Katzen gerettet": [
+"{n} chats sauvés",
+"{n} cats rescued",
+"{n} Kaze gerett",
+"{n} gatos salvos"
+],
+"Lösch mindestens ein Feuer, um Punkte fürs Profil zu bekommen.": [
+"Éteins au moins un feu pour gagner des points pour ton profil.",
+"Put out at least one fire to earn points for your profile.",
+"Läsch op d'mannst ee Feier, fir Punkte fir däi Profil ze kréien.",
+"Apaga pelo menos um fogo para ganhares pontos para o perfil."
+],
+"Einsatz vorbei. {n} Punkte.": [
+"Intervention terminée. {n} points.",
+"Mission over. {n} points.",
+"Asaz eriwwer. {n} Punkten.",
+"Missão terminada. {n} pontos."
+],
+"Hilfe!": [
+"À l'aide !",
+"Help!",
+"Hëllef!",
+"Socorro!"
+],
+"TURBO": [
+"TURBO",
+"TURBO",
+"TURBO",
+"TURBO"
+],
+"Tank": [
+"Citerne",
+"Tank",
+"Tank",
+"Depósito"
+],
+"Feuerwehr-Held": [
+"Héros des pompiers",
+"Fire hero",
+"Pompjeeën-Held",
+"Herói bombeiro"
+],
+"500 Punkte in einer Runde Wasser marsch!": [
+"500 points en une partie de À l'eau !",
+"500 points in one round of Hose it down!",
+"500 Punkten an enger Ronn Waasser marsch!",
+"500 pontos numa ronda de Água já!"
+],
+"1 Feuer gelöscht": [
+"1 feu éteint",
+"1 fire put out",
+"1 Feier geläscht",
+"1 fogo apagado"
+],
+"1 Katze gerettet": [
+"1 chat sauvé",
+"1 cat rescued",
+"1 Kaz gerett",
+"1 gato salvo"
 ]
 };

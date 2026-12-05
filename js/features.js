@@ -44,7 +44,7 @@ const PROFILE_KEY = "aqua-profile-v1";
 const AVATARS = ["💧", "🐟", "🐳", "🦆", "🐸", "🌊", "🐬", "🦦"];
 const LEVELS = [[0, "Tropfen"], [50, "Pfütze"], [150, "Bach"], [300, "Fluss"], [600, "See"], [1000, "Ozean"]];
 function blankProfile() {
-  return { name: "", avatar: "💧", created: null, points: 0, riddles: {}, quiz: {}, quizBest: 0, anagrams: {}, visits: {}, scans: 0, reports: [], badges: {}, lbOptIn: null, stepAwards: {}, waterAwards: {}, photo: null, photoVer: 0, consent: null, consentAt: null, lbId: null, arcade: { day: "", pts: 0, best: 0 } };
+  return { name: "", avatar: "💧", created: null, points: 0, riddles: {}, quiz: {}, quizBest: 0, anagrams: {}, visits: {}, scans: 0, reports: [], badges: {}, lbOptIn: null, stepAwards: {}, waterAwards: {}, photo: null, photoVer: 0, consent: null, consentAt: null, lbId: null, arcade: { day: "", pts: 0, best: 0 }, fire: { day: "", pts: 0, best: 0 } };
 }
 let profile = Object.assign(blankProfile(), store.get(PROFILE_KEY, {}));
 
@@ -59,7 +59,7 @@ const BADGES = [
   { id: "steps-10k", name: "Zehntausender", desc: "10.000 Schritte an einem Tag gezählt", test: () => Object.values(health.days).some((d) => d.steps >= 10000) },
   { id: "water-7", name: "Gut versorgt", desc: "7 Tage dein Trinkziel erreicht", test: (p) => Object.keys(p.waterAwards).length >= 7 },
   { id: "points-300", name: "Wasserprofi", desc: "300 Punkte gesammelt", test: (p) => p.points >= 300 },
-  { id: "drops-100", name: "Flaschengeist", desc: "100 Tropfen-Punkte in einer Runde Gluck-Gluck", test: (p) => !!(p.arcade && p.arcade.best >= 100) }
+  { id: "fire-500", name: "Feuerwehr-Held", desc: "500 Punkte in einer Runde Wasser marsch!", test: (p) => !!(p.fire && p.fire.best >= 500) }
 ];
 
 function saveProfile() { store.set(PROFILE_KEY, profile); renderNavAvatar(); lbQueueSync(); }
@@ -386,20 +386,20 @@ function renderGames() {
     <ul class="modes">
       <li><button type="button" class="mode" data-mode="riddle">${dropSVG("brunnen", 30)}<span class="m-main"><span class="m-title">${esc(t("Wasser-Rätsel"))}</span><span class="m-desc">${esc(t("Errate, was gemeint ist. Tipps helfen dir weiter."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nR, b: RIDDLES.length }))}</span></button></li>
       <li><button type="button" class="mode" data-mode="quiz">${dropSVG("hahn", 30)}<span class="m-main"><span class="m-title">${esc(t("Wasser-Quiz"))}</span><span class="m-desc">${esc(t("10 Fragen zu Wasser und zu Luxemburgs Flüssen."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nQ, b: QUIZ.length }))}</span></button></li>
-      <li><button type="button" class="mode mode-fun" data-mode="drops"><span class="m-ic-fun" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="9" y="2" width="12" height="5" rx="2" fill="#00A3E0"/><path d="M8 8h14l3 5v12a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V13z" fill="#fff" stroke="#13304D" stroke-width="2"/><path d="M6 19h18v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="#00A3E0"/><circle cx="12" cy="15" r="1.6" fill="#13304D"/><circle cx="18" cy="15" r="1.6" fill="#13304D"/></svg></span><span class="m-main"><span class="m-title">${esc(t("Gluck-Gluck!"))}</span><span class="m-desc">${esc(t("Fang Regentropfen mit deiner Flasche und weich den Socken aus. Ganz ohne Rätsel."))}</span></span><span class="m-prog">${profile.arcade && profile.arcade.best ? esc(t("Rekord {n}", { n: num(profile.arcade.best) })) : esc(t("Neu"))}</span></button></li>
+      <li><button type="button" class="mode mode-fun" data-mode="fire"><span class="m-ic-fun" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 3c1 4 6 6.5 6 12.5A6.5 6.5 0 0 1 8.5 16c0-2.6 1.4-4.2 2.8-5.6.3 2 1.2 3.1 2.3 3.4C13 10 13.6 6.3 15 3z" fill="#FF6B1A" stroke="#13304D" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 12.5c.8 1.8 2.6 2.9 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4.8-2.3 1.6-3.1.1.8.4 1.2.9 1.4-.2-1.3.1-2.4.1-3.3z" fill="#FFD84A"/><path d="M24 20c-1.4 2-3 3.4-3 5a3 3 0 0 0 6 0c0-1.6-1.6-3-3-5z" fill="#00A3E0" stroke="#13304D" stroke-width="1.6"/></svg></span><span class="m-main"><span class="m-title">${esc(t("Wasser marsch!"))}</span><span class="m-desc">${esc(t("Lösch mit dem Feuerwehrschlauch die Brände in der Stadt und rette die Katzen. Ganz ohne Rätsel."))}</span></span><span class="m-prog">${profile.fire && profile.fire.best ? esc(t("Rekord {n}", { n: num(profile.fire.best) })) : esc(t("Neu"))}</span></button></li>
       <li><button type="button" class="mode" data-mode="anagram">${dropSVG("refill", 30)}<span class="m-main"><span class="m-title">${esc(t("Buchstabensalat"))}</span><span class="m-desc">${esc(t("Bring die Buchstaben in die richtige Reihenfolge."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nA, b: ANAGRAMS.length }))}</span></button></li>
     </ul>
-    <p class="fine">${esc(t("Punkte gibt es für jedes Rätsel beim ersten Lösen. Ein Tipp kostet ein paar Punkte."))} ${esc(t("Bei Gluck-Gluck gibt es bis zu 60 Punkte pro Tag."))}</p>`;
+    <p class="fine">${esc(t("Punkte gibt es für jedes Rätsel beim ersten Lösen. Ein Tipp kostet ein paar Punkte."))} ${esc(t("Bei Wasser marsch! gibt es bis zu 60 Punkte pro Tag."))}</p>`;
   document.querySelectorAll(".mode").forEach((b) => b.onclick = () => {
     const m = b.dataset.mode;
-    if (m === "riddle") startRiddle(); else if (m === "quiz") startQuiz(); else if (m === "drops") { game = { mode: "drops" }; renderGame(); } else startAnagram();
+    if (m === "riddle") startRiddle(); else if (m === "quiz") startQuiz(); else if (m === "fire") { game = { mode: "fire" }; renderGame(); } else startAnagram();
   });
 }
 function renderGame() {
-  if (game.mode === "riddle") renderRiddle(); else if (game.mode === "quiz") renderQuiz(); else if (game.mode === "drops") renderDrops(); else renderAnagram();
+  if (game.mode === "riddle") renderRiddle(); else if (game.mode === "quiz") renderQuiz(); else if (game.mode === "fire") renderFire(); else renderAnagram();
   $("#page-games").scrollTop = 0;
 }
-$("#games-body").addEventListener("click", (e) => { if (e.target.closest("#gback")) { if (typeof stopDrops === "function") stopDrops(); game = null; renderGames(); } });
+$("#games-body").addEventListener("click", (e) => { if (e.target.closest("#gback")) { if (typeof stopFire === "function") stopFire(); game = null; renderGames(); } });
 const gameBack = () => backBtnHTML(t("Alle Spiele"), "gback");
 const firstOpen = (list, done, key) => { const i = list.findIndex((x) => !done[key(x)]); return i < 0 ? 0 : i; };
 
