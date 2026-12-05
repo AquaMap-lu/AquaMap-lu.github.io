@@ -1,7 +1,7 @@
 Aqua Map – Gratis Trinkwasser in Luxemburg
 ===========================================
 
-Adresse: https://yanisfabeck-cpu.github.io/aqua-app/
+Adresse: https://aquamap-lu.github.io/
 
 Funktionen
   Karte      Alle kostenlosen Wasserstellen aus OpenStreetMap, mit Ortsnamen,
@@ -25,7 +25,7 @@ VOR DER VERÖFFENTLICHUNG ERLEDIGEN
      unterschreiben und an privacy@supabase.com schicken.
   3. Konten einrichten (Supabase-Dashboard > Authentication):
      a) URL Configuration: „Site URL“ und unter „Redirect URLs“ die Adresse
-        der App eintragen (z. B. https://yanisfabeck-cpu.github.io/aqua-app/).
+        der App eintragen (z. B. https://aquamap-lu.github.io/).
         Sonst führen die Links in den E-Mails ins Leere.
      b) Emails > SMTP Settings: eigenen E-Mail-Dienst eintragen (z. B. Brevo,
         kostenlos bis 300 E-Mails am Tag). Ohne das verschickt Supabase
