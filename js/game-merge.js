@@ -22,6 +22,12 @@ const MG_KINDS = [
   { r: 2.62, c: "#3D7FEA", d: "#1D4DAE" }  // Mega-Wal
 ];
 const MG_PTS = [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66];
+// Muscheln für Aqua Slots: einmal pro Runde für jede erreichte Punktzahl
+const MG_SHELLS = [[250, 10], [500, 20], [1000, 40], [2000, 60], [3000, 100]];
+function mgGiveShells(n) {
+  if (typeof slStats !== "function") return;
+  const st = slStats(); st.coins += n; slSaveStats(st);
+}
 const MG_SPAWN = [30, 26, 20, 14, 10]; // Wahrscheinlichkeit in % für die fünf kleinsten Wesen
 const mgName = (l) => [t("Tropfen"), t("Blase"), t("Eiswürfel"), t("Kaulquappe"), t("Goldfisch"), t("Frosch"), t("Qualle"), t("Kugelfisch"), t("Krake"), t("Hai"), t("Mega-Wal")][l];
 const mgCombo = (n) => n >= 7 ? t("Unaufhaltbar!") : [null, null, t("Doppel-Blubb!"), t("Dreifach!"), t("Das crazy!"), t("Aura +1000"), t("Peak!")][n];
@@ -99,7 +105,7 @@ function mgMergePairs(S, merges) {
   for (const b of S.bodies) b.m = false;
   return out;
 }
-function mgNewState() { return { bodies: [], score: 0, cur: mgRoll(), next: mgRoll(), aim: MG.W / 2, cd: 0, danger: 0, over: false, shakes: 3, maxL: 0, combo: 0, comboT: 0, drops: 0 }; }
+function mgNewState() { return { bodies: [], score: 0, cur: mgRoll(), next: mgRoll(), aim: MG.W / 2, cd: 0, danger: 0, over: false, shakes: 3, shIdx: 0, shGot: 0, maxL: 0, combo: 0, comboT: 0, drops: 0 }; }
 
 /* ---------- Töne und Musik ---------- */
 const sfx = {
@@ -144,6 +150,7 @@ const sfx = {
     [0, 4, 7, 12, 16].forEach((s, i) => this.tone("triangle", 392 * Math.pow(2, s / 12), 392 * Math.pow(2, s / 12), 0.3, 0.09, now + i * 0.07));
     this.hiss(0.7, 500, 0.25, 0.5, now, "lowpass");
   },
+  shells() { if (!this.ctx) return; const now = this.ctx.currentTime; [0, 4, 7, 12].forEach((s, i) => this.tone("triangle", 1046 * Math.pow(2, s / 12), 1046 * Math.pow(2, s / 12), 0.12, 0.07, now + 0.15 + i * 0.06)); },
   discover() { if (!this.ctx) return; const now = this.ctx.currentTime; this.tone("square", 660, 660, 0.1, 0.05, now); this.tone("square", 990, 990, 0.22, 0.05, now + 0.1); },
   tick() { this.tone("square", 990, 990, 0.05, 0.05); },
   rumble() { this.hiss(0.55, 180, 0.35, 0.7, null, "lowpass"); this.tone("sine", 70, 45, 0.45, 0.15); },
@@ -161,7 +168,7 @@ function mgStats() {
 function saveMergeStats(s) { profile.merge = s; saveProfile(); }
 function mgSave() {
   const S = mrg && mrg.S; if (!S || S.over) return;
-  store.set(MERGE_SAVE, { v: 1, score: S.score, cur: S.cur, next: S.next, shakes: S.shakes, maxL: S.maxL, drops: S.drops,
+  store.set(MERGE_SAVE, { v: 1, score: S.score, cur: S.cur, next: S.next, shakes: S.shakes, maxL: S.maxL, drops: S.drops, sh: S.shIdx, sg: S.shGot,
     b: S.bodies.map((b) => [Math.round(b.x * 1000) / 1000, Math.round(b.y * 1000) / 1000, b.l, Math.round(b.a * 100) / 100]) });
 }
 function mgLoad() {
@@ -172,6 +179,8 @@ function mgLoad() {
   S.score = ok(d.score, 0, 1e7) ? Math.floor(d.score) : 0;
   S.cur = ok(d.cur, 0, 4) ? d.cur | 0 : mgRoll(); S.next = ok(d.next, 0, 4) ? d.next | 0 : mgRoll();
   S.shakes = ok(d.shakes, 0, 5) ? d.shakes | 0 : 3; S.maxL = ok(d.maxL, 0, 10) ? d.maxL | 0 : 0; S.drops = ok(d.drops, 0, 1e6) ? d.drops | 0 : 0;
+  // ältere Spielstände: schon erreichte Stufen nicht nachträglich auszahlen
+  S.shIdx = ok(d.sh, 0, MG_SHELLS.length) ? d.sh | 0 : MG_SHELLS.filter(([p]) => S.score >= p).length; S.shGot = ok(d.sg, 0, 1e6) ? d.sg | 0 : 0;
   for (const x of d.b.slice(0, 120)) {
     if (!Array.isArray(x) || !ok(x[0], -5, 15) || !ok(x[1], -5, 15) || !ok(x[2], 0, 10)) continue;
     const b = mgBody(x[2] | 0, x[0], x[1]); b.age = 5; if (ok(x[3], -1e4, 1e4)) b.a = x[3]; S.bodies.push(b);
@@ -226,7 +235,8 @@ function renderMerge() {
     </div>
     <div class="mg-chain" id="mchain">${mgChainHTML()}</div>
     <p class="fine">${esc(t("Zielen und loslassen: Das Wesen fällt ins Glas. Zwei gleiche verschmelzen zum nächstgrößeren. Ragt etwas zu lange über den Rand, ist das Glas voll."))}</p>
-    <p class="fine">${esc(t("Am Computer: Maus oder Pfeiltasten zum Zielen, Klick, Leertaste oder Pfeil nach unten zum Fallenlassen."))} ${esc(t("Je 50 Spielpunkte gibt es 1 Punkt fürs Profil, bis zu 60 pro Tag."))}</p>`;
+    <p class="fine">${esc(t("Am Computer: Maus oder Pfeiltasten zum Zielen, Klick, Leertaste oder Pfeil nach unten zum Fallenlassen."))} ${esc(t("Je 50 Spielpunkte gibt es 1 Punkt fürs Profil, bis zu 60 pro Tag."))}</p>
+    <p class="fine">${esc(t("Muscheln für Aqua Slots gibt es in jeder Runde ab 250 Punkten: {list}.", { list: MG_SHELLS.map(([p, n]) => t("{p} Punkte +{n}", { p: num(p), n })).join(", ") }))}</p>`;
   const cv = $("#mcanvas"), wrap = $("#mwrap");
   const saved = mgLoad();
   mrg = { cv, ctx: cv.getContext("2d"), S: saved || mgNewState(), u: 30, Wc: 0, Hc: 0, ox: 0, oy: 0, running: false, raf: 0, last: 0, acc: 0, time: 0,
@@ -357,6 +367,11 @@ function mgOnMerges(list) {
     S.combo = S.comboT > 0 ? S.combo + 1 : 1; S.comboT = 1.0;
     const pts = e.pts + (S.combo >= 2 ? (S.combo - 1) * 2 : 0);
     S.score += pts;
+    while (S.shIdx < MG_SHELLS.length && S.score >= MG_SHELLS[S.shIdx][0]) {
+      const n = MG_SHELLS[S.shIdx][1]; S.shIdx++; S.shGot += n; mgGiveShells(n);
+      mgSay(t("+{n} Muscheln", { n }), MG.W / 2, 7, 0.7, "#FFB5C8", "shell"); sfx.shells();
+      const live = $("#mlive"); if (live) live.textContent = t("+{n} Muscheln für Aqua Slots", { n });
+    }
     const K = MG_KINDS[e.l], R = K.r;
     for (let i = 0; i < 10 + e.l * 2; i++) { const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 5; m.fx.push({ type: "drop", x: e.x + Math.cos(a) * R * 0.6, y: e.y + Math.sin(a) * R * 0.6, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, r: 0.07 + Math.random() * 0.09, col: Math.random() < 0.5 ? K.c : "#BDEBFF", life: 0.6, max: 0.6 }); }
     m.fx.push({ type: "ring", x: e.x, y: e.y, r: R, life: 0.4, max: 0.4, col: "#FFFFFF" });
@@ -394,7 +409,7 @@ function mgGameOver() {
   if (st.day !== today()) { st.day = today(); st.pts = 0; }
   const pts = Math.max(0, Math.min(MERGE_DAILY_MAX - st.pts, Math.floor(S.score / 50))); st.pts += pts;
   saveMergeStats(st);
-  m.result = { score: S.score, rec, pts, maxL: S.maxL, capped: pts === 0 && S.score >= 50 };
+  m.result = { score: S.score, rec, pts, maxL: S.maxL, capped: pts === 0 && S.score >= 50, shells: S.shGot };
   if (pts > 0) award(pts, t("im Spiel Aqua Merge"));
   else { const got = checkBadges(); if (got.length) { saveProfile(); toast(t("Abzeichen erhalten: {names}", { names: got.map((b) => t(b.name)).join(", ") })); } }
   mgHud();
@@ -414,6 +429,7 @@ function mgShowResult() {
     <p class="mg-quip">${esc(mgQuip(R.score))}</p>
     <p class="dover-score"><strong>${num(R.score)}</strong>${esc(t("Punkte"))}</p>
     <p class="fire-stats">${R.rec ? esc(t("Neuer Rekord!")) + " · " : ""}${esc(t("Größtes Wesen: {name}", { name: mgName(R.maxL) }))}</p>
+    ${R.shells ? `<p class="mg-shells">${esc(t("+{n} Muscheln für Aqua Slots", { n: R.shells }))}</p>` : ""}
     <p class="fine">${esc(R.pts > 0 ? t("+{n} Punkte für dein Profil", { n: R.pts }) : R.capped ? t("Heute hast du schon alle 60 Punkte aus Aqua Merge bekommen.") : t("Ab 50 Spielpunkten gibt es Punkte fürs Profil."))}</p>
     <div class="row2"><button type="button" class="act" id="mshare">${esc(t("Teilen"))}</button><button type="button" class="act primary" id="magain">${esc(t("Nochmal"))}</button></div></div>`;
   $("#magain").onclick = () => { sfx.init(); mgRestart(); };
@@ -518,6 +534,13 @@ function mgDraw() {
   c.save(); c.setLineDash([0.35 * u, 0.25 * u]); c.lineWidth = Math.max(2, 0.07 * u);
   c.strokeStyle = danger ? (Math.sin(m.time * 14) > 0 ? "#FF3B5C" : "#FFB3C0") : "rgba(19,48,77,.35)";
   c.beginPath(); c.moveTo(ox + 0.1 * u, oy); c.lineTo(ox + gw - 0.1 * u, oy); c.stroke(); c.restore();
+  // nächste Muschel-Stufe oben links
+  if (!S.over && S.shIdx < MG_SHELLS.length && typeof slShell === "function") {
+    const [p, n] = MG_SHELLS[S.shIdx], fs = Math.round(0.4 * u);
+    c.save(); c.translate(ox + 0.45 * u, 0.55 * u); slShell(c, 0.28 * u, "#FFB5C8"); c.restore();
+    c.font = `700 ${fs}px ${MFONT}`; c.textAlign = "left"; c.textBaseline = "middle"; c.fillStyle = "rgba(19,48,77,.85)";
+    c.fillText(t("+{n} bei {p}", { n, p: num(p) }), ox + 0.9 * u, 0.58 * u);
+  }
   // Ziel-Linie und Wesen in der Hand
   if (!S.over) {
     const hr = MG_KINDS[S.cur].r, ax = Math.max(hr, Math.min(MG.W - hr, S.aim));

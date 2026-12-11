@@ -98,6 +98,11 @@ function renderSlots() {
     </div>
     <details class="sl-pay"><summary>${esc(t("Gewinntabelle"))}</summary>${slPayHTML()}</details>
     <p class="fine">${esc(t("Nur zum Spaß: Muscheln sind Spielgeld. Du kannst sie nicht kaufen und nicht auszahlen, und sie zählen nicht für Punkte oder die Rangliste."))}</p>
+    <section class="sl-earn"><h4>${esc(t("Mehr Muscheln mit Aqua Merge"))}</h4>
+      <p>${esc(t("Erreichst du in einer Runde Aqua Merge diese Punkte, bekommst du Muscheln dazu:"))}</p>
+      <ul>${MG_SHELLS.map(([p, n]) => `<li><span>${esc(t("{p} Punkte", { p: num(p) }))}</span><strong>+${n}</strong></li>`).join("")}</ul>
+      <button type="button" class="act wide" id="smerge">${esc(t("Aqua Merge spielen"))}</button>
+    </section>
     <p class="fine">${esc(t("Jeden Tag füllen wir auf 100 Muscheln auf. Am Computer: Leertaste zum Drehen, Pfeiltasten für den Einsatz."))}</p>`;
   const cv = $("#scanvas"), wrap = $("#swrap");
   sl = { cv, ctx: cv.getContext("2d"), st, bet: st.bet, p: [slRand(SL_LEN), slRand(SL_LEN), slRand(SL_LEN)], reels: [], spinning: false, raf: 0, last: 0, time: 0,
@@ -140,6 +145,7 @@ function renderSlots() {
   };
   document.addEventListener("keydown", sl.onKey);
   $("#sspin").onclick = () => { sfx.init(); slSpin(); };
+  $("#smerge").onclick = () => { game = { mode: "merge" }; renderGame(); };
   $("#sbetm").onclick = () => slBet(-1);
   $("#sbetp").onclick = () => slBet(1);
   $("#ssound").onclick = (e) => {
@@ -240,7 +246,7 @@ function slDrinkBreak() {
   });
 }
 function slBroke() {
-  slOverlay(`<p class="dover-t">${esc(t("Keine Muscheln mehr"))}</p><p>${esc(t("Morgen füllen wir wieder auf 100 Muscheln auf."))}</p>
+  slOverlay(`<p class="dover-t">${esc(t("Keine Muscheln mehr"))}</p><p>${esc(t("Morgen füllen wir wieder auf 100 Muscheln auf. Oder du holst dir jetzt neue in Aqua Merge, ab 250 Punkten."))}</p>
     <div class="row2"><button type="button" class="act" id="sbclose">${esc(t("Schließen"))}</button><button type="button" class="act primary" id="sbmerge">${esc(t("Aqua Merge spielen"))}</button></div>`, () => {
     $("#sbclose").onclick = () => { $("#sover").hidden = true; };
     $("#sbmerge").onclick = () => { game = { mode: "merge" }; renderGame(); };

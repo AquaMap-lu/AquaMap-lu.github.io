@@ -4243,12 +4243,6 @@ const TR = {
 "Waasser an der Géigend",
 "Água por perto"
 ],
-"Morgen füllen wir wieder auf 100 Muscheln auf.": [
-"Demain, on remet ton solde à 100 coquillages.",
-"Tomorrow we'll top you up to 100 shells again.",
-"Muer fëlle mir nees op 100 Muschelen op.",
-"Amanhã voltamos a repor até 100 conchas."
-],
 "Aqua Merge spielen": [
 "Jouer à Aqua Merge",
 "Play Aqua Merge",
@@ -4272,5 +4266,59 @@ const TR = {
 "Three mega whales in Aqua Slots",
 "Dräi Mega-Waler an Aqua Slots",
 "Três mega-baleias no Aqua Slots"
+],
+"Muscheln für Aqua Slots gibt es in jeder Runde ab 250 Punkten: {list}.": [
+"Dans chaque partie, tu gagnes des coquillages pour Aqua Slots à partir de 250 points : {list}.",
+"Every round from 250 points on earns shells for Aqua Slots: {list}.",
+"Muschele fir Aqua Slots gëtt et an all Ronn ab 250 Punkten: {list}.",
+"Em cada ronda, a partir de 250 pontos, ganhas conchas para o Aqua Slots: {list}."
+],
+"{p} Punkte +{n}": [
+"{p} points +{n}",
+"{p} points +{n}",
+"{p} Punkte +{n}",
+"{p} pontos +{n}"
+],
+"+{n} Muscheln": [
+"+{n} coquillages",
+"+{n} shells",
+"+{n} Muschelen",
+"+{n} conchas"
+],
+"+{n} Muscheln für Aqua Slots": [
+"+{n} coquillages pour Aqua Slots",
+"+{n} shells for Aqua Slots",
+"+{n} Muschele fir Aqua Slots",
+"+{n} conchas para o Aqua Slots"
+],
+"+{n} bei {p}": [
+"+{n} à {p}",
+"+{n} at {p}",
+"+{n} bei {p}",
+"+{n} aos {p}"
+],
+"Mehr Muscheln mit Aqua Merge": [
+"Plus de coquillages avec Aqua Merge",
+"More shells with Aqua Merge",
+"Méi Muschele mat Aqua Merge",
+"Mais conchas com o Aqua Merge"
+],
+"Erreichst du in einer Runde Aqua Merge diese Punkte, bekommst du Muscheln dazu:": [
+"Si tu atteins ces scores dans une partie d'Aqua Merge, tu reçois des coquillages en plus :",
+"Reach these scores in one round of Aqua Merge and you get extra shells:",
+"Packs du an enger Ronn Aqua Merge dës Punkte, kriss du Muschelen derbäi:",
+"Se chegares a estes pontos numa ronda de Aqua Merge, recebes conchas extra:"
+],
+"{p} Punkte": [
+"{p} points",
+"{p} points",
+"{p} Punkte",
+"{p} pontos"
+],
+"Morgen füllen wir wieder auf 100 Muscheln auf. Oder du holst dir jetzt neue in Aqua Merge, ab 250 Punkten.": [
+"Demain, on remet ton solde à 100 coquillages. Ou gagne-en dès maintenant dans Aqua Merge, à partir de 250 points.",
+"Tomorrow we'll top you up to 100 shells again. Or earn new ones now in Aqua Merge, from 250 points.",
+"Muer fëlle mir nees op 100 Muschelen op. Oder du hols der elo nei an Aqua Merge, ab 250 Punkten.",
+"Amanhã voltamos a repor até 100 conchas. Ou ganha novas já no Aqua Merge, a partir de 250 pontos."
 ]
 };

@@ -9,6 +9,8 @@ Funktionen
   Spiel      Wasser-Rätsel, Wasser-Quiz, Buchstabensalat und das
              Merge-Spiel „Aqua Merge“ (gibt Punkte) und der
              Spielautomat „Aqua Slots“ (nur Spielgeld, keine Punkte).
+             Muscheln für Aqua Slots gibt es auch in Aqua Merge ab
+             250 Punkten pro Runde.
   Musik      Eigene Hintergrundmusik mit drei Sendern, Knopf auf jeder
              Seite, Einstellungen im Profil. Standardmäßig aus.
   Heute      Schrittzähler, Trinkziel, Trink-Erinnerungen, Kalender-Export.

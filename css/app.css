@@ -820,3 +820,12 @@ body:not([data-view="map"]) .add-fab{display:none}
 .sp-ic{white-space:nowrap;width:1%;padding-right:10px !important}
 .sp-ic img{width:28px;height:28px;vertical-align:middle}
 .sp-x{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;padding-left:10px !important}
+.mg-shells{font-weight:800;color:#C2185B;margin:4px 0}
+.sl-earn{max-width:560px;margin:10px auto;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--white)}
+.sl-earn h4{margin:0 0 4px;font-size:15.5px}
+.sl-earn p{margin:0 0 8px;color:var(--ink-soft);font-size:14px}
+.sl-earn ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.sl-earn li{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:#FFF0F5;font-size:14px}
+.sl-earn li strong{color:#C2185B;font-variant-numeric:tabular-nums}
+[data-theme="dark"] .sl-earn li{background:#3A1F2E}
+[data-theme="dark"] .mg-shells,[data-theme="dark"] .sl-earn li strong{color:#FF8FB8}

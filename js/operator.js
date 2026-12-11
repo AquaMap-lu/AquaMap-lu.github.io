@@ -12,4 +12,4 @@ const OPERATOR = {
   // Wer die Trinkflasche für das Gewinnspiel stellt (oft der Betreiber selbst)
   prizeBy: "[Vor- und Nachname]"
 };
-const APP_VERSION = "1.4.0";
+const APP_VERSION = "1.4.1";
