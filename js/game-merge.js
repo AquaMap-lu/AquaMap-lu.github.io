@@ -106,7 +106,7 @@ const sfx = {
   ctx: null, noise: null, master: null, lastHit: 0,
   on: () => store.get(SOUND_KEY, true) !== false,
   init() {
-    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { this.ctx = null; } }
+    if (!this.ctx) this.ctx = audioCtx();
     if (!this.ctx) return;
     if (this.ctx.state === "suspended") this.ctx.resume();
     if (!this.noise) {
@@ -153,32 +153,6 @@ const sfx = {
     [[392, 380], [370, 358], [349, 338], [330, 280]].forEach(([a, b], i) => this.tone("triangle", a, b, i === 3 ? 0.95 : 0.32, 0.16, now + i * 0.36));
   }
 };
-// Gemütliche Hintergrundmusik: Akkordfolge C, a, F, G als Arpeggio
-const MG_SONG = { bpm: 96, chords: [[261.6, 329.6, 392, 523.3], [220, 261.6, 329.6, 440], [174.6, 220, 261.6, 349.2], [196, 246.9, 293.7, 392]], bass: [65.4, 55, 43.65, 49] };
-const music = {
-  timer: null, step: 0, next: 0,
-  start() {
-    this.stop();
-    if (!sfx.on() || !sfx.ctx) return;
-    this.step = 0; this.next = sfx.ctx.currentTime + 0.1;
-    this.timer = setInterval(() => this.tick(), 40);
-  },
-  stop() { if (this.timer) clearInterval(this.timer); this.timer = null; },
-  tick() {
-    const c = sfx.ctx; if (!c || !sfx.on()) return this.stop();
-    const spb = 60 / MG_SONG.bpm / 2;
-    while (this.next < c.currentTime + 0.15) { this.play(this.step, this.next); this.next += spb; this.step = (this.step + 1) % 64; }
-  },
-  play(i, at) {
-    const s = i % 8, bar = Math.floor(i / 8) % 4, ch = MG_SONG.chords[bar];
-    if (s === 0 || s === 5) sfx.tone("sine", 120, 45, 0.16, 0.09, at);
-    if (s === 4) sfx.hiss(0.09, 1700, 0.035, 0.8, at);
-    if (s % 2 === 1) sfx.hiss(0.03, 8000, 0.012, 0.6, at, "highpass");
-    const nt = ch[[0, 1, 2, 3, 2, 1, 2, 3][s]]; sfx.tone("triangle", nt, nt, 0.22, 0.03, at);
-    if (s === 0 || s === 3 || s === 6) { const b = MG_SONG.bass[bar]; sfx.tone("sine", b * 2, b * 2, 0.3, 0.07, at); }
-  }
-};
-
 /* ---------- Spielstand ---------- */
 function mgStats() {
   const d = profile.merge && typeof profile.merge === "object" ? profile.merge : {};
@@ -238,7 +212,7 @@ function renderMerge() {
       <span class="dash-btns">
         <button type="button" class="icon-btn mg-shake" id="mshake">${shakeIcon}<span class="mg-n" id="mshaken">3</span></button>
         <button type="button" class="icon-btn" id="mrestart" aria-label="${esc(t("Neues Spiel"))}">${restartIcon}</button>
-        <button type="button" class="icon-btn" id="msound" aria-pressed="${sfx.on()}" aria-label="${esc(t("Ton und Musik"))}">${soundIcon(sfx.on())}</button>
+        <button type="button" class="icon-btn" id="msound" aria-pressed="${sfx.on()}" aria-label="${esc(t("Soundeffekte"))}" title="${esc(t("Soundeffekte"))}">${soundIcon(sfx.on())}</button>
       </span></div>
     <div class="mg-hud">
       <div class="mg-score" id="mscorebox"><span class="mg-lbl">${esc(t("Punkte"))}</span><strong id="mscore">0</strong></div>
@@ -293,7 +267,7 @@ function renderMerge() {
   $("#mrestart").onclick = () => mgAskRestart();
   $("#msound").onclick = (e) => {
     const on = !sfx.on(); store.set(SOUND_KEY, on); e.currentTarget.setAttribute("aria-pressed", String(on)); e.currentTarget.innerHTML = soundIcon(on);
-    if (on) { sfx.init(); if (mrg && mrg.running) music.start(); } else music.stop();
+    if (on) sfx.init();
   };
   if (saved) { mgPause(t("Dein letztes Spiel ist noch da.")); }
   else mgStart();
@@ -302,13 +276,12 @@ function mgStart() {
   const m = mrg; if (!m) return;
   $("#mover").hidden = true;
   m.running = true; m.last = performance.now(); m.acc = 0;
-  if (sfx.ctx) music.start();
   cancelAnimationFrame(m.raf); m.raf = requestAnimationFrame(mgLoop);
 }
 function stopMerge() {
   if (!mrg) return;
   mgSave();
-  cancelAnimationFrame(mrg.raf); mrg.running = false; music.stop();
+  cancelAnimationFrame(mrg.raf); mrg.running = false;
   window.removeEventListener("resize", mrg.fit);
   document.removeEventListener("keydown", mrg.onKey); document.removeEventListener("keyup", mrg.onKey);
   mrg = null;
@@ -316,7 +289,7 @@ function stopMerge() {
 function mgPause(msg) {
   const m = mrg; if (!m) return;
   if (m.S.over) { cancelAnimationFrame(m.raf); m.running = false; if (m.popQ) { m.popQ = null; m.S.bodies = []; mgShowResult(); } return; }
-  m.running = false; m.pressed = false; m.keyDir = 0; cancelAnimationFrame(m.raf); music.stop(); mgSave();
+  m.running = false; m.pressed = false; m.keyDir = 0; cancelAnimationFrame(m.raf); mgSave();
   const o = $("#mover"); if (!o) return; o.hidden = false;
   o.innerHTML = `<div class="dover-card"><p class="dover-t">${esc(msg ? t("Weiterspielen?") : t("Pause"))}</p>${msg ? `<p>${esc(msg)}</p>` : ""}
     <p class="dover-score"><strong>${num(m.S.score)}</strong>${esc(t("Punkte"))}</p>
@@ -329,7 +302,7 @@ function mgPause(msg) {
 function mgAskRestart() {
   const m = mrg; if (!m) return;
   if (m.S.over || !m.S.bodies.length) { mgRestart(); return; }
-  m.running = false; cancelAnimationFrame(m.raf); music.stop();
+  m.running = false; cancelAnimationFrame(m.raf);
   const o = $("#mover"); o.hidden = false;
   o.innerHTML = `<div class="dover-card"><p class="dover-t">${esc(t("Neues Spiel starten?"))}</p><p>${esc(t("Dein aktuelles Spiel mit {n} Punkten ist dann weg.", { n: num(m.S.score) }))}</p>
     <div class="row2"><button type="button" class="act" id="mno">${esc(t("Abbrechen"))}</button><button type="button" class="act primary" id="myes">${esc(t("Neu starten"))}</button></div></div>`;
@@ -413,7 +386,7 @@ function mgOnMerges(list) {
 }
 function mgGameOver() {
   const m = mrg, S = m.S; S.over = true; m.pressed = false; m.keyDir = 0;
-  mgClearSave(); music.stop(); sfx.over(); if (navigator.vibrate) navigator.vibrate([80, 60, 160]);
+  mgClearSave(); sfx.over(); if (navigator.vibrate) navigator.vibrate([80, 60, 160]);
   for (const b of S.bodies) if (b.l > S.maxL) S.maxL = b.l;
   m.popQ = S.bodies.slice().sort((a, b) => a.y - b.y); m.popT = 0.5;
   const st = mgStats(), rec = S.score > st.best && S.score > 0;

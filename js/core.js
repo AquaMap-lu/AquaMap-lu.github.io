@@ -262,6 +262,7 @@ const MapCtl = L.Control.extend({
       <button class="mapbtn add-fab" type="button" data-go="add" aria-label="${esc(t("Fehlende Wasserstelle eintragen"))}" title="${esc(t("Fehlende Wasserstelle eintragen"))}">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       </button>
+      ${musicBtnHTML("mapbtn")}
       <div class="layer-menu" id="layermenu" role="radiogroup" aria-label="${esc(t("Kartenstil"))}" hidden>
         ${Object.keys(BASES).map((k) => `<button type="button" role="radio" data-base="${k}" aria-checked="${k === base}">${BASE_NAMES[k]}</button>`).join("")}
       </div>
@@ -976,7 +977,7 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   }).catch(() => {}));
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!hadController || reloading) return;
-    const busy = (typeof mrg !== "undefined" && mrg && mrg.running) || !$("#dlg").hidden ||
+    const busy = (typeof mrg !== "undefined" && mrg && mrg.running) || (typeof sl !== "undefined" && sl && sl.spinning) || !$("#dlg").hidden ||
       (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
     if (!busy) { reloading = true; location.reload(); return; }
     showUpdateBar(() => { reloading = true; location.reload(); });

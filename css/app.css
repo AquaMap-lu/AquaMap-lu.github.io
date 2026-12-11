@@ -779,3 +779,44 @@ body:not([data-view="map"]) .add-fab{display:none}
 .mg-chain li.no img{filter:brightness(0);opacity:.16}
 .mg-quip{font-weight:700}
 @media (prefers-reduced-motion:reduce){.mg-score.bump strong{animation:none}}
+
+/* Musik */
+.page-head.has-music{position:relative;padding-right:66px}
+.head-music{position:absolute;top:18px;right:16px}
+.head-row .musicbtn{margin-left:auto}
+.head-row .musicbtn+.gear{margin-left:0}
+.musicbtn{width:44px;height:44px;border-radius:12px}
+.musicbtn.on{background:var(--sky);border-color:var(--sky);color:#fff}
+.mapbtn.musicbtn.on{background:var(--sky);color:#fff}
+.mbars{display:flex;align-items:flex-end;gap:2.5px;height:18px}
+.mbars i{display:block;width:3.5px;height:100%;border-radius:2px;background:currentColor;transform-origin:bottom;animation:mbar .9s ease-in-out infinite}
+.mbars i:nth-child(2){animation-delay:-.45s;animation-duration:.75s}
+.mbars i:nth-child(3){animation-delay:-.2s;animation-duration:1.05s}
+.mbars i:nth-child(4){animation-delay:-.6s;animation-duration:.85s}
+@keyframes mbar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.mbars i{animation:none;transform:scaleY(.7)}}
+.mvol{display:flex;align-items:center;gap:12px;margin:14px 0 4px;font-weight:600}
+.mvol input{flex:1;accent-color:var(--sky);height:30px}
+.head-row{gap:10px}
+
+/* Aqua Slots */
+.sl-wrap{background:#0B2A4A}
+.sl-hud{margin-bottom:8px}
+.sl-ctrl{display:flex;gap:10px;align-items:stretch;max-width:560px;margin:10px auto 6px}
+.sl-bet{display:flex;align-items:center;gap:6px;background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:4px 6px}
+.sl-bet .icon-btn{width:40px;height:40px;font-size:22px;font-weight:700;color:var(--ink)}
+.sl-bet .icon-btn:disabled{opacity:.35;cursor:default}
+.sl-bet span{display:flex;flex-direction:column;align-items:center;min-width:52px;line-height:1.15}
+.sl-bet small{font-size:12.5px;color:var(--ink-soft)}
+.sl-bet strong{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.act.sl-spin{flex:1;height:auto;min-height:54px;font-size:18px;font-weight:800;border-radius:14px;background:#E8336B;border-color:#E8336B;box-shadow:0 4px 0 #A81E4A}
+.act.sl-spin:hover{background:#D42A5F;border-color:#D42A5F}
+.act.sl-spin:active{transform:translateY(3px);box-shadow:0 1px 0 #A81E4A}
+.act.sl-spin.busy{opacity:.6;cursor:progress}
+.sl-pay{max-width:560px;margin:8px auto;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--white)}
+.sl-pay summary{cursor:pointer;font-weight:700;padding:12px 0}
+.sl-paytab{width:100%;border-collapse:collapse;font-size:14.5px}
+.sl-paytab td{padding:4px 0;border-top:1px solid var(--line);vertical-align:middle}
+.sp-ic{white-space:nowrap;width:1%;padding-right:10px !important}
+.sp-ic img{width:28px;height:28px;vertical-align:middle}
+.sp-x{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;padding-left:10px !important}

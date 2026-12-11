@@ -7,7 +7,10 @@ Funktionen
   Karte      Alle kostenlosen Wasserstellen aus OpenStreetMap, mit Ortsnamen,
              Filtern, Suche, „In meiner Nähe“, Luftbildern und Routen.
   Spiel      Wasser-Rätsel, Wasser-Quiz, Buchstabensalat und das
-             Merge-Spiel „Aqua Merge“. Gibt Punkte.
+             Merge-Spiel „Aqua Merge“ (gibt Punkte) und der
+             Spielautomat „Aqua Slots“ (nur Spielgeld, keine Punkte).
+  Musik      Eigene Hintergrundmusik mit drei Sendern, Knopf auf jeder
+             Seite, Einstellungen im Profil. Standardmäßig aus.
   Heute      Schrittzähler, Trinkziel, Trink-Erinnerungen, Kalender-Export.
   Scannen    QR-Codes mit der Kamera oder von einem Foto lesen.
   Rangliste  Gemeinsame Rangliste und Gewinnspiel (bis 31.12.2026, 23:59).

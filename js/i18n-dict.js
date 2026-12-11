@@ -3595,12 +3595,6 @@ const TR = {
 "Sou gesäit et elo aus",
 "Assim está agora"
 ],
-"Ton und Musik": [
-"Son et musique",
-"Sound and music",
-"Toun a Musek",
-"Som e música"
-],
 "Eine neue Version von Aqua Map ist da.": [
 "Une nouvelle version d'Aqua Map est disponible.",
 "A new version of Aqua Map is available.",
@@ -3948,5 +3942,335 @@ const TR = {
 "Made a mega whale in Aqua Merge",
 "E Mega-Wal an Aqua Merge gemaach",
 "Fizeste uma mega-baleia no Aqua Merge"
+],
+"Spielautomat mit Wasser-Wesen. Nur mit Spielgeld, nur zum Spaß.": [
+"Machine à sous avec des créatures aquatiques. Avec de l'argent fictif, juste pour le plaisir.",
+"Slot machine with water creatures. Play money only, just for fun.",
+"Spillautomat mat Waasser-Wiesen. Nëmme mat Spillgeld, just fir de Spaass.",
+"Slot machine com criaturas aquáticas. Só com dinheiro a fingir, só por diversão."
+],
+"{n} Muscheln": [
+"{n} coquillages",
+"{n} shells",
+"{n} Muschelen",
+"{n} conchas"
+],
+"Chill": [
+"Chill",
+"Chill",
+"Chill",
+"Chill"
+],
+"Sonne": [
+"Soleil",
+"Sunshine",
+"Sonn",
+"Sol"
+],
+"Tiefsee": [
+"Grand bleu",
+"Deep sea",
+"Déifsee",
+"Mar profundo"
+],
+"Musik geht auf diesem Gerät leider nicht.": [
+"La musique ne fonctionne malheureusement pas sur cet appareil.",
+"Sorry, music doesn't work on this device.",
+"Musek geet op dësem Apparat leider net.",
+"Infelizmente a música não funciona neste dispositivo."
+],
+"Musik an. Sender und Lautstärke findest du unter Profil, Einstellungen.": [
+"Musique activée. Station et volume : Profil, Réglages.",
+"Music on. Station and volume are in Profile, Settings.",
+"Musek un. Sender a Lautstäerkt fënns de ënner Profil, Astellungen.",
+"Música ligada. Estação e volume estão em Perfil, Definições."
+],
+"Musik": [
+"Musique",
+"Music",
+"Musek",
+"Música"
+],
+"Musik ausschalten": [
+"Couper la musique",
+"Turn music off",
+"Musek ausmaachen",
+"Desligar a música"
+],
+"Musik einschalten": [
+"Mettre la musique",
+"Turn music on",
+"Musek umaachen",
+"Ligar a música"
+],
+"Hintergrundmusik": [
+"Musique de fond",
+"Background music",
+"Hannergrondmusek",
+"Música de fundo"
+],
+"Sender": [
+"Station",
+"Station",
+"Sender",
+"Estação"
+],
+"Lautstärke": [
+"Volume",
+"Volume",
+"Lautstäerkt",
+"Volume"
+],
+"Die Musik ist eigens für Aqua Map gemacht und entsteht live auf deinem Gerät. Auf dem iPhone hörst du sie nur, wenn der Stummschalter aus ist.": [
+"La musique a été créée spécialement pour Aqua Map et se joue en direct sur ton appareil. Sur iPhone, tu ne l'entends que si le mode silencieux est désactivé.",
+"The music was made just for Aqua Map and is generated live on your device. On iPhone you only hear it when the silent switch is off.",
+"D'Musek ass extra fir Aqua Map gemaach an entsteet live op dengem Apparat. Um iPhone héiers de se nëmmen, wann de Stommschalter aus ass.",
+"A música foi feita especialmente para o Aqua Map e é criada ao vivo no teu dispositivo. No iPhone só a ouves com o modo silencioso desligado."
+],
+"Soundeffekte": [
+"Effets sonores",
+"Sound effects",
+"Soundeffekter",
+"Efeitos sonoros"
+],
+"Joker": [
+"Joker",
+"Wild",
+"Joker",
+"Joker"
+],
+"3 Mega-Wale: Jackpot": [
+"3 méga-baleines : jackpot",
+"3 mega whales: jackpot",
+"3 Mega-Waler: Jackpot",
+"3 mega-baleias: jackpot"
+],
+"3 × {name}": [
+"3 × {name}",
+"3 × {name}",
+"3 × {name}",
+"3 × {name}"
+],
+"Tropfen auf Walze 1 und 2": [
+"Goutte sur les rouleaux 1 et 2",
+"Drop on reels 1 and 2",
+"Drëps op Walz 1 an 2",
+"Gota nos rolos 1 e 2"
+],
+"Tropfen auf Walze 1": [
+"Goutte sur le rouleau 1",
+"Drop on reel 1",
+"Drëps op Walz 1",
+"Gota no rolo 1"
+],
+"Gezählt wird die mittlere Reihe. Der Joker (Blase) ersetzt jedes Wesen außer dem Mega-Wal. Gewinn = Einsatz mal Faktor.": [
+"Seule la ligne du milieu compte. Le joker (bulle) remplace toutes les créatures sauf la méga-baleine. Gain = mise × facteur.",
+"Only the middle row counts. The wild (bubble) replaces every creature except the mega whale. Win = bet × multiplier.",
+"Et zielt déi mëttel Rei. De Joker (Blos) ersetzt all Wiesen ausser dem Mega-Wal. Gewënn = Asaz mol Faktor.",
+"Conta a fila do meio. O joker (bolha) substitui todas as criaturas exceto a mega-baleia. Prémio = aposta × fator."
+],
+"Muscheln": [
+"Coquillages",
+"Shells",
+"Muschelen",
+"Conchas"
+],
+"Letzter Gewinn": [
+"Dernier gain",
+"Last win",
+"Leschte Gewënn",
+"Último prémio"
+],
+"Spielautomat mit drei Walzen": [
+"Machine à sous à trois rouleaux",
+"Slot machine with three reels",
+"Spillautomat mat dräi Walzen",
+"Slot machine com três rolos"
+],
+"Einsatz": [
+"Mise",
+"Bet",
+"Asaz",
+"Aposta"
+],
+"Weniger Einsatz": [
+"Miser moins",
+"Lower bet",
+"Manner Asaz",
+"Apostar menos"
+],
+"Mehr Einsatz": [
+"Miser plus",
+"Raise bet",
+"Méi Asaz",
+"Apostar mais"
+],
+"Drehen": [
+"Lancer",
+"Spin",
+"Dréinen",
+"Girar"
+],
+"Gewinntabelle": [
+"Table des gains",
+"Paytable",
+"Gewënntabell",
+"Tabela de prémios"
+],
+"Nur zum Spaß: Muscheln sind Spielgeld. Du kannst sie nicht kaufen und nicht auszahlen, und sie zählen nicht für Punkte oder die Rangliste.": [
+"Juste pour le plaisir : les coquillages sont de l'argent fictif. Tu ne peux ni les acheter ni les encaisser, et ils ne comptent pas pour les points ni le classement.",
+"Just for fun: shells are play money. You can't buy them or cash them out, and they don't count for points or the leaderboard.",
+"Just fir de Spaass: Muschelen si Spillgeld. Du kanns se net kafen an net ausbezuelen, a si zielen net fir Punkte oder d'Ranglëscht.",
+"Só por diversão: as conchas são dinheiro a fingir. Não as podes comprar nem levantar, e não contam para pontos nem para a classificação."
+],
+"Jeden Tag füllen wir auf 100 Muscheln auf. Am Computer: Leertaste zum Drehen, Pfeiltasten für den Einsatz.": [
+"Chaque jour, on remet ton solde à 100 coquillages. Sur ordinateur : barre d'espace pour lancer, flèches pour la mise.",
+"Every day we top you up to 100 shells. On a computer: space bar to spin, arrow keys for the bet.",
+"All Dag fëlle mir op 100 Muschelen op. Um Computer: Espacetast fir ze dréinen, Pfeiltaste fir den Asaz.",
+"Todos os dias repomos até 100 conchas. No computador: barra de espaço para girar, setas para a aposta."
+],
+"+{n} Muscheln für heute!": [
+"+{n} coquillages pour aujourd'hui !",
+"+{n} shells for today!",
+"+{n} Muschelen fir haut!",
+"+{n} conchas para hoje!"
+],
+"Viel Glück!": [
+"Bonne chance !",
+"Good luck!",
+"Vill Gléck!",
+"Boa sorte!"
+],
+"Keine Muscheln": [
+"Plus de coquillages",
+"No shells",
+"Keng Muschelen",
+"Sem conchas"
+],
+"Drehen ({n})": [
+"Lancer ({n})",
+"Spin ({n})",
+"Dréinen ({n})",
+"Girar ({n})"
+],
+"Die Walzen drehen…": [
+"Les rouleaux tournent…",
+"Reels spinning…",
+"D'Walzen dréinen…",
+"Os rolos estão a girar…"
+],
+"Jackpot! +{n}": [
+"Jackpot ! +{n}",
+"Jackpot! +{n}",
+"Jackpot! +{n}",
+"Jackpot! +{n}"
+],
+"Einsatz zurück": [
+"Mise remboursée",
+"Bet back",
+"Asaz zréck",
+"Aposta de volta"
+],
+"Jackpot!": [
+"Jackpot !",
+"Jackpot!",
+"Jackpot!",
+"Jackpot!"
+],
+"Drei Mega-Wale!": [
+"Trois méga-baleines !",
+"Three mega whales!",
+"Dräi Mega-Waler!",
+"Três mega-baleias!"
+],
+"Mega-Gewinn!": [
+"Méga gain !",
+"Mega win!",
+"Mega-Gewënn!",
+"Mega prémio!"
+],
+"Großer Gewinn!": [
+"Gros gain !",
+"Big win!",
+"Grousse Gewënn!",
+"Grande prémio!"
+],
+"Gewonnen: {n} Muscheln.": [
+"Gagné : {n} coquillages.",
+"Won: {n} shells.",
+"Gewonnen: {n} Muschelen.",
+"Ganhaste: {n} conchas."
+],
+"Nochmal?": [
+"On rejoue ?",
+"Again?",
+"Nach eng Kéier?",
+"Outra vez?"
+],
+"Keine Muscheln mehr": [
+"Plus de coquillages",
+"Out of shells",
+"Keng Muschele méi",
+"Acabaram as conchas"
+],
+"Diesmal nichts.": [
+"Rien cette fois.",
+"Nothing this time.",
+"Dës Kéier näischt.",
+"Desta vez nada."
+],
+"Nice!": [
+"Nice !",
+"Nice!",
+"Nice!",
+"Nice!"
+],
+"Trinkpause!": [
+"Pause hydratation !",
+"Drink break!",
+"Drénkpaus!",
+"Pausa para beber!"
+],
+"Du hast {n} Mal gedreht. Zeit für einen Schluck Wasser.": [
+"Tu as lancé {n} fois. C'est l'heure d'une gorgée d'eau.",
+"You've spun {n} times. Time for a sip of water.",
+"Du hues {n} Mol gedréint. Zäit fir e Schlupp Waasser.",
+"Já giraste {n} vezes. Hora de um gole de água."
+],
+"Wasser in der Nähe": [
+"De l'eau à proximité",
+"Water nearby",
+"Waasser an der Géigend",
+"Água por perto"
+],
+"Morgen füllen wir wieder auf 100 Muscheln auf.": [
+"Demain, on remet ton solde à 100 coquillages.",
+"Tomorrow we'll top you up to 100 shells again.",
+"Muer fëlle mir nees op 100 Muschelen op.",
+"Amanhã voltamos a repor até 100 conchas."
+],
+"Aqua Merge spielen": [
+"Jouer à Aqua Merge",
+"Play Aqua Merge",
+"Aqua Merge spillen",
+"Jogar Aqua Merge"
+],
+"Ziehen": [
+"Tire",
+"Pull",
+"Zéien",
+"Puxa"
+],
+"Jackpot-Wal": [
+"Baleine du jackpot",
+"Jackpot whale",
+"Jackpot-Wal",
+"Baleia do jackpot"
+],
+"Drei Mega-Wale in Aqua Slots": [
+"Trois méga-baleines dans Aqua Slots",
+"Three mega whales in Aqua Slots",
+"Dräi Mega-Waler an Aqua Slots",
+"Três mega-baleias no Aqua Slots"
 ]
 };

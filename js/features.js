@@ -44,7 +44,7 @@ const PROFILE_KEY = "aqua-profile-v1";
 const AVATARS = ["💧", "🐟", "🐳", "🦆", "🐸", "🌊", "🐬", "🦦"];
 const LEVELS = [[0, "Tropfen"], [50, "Pfütze"], [150, "Bach"], [300, "Fluss"], [600, "See"], [1000, "Ozean"]];
 function blankProfile() {
-  return { name: "", avatar: "💧", created: null, points: 0, riddles: {}, quiz: {}, quizBest: 0, anagrams: {}, visits: {}, scans: 0, reports: [], badges: {}, lbOptIn: null, stepAwards: {}, waterAwards: {}, photo: null, photoVer: 0, consent: null, consentAt: null, lbId: null, arcade: { day: "", pts: 0, best: 0 }, dash: {}, merge: {} };
+  return { name: "", avatar: "💧", created: null, points: 0, riddles: {}, quiz: {}, quizBest: 0, anagrams: {}, visits: {}, scans: 0, reports: [], badges: {}, lbOptIn: null, stepAwards: {}, waterAwards: {}, photo: null, photoVer: 0, consent: null, consentAt: null, lbId: null, arcade: { day: "", pts: 0, best: 0 }, dash: {}, merge: {}, slots: {} };
 }
 let profile = Object.assign(blankProfile(), store.get(PROFILE_KEY, {}));
 
@@ -60,7 +60,8 @@ const BADGES = [
   { id: "water-7", name: "Gut versorgt", desc: "7 Tage dein Trinkziel erreicht", test: (p) => Object.keys(p.waterAwards).length >= 7 },
   { id: "points-300", name: "Wasserprofi", desc: "300 Punkte gesammelt", test: (p) => p.points >= 300 },
   { id: "merge-hai", name: "Hai-Alarm", desc: "Einen Hai in Aqua Merge gemacht", test: (p) => !!(p.merge && p.merge.max >= 9) },
-  { id: "merge-wal", name: "Wal-Legende", desc: "Einen Mega-Wal in Aqua Merge gemacht", test: (p) => !!(p.merge && p.merge.max >= 10) }
+  { id: "merge-wal", name: "Wal-Legende", desc: "Einen Mega-Wal in Aqua Merge gemacht", test: (p) => !!(p.merge && p.merge.max >= 10) },
+  { id: "slots-jackpot", name: "Jackpot-Wal", desc: "Drei Mega-Wale in Aqua Slots", test: (p) => !!(p.slots && p.slots.jackpots > 0) }
 ];
 
 function saveProfile() { store.set(PROFILE_KEY, profile); renderNavAvatar(); lbQueueSync(); }
@@ -388,19 +389,20 @@ function renderGames() {
       <li><button type="button" class="mode" data-mode="riddle">${dropSVG("brunnen", 30)}<span class="m-main"><span class="m-title">${esc(t("Wasser-Rätsel"))}</span><span class="m-desc">${esc(t("Errate, was gemeint ist. Tipps helfen dir weiter."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nR, b: RIDDLES.length }))}</span></button></li>
       <li><button type="button" class="mode" data-mode="quiz">${dropSVG("hahn", 30)}<span class="m-main"><span class="m-title">${esc(t("Wasser-Quiz"))}</span><span class="m-desc">${esc(t("10 Fragen zu Wasser und zu Luxemburgs Flüssen."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nQ, b: QUIZ.length }))}</span></button></li>
       <li><button type="button" class="mode mode-fun" data-mode="merge"><span class="m-ic-fun" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M5 6v17a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V6" fill="#BDEBFF" stroke="#13304D" stroke-width="1.8" stroke-linejoin="round"/><circle cx="11" cy="21.5" r="4" fill="#6CD15A" stroke="#13304D" stroke-width="1.5"/><circle cx="19.5" cy="22" r="3.2" fill="#FF9A2E" stroke="#13304D" stroke-width="1.5"/><circle cx="16" cy="14.5" r="2.6" fill="#4FC3FF" stroke="#13304D" stroke-width="1.5"/><circle cx="10" cy="21" r=".9" fill="#13304D"/><circle cx="12.6" cy="21" r=".9" fill="#13304D"/><circle cx="18.6" cy="21.6" r=".8" fill="#13304D"/><circle cx="20.8" cy="21.6" r=".8" fill="#13304D"/><path d="M16 5.5v4" stroke="#13304D" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.5 1.8"/></svg></span><span class="m-main"><span class="m-title">Aqua Merge</span><span class="m-desc">${esc(t("Lass Wasser-Wesen ins Glas fallen. Zwei gleiche verschmelzen zum nächstgrößeren, vom Tropfen bis zum Mega-Wal."))}</span></span><span class="m-prog">${(() => { const b = profile.merge && profile.merge.best ? profile.merge.best : 0; return b ? esc(t("Rekord {n}", { n: num(b) })) : esc(t("Neu")); })()}</span></button></li>
+      <li><button type="button" class="mode mode-fun" data-mode="slots"><span class="m-ic-fun m-ic-slots" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="3" y="5" width="20" height="21" rx="4" fill="#155E8C" stroke="#13304D" stroke-width="1.6"/><rect x="5.5" y="10" width="15" height="9" rx="1.6" fill="#fff" stroke="#13304D" stroke-width="1.2"/><path d="M10.5 10v9M15.5 10v9" stroke="#13304D" stroke-width="1"/><circle cx="8" cy="14.5" r="1.6" fill="#4FC3FF"/><circle cx="13" cy="14.5" r="1.6" fill="#4FC3FF"/><circle cx="18" cy="14.5" r="1.6" fill="#4FC3FF"/><path d="M6 7.6h14" stroke="#FFD23F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 2.6"/><path d="M25.5 21V9" stroke="#13304D" stroke-width="1.6" stroke-linecap="round"/><circle cx="25.5" cy="8" r="2.4" fill="#E8336B" stroke="#13304D" stroke-width="1.2"/></svg></span><span class="m-main"><span class="m-title">Aqua Slots</span><span class="m-desc">${esc(t("Spielautomat mit Wasser-Wesen. Nur mit Spielgeld, nur zum Spaß."))}</span></span><span class="m-prog">${esc(t("{n} Muscheln", { n: num(slStats().coins) }))}</span></button></li>
       <li><button type="button" class="mode" data-mode="anagram">${dropSVG("refill", 30)}<span class="m-main"><span class="m-title">${esc(t("Buchstabensalat"))}</span><span class="m-desc">${esc(t("Bring die Buchstaben in die richtige Reihenfolge."))}</span></span><span class="m-prog">${esc(t("{a} von {b}", { a: nA, b: ANAGRAMS.length }))}</span></button></li>
     </ul>
     <p class="fine">${esc(t("Punkte gibt es für jedes Rätsel beim ersten Lösen. Ein Tipp kostet ein paar Punkte."))} ${esc(t("Bei Aqua Merge gibt es bis zu 60 Punkte pro Tag."))}</p>`;
   document.querySelectorAll(".mode").forEach((b) => b.onclick = () => {
     const m = b.dataset.mode;
-    if (m === "riddle") startRiddle(); else if (m === "quiz") startQuiz(); else if (m === "merge") { game = { mode: "merge" }; renderGame(); } else startAnagram();
+    if (m === "riddle") startRiddle(); else if (m === "quiz") startQuiz(); else if (m === "merge") { game = { mode: "merge" }; renderGame(); } else if (m === "slots") { game = { mode: "slots" }; renderGame(); } else startAnagram();
   });
 }
 function renderGame() {
-  if (game.mode === "riddle") renderRiddle(); else if (game.mode === "quiz") renderQuiz(); else if (game.mode === "merge") renderMerge(); else renderAnagram();
+  if (game.mode === "riddle") renderRiddle(); else if (game.mode === "quiz") renderQuiz(); else if (game.mode === "merge") renderMerge(); else if (game.mode === "slots") renderSlots(); else renderAnagram();
   $("#page-games").scrollTop = 0;
 }
-$("#games-body").addEventListener("click", (e) => { if (e.target.closest("#gback")) { if (typeof stopMerge === "function") stopMerge(); game = null; renderGames(); } });
+$("#games-body").addEventListener("click", (e) => { if (e.target.closest("#gback")) { if (typeof stopMerge === "function") stopMerge(); if (typeof stopSlots === "function") stopSlots(); game = null; renderGames(); } });
 const gameBack = () => backBtnHTML(t("Alle Spiele"), "gback");
 const firstOpen = (list, done, key) => { const i = list.findIndex((x) => !done[key(x)]); return i < 0 ? 0 : i; };
 
@@ -1675,6 +1677,7 @@ function renderSettings() {
     <section class="card"><h3 class="card-t">${esc(t("Design"))}</h3>
       <div class="seg" role="radiogroup">${[["light", t("Hell")], ["dark", t("Dunkel")], ["system", t("Wie das Gerät")]].map(([k, l]) => `<label><input type="radio" name="stheme" value="${k}" ${k === th ? "checked" : ""}><span>${esc(l)}</span></label>`).join("")}</div>
     </section>
+    ${musicSettingsHTML()}
     <section class="card"><h3 class="card-t">${esc(t("Konto und Rangliste"))}</h3>
       ${signedIn() ? `<p class="acct-line">${esc(t("Angemeldet als {email}", { email: session.email || "…" }))}</p>` : `<p class="fine">${esc(t("Für die Rangliste und das Gewinnspiel brauchst du ein Konto mit E-Mail-Adresse."))}</p>
         <div class="row2"><button type="button" class="act" data-auth="signin">${esc(t("Anmelden"))}</button><button type="button" class="act primary" data-auth="signup">${esc(t("Konto erstellen"))}</button></div>`}
@@ -1711,6 +1714,7 @@ function renderSettings() {
     profile.lbOptIn = e.target.checked; saveProfile(); if (!profile.lbOptIn) { await lbRemove(); saveProfile(); } else lbSync();
   };
   $("#sexport").onclick = exportMyData;
+  musicSettingsBind();
   if (signedIn()) {
     $("#snewpw").onclick = openNewPassword;
     $("#slogout").onclick = async () => { await signOut(); renderSettings(); toast(t("Du bist abgemeldet.")); };
@@ -1852,3 +1856,6 @@ if (location.hash === "#admin") go("admin");
 // Einführung nur beim allerersten Start (nicht für alte Nutzer, nicht auf der Moderationsseite)
 if (location.hash !== "#admin" && !profile.created && !store.get(INTRO_KEY, false)) setTimeout(() => { if ($("#dlg").hidden) showIntro(false); }, 700);
 window.addEventListener("hashchange", () => { if (location.hash === "#admin") go("admin"); else handleAuthRedirect(); });
+
+// Musik-Knöpfe in alle Seitenköpfe
+musicHeads();
